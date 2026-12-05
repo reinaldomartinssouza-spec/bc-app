@@ -40,7 +40,7 @@ header h1{font-size:16px;margin:0;flex:1;min-width:0}header small{display:block;
 .fav{position:absolute;top:6px;left:6px;border:0;border-radius:20px;background:#ffffffed;padding:5px 8px;font-size:17px}
 .x{position:absolute;top:6px;right:6px;border:0;border-radius:50%;background:#0009;color:white;width:27px;height:27px}
 .empty{padding:25px 17px;margin:25px 0;text-align:center;color:var(--muted);background:white;border:1px dashed #c6d5e8;border-radius:17px;line-height:1.6}
-#nav{display:grid;grid-template-columns:repeat(5,1fr);padding:7px 4px calc(7px + env(safe-area-inset-bottom));background:white;border-top:1px solid var(--line);gap:2px}
+#nav{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));padding:7px 4px calc(7px + env(safe-area-inset-bottom));background:white;border-top:1px solid var(--line);gap:2px}
 #nav button{border:0;background:none;color:#718198;font-size:10px;padding:5px 1px;border-radius:9px}
 #nav button span{display:grid;place-items:center;font-size:20px;margin:0 auto 3px;width:34px;height:29px;border-radius:10px}#nav button.active{color:var(--accent);font-weight:800;background:#eaf3ff}#nav button.active span{background:#dceaff}
 .modal{position:fixed;inset:0;background:#0009;display:none;align-items:center;justify-content:center;padding:14px;z-index:20}.modal.show{display:flex}
@@ -76,6 +76,8 @@ header{background:linear-gradient(115deg,var(--deep),var(--accent2))}
 <button data-tab="photos"><span>🖼️</span>Fotos</button>
 <button data-tab="docs"><span>📄</span>Documentos</button>
 <button data-tab="favorites"><span>⭐</span>Favoritos</button>
+<button data-tab="agenda"><span>🗓️</span>Agenda</button>
+<button data-tab="notes"><span>🖊️</span>Anotações</button>
 </nav>
 </div>
 
@@ -84,6 +86,18 @@ header{background:linear-gradient(115deg,var(--deep),var(--accent2))}
 <div class="modal" id="viewModal"><div class="box" id="view"></div></div>
 <div class="modal" id="moveModal"><div class="box"><h2>Mover arquivo</h2><p id="moveFileName" style="font-size:13px;color:#687991;overflow-wrap:anywhere"></p><label for="moveTarget" style="font-size:13px;font-weight:650">Escolha a pasta de destino</label><select class="field" id="moveTarget"></select><div class="row"><button class="btn alt" id="moveCancel">Cancelar</button><button class="btn" id="moveConfirm">Mover arquivo</button></div></div></div>
 <div class="modal" id="managerModal"><div class="box"><h2>⚙️ Gerenciador do aplicativo</h2><p style="font-size:13px;color:#687991;margin-top:-5px">Personalize a identidade visual e o nome do seu espaço de trabalho.</p><label for="appNameInput" style="font-size:13px;font-weight:700">Nome do aplicativo</label><input class="field" id="appNameInput" maxlength="42" placeholder="Ex.: Biologia & Ciências"><label for="paletteInput" style="font-size:13px;font-weight:700">Paleta de cores</label><select class="field" id="paletteInput"><option value="azul">Azul clássico</option><option value="oceano">Azul oceano</option><option value="verde">Verde botânico</option><option value="violeta">Violeta elegante</option><option value="grafite">Grafite sofisticado</option><option value="terracota">Terracota natural</option></select><div id="palettePreview" class="palette-preview"><span></span><span></span><span></span><span></span></div><label for="coverInput" style="font-size:13px;font-weight:700">Imagem de capa da tela inicial</label><input class="field" id="coverInput" type="file" accept="image/*"><div id="coverPreviewWrap" style="display:none;margin:-4px 0 10px"><img id="coverPreview" alt="Prévia da capa" style="width:100%;height:115px;object-fit:cover;border-radius:12px;border:1px solid var(--line)"></div><div class="row" style="justify-content:flex-start;margin-top:-2px;margin-bottom:8px"><button class="btn alt" type="button" id="coverRemove">Remover imagem de capa</button></div><p style="font-size:12px;color:#687991">O nome, as cores e a capa ficam salvos neste aparelho. O nome do ícone já instalado na tela inicial pode depender também do arquivo manifest.json. Para trocar o ícone/capa do ícone instalado, é necessário atualizar os arquivos do aplicativo.</p><div class="row"><button class="btn alt" id="managerCancel">Cancelar</button><button class="btn" id="managerSave">Salvar personalização</button></div></div></div>
+<div class="modal" id="eventModal"><div class="box"><h2 id="eventModalTitle">Novo compromisso</h2><label for="eventTitle" style="font-size:13px;font-weight:700">Título do evento</label><input class="field" id="eventTitle" maxlength="90" placeholder="Ex.: Reunião pedagógica"><label for="eventDate" style="font-size:13px;font-weight:700">Data</label><input class="field" id="eventDate" type="date"><label for="eventTime" style="font-size:13px;font-weight:700">Horário</label><input class="field" id="eventTime" type="time"><label for="eventDetails" style="font-size:13px;font-weight:700">Anotações</label><textarea class="field" id="eventDetails" rows="3" placeholder="Escreva detalhes, local ou lembretes"></textarea><label for="eventColor" style="font-size:13px;font-weight:700">Cor do evento</label><select class="field" id="eventColor"><option value="#2878d0">Azul</option><option value="#239568">Verde</option><option value="#d28a28">Laranja</option><option value="#9a68c7">Violeta</option><option value="#d45b70">Rosa</option><option value="#64748b">Cinza</option></select><label for="eventIcon" style="font-size:13px;font-weight:700">Ícone</label><select class="field" id="eventIcon"><option>📌</option><option>📚</option><option>📝</option><option>🧪</option><option>🏫</option><option>👥</option><option>🎯</option><option>🎉</option><option>🎂</option><option>📅</option><option>⏰</option><option>📢</option><option>✅</option></select><div class="row"><button class="btn alt" id="eventCancel">Cancelar</button><button class="btn alt" id="eventDelete" style="display:none;color:#c33">Excluir</button><button class="btn" id="eventSave">Salvar evento</button></div></div></div>
+<div class="modal" id="noteModal"><div class="box">
+<h2 id="noteModalTitle">Nova anotação</h2>
+<label style="font-size:13px;font-weight:700" for="noteTitle">Assunto</label><input class="field" id="noteTitle" maxlength="90" placeholder="Ex.: Ideias para aula de genética">
+<label style="font-size:13px;font-weight:700" for="noteIcon">Ícone</label><select class="field" id="noteIcon"><option>📝</option><option>📚</option><option>💡</option><option>🧬</option><option>🔬</option><option>🧪</option><option>🌱</option><option>📌</option><option>⭐</option><option>🎯</option><option>📖</option><option>✏️</option><option>🗂️</option><option>🏫</option></select>
+<label style="font-size:13px;font-weight:700" for="noteFolder">Pasta onde ficará salva (também permite mover)</label><select class="field" id="noteFolder"></select>
+<label style="font-size:13px;font-weight:700" for="noteText">Texto da anotação</label><textarea class="field" id="noteText" rows="4" placeholder="Escreva suas ideias, lembretes ou planejamento..."></textarea>
+<label style="font-size:13px;font-weight:700">Quadro de desenho livre</label>
+<div style="display:flex;gap:7px;flex-wrap:wrap;margin:5px 0 8px"><button type="button" class="mini" id="notePen">✏️ Caneta</button><button type="button" class="mini" id="noteEraser">⌫ Borracha</button><input id="noteColor" type="color" value="#1769d2" aria-label="Cor do traço" style="width:42px;height:34px;border:0"><input id="noteSize" type="range" min="2" max="18" value="4" aria-label="Espessura do traço"><button type="button" class="mini" id="noteClear">Limpar desenho</button></div>
+<canvas id="noteCanvas" style="width:100%;height:210px;display:block;border:1px solid #dce5f0;border-radius:12px;background:white;touch-action:none"></canvas>
+<div class="row"><button class="btn alt" id="noteCancel">Cancelar</button><button class="btn alt" id="noteDelete" style="display:none;color:#c33">Excluir</button><button class="btn" id="noteSave">Salvar anotação</button></div>
+</div></div>
 <div class="modal" id="cameraModal"><div class="box"><h2>Câmera</h2><video id="vid" autoplay playsinline muted></video><p id="camerr"></p><div class="row"><button class="btn alt" id="camClose">Fechar</button><button class="btn alt" id="camFlip">Virar</button><button class="btn alt" id="camNative">Câmera do celular</button><button class="btn" id="snap">Capturar</button></div></div></div>
 <div class="modal" id="confirmModal"><div class="box"><h2 id="confirmText">Confirmar</h2><div class="row"><button class="btn alt" id="confirmNo">Cancelar</button><button class="btn" id="confirmYes" style="background:#c33">Excluir</button></div></div></div>
 <script>
@@ -91,7 +105,7 @@ header{background:linear-gradient(115deg,var(--deep),var(--accent2))}
 const DEFAULTS=[["8°1 e 8°2","8️⃣"],["1°1 e 1°2","1️⃣"],["3° Ano","3️⃣"],["Horários e Calendário","📅"],["Reuniões","👨‍👩‍👧‍👦"],["Roteiros de aulas","🎬"],["Planos de Curso","📁"],["Planos de Aula","✏️"],["General","#️⃣"]];
 const EMOJIS=["📚","🧬","🔬","🧪","🌱","🦠","🌎","📝","📊","🎒","🏫","💡","🖼️","📌","⭐","🗂️"];
 const $=id=>document.getElementById(id),uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
-let db=null,mem=false,topics=[],files=[],cur=null,tab="home",editing=null,pickEmo="📚",stream=null,facing="environment",delAction=null,pdfState=null,movingFile=null;
+let db=null,mem=false,topics=[],files=[],cur=null,tab="home",editing=null,pickEmo="📚",stream=null,facing="environment",delAction=null,pdfState=null,movingFile=null,editingNote=null,noteDrawing=false,noteErase=false;
 const dcache=new Map(),CDN="https://cdnjs.cloudflare.com/ajax/libs/";
 function openDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open("bc-pastas",1);req.onupgradeneeded=()=>{const d=req.result;if(!d.objectStoreNames.contains("topics"))d.createObjectStore("topics",{keyPath:"id"});if(!d.objectStoreNames.contains("files"))d.createObjectStore("files",{keyPath:"id"})};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
 function all(store){return new Promise((resolve,reject)=>{const r=db.transaction(store).objectStore(store).getAll();r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
@@ -105,10 +119,13 @@ if(tab==="home"){updateHeader(getAppName(),"Seu espaço de organização");homeS
 else if(tab==="folders"){updateHeader("Minhas pastas",topics.length+" pastas");folderScreen(s)}
 else if(tab==="folder"){const t=topics.find(x=>x.id===cur);updateHeader(t?t.icon+" "+t.name:"Pasta","Materiais salvos");folderDetail(s)}
 else if(tab==="photos"||tab==="docs"||tab==="favorites"){const labels={photos:"Fotos",docs:"Documentos",favorites:"Favoritos"};updateHeader(labels[tab],"Materiais organizados");filteredScreen(s)}
+else if(tab==="agenda"){updateHeader("Minha agenda","Calendário e compromissos");agendaScreen(s)}
+else if(tab==="notes"){updateHeader("Minhas anotações","Ideias, rascunhos e desenhos");notesScreen(s)}
 }
 function homeScreen(s){const recent=sortedFiles(files).slice(0,4),resume=sortedFiles(files.filter(f=>f.lastPage||f.lastOpened)).slice(0,1);
-s.innerHTML=`<section class="hero"><h2>🧬 Bem-vindo!</h2><p>Biologia e Ciências · Planejamento, aulas e materiais em um só lugar.</p></section><div class="quick"><button data-action="folders"><span>📁</span><strong>Minhas pastas</strong></button><button data-action="camera"><span>📸</span><strong>Tirar foto</strong></button><button data-action="photos"><span>🖼️</span><strong>Adicionar fotos</strong></button><button data-action="docs"><span>📎</span><strong>Adicionar documentos</strong></button><button data-action="favorites"><span>⭐</span><strong>Favoritos</strong></button><button data-action="manager"><span>⚙️</span><strong>Personalizar aplicativo</strong></button></div>`;
+s.innerHTML=`<section class="hero"><h2>🧬 Bem-vindo!</h2><p>Biologia e Ciências · Planejamento, aulas e materiais em um só lugar.</p></section><div class="quick"><button data-action="folders"><span>📁</span><strong>Minhas pastas</strong></button><button data-action="camera"><span>📸</span><strong>Tirar foto</strong></button><button data-action="photos"><span>🖼️</span><strong>Adicionar fotos</strong></button><button data-action="docs"><span>📎</span><strong>Adicionar documentos</strong></button><button data-action="favorites"><span>⭐</span><strong>Favoritos</strong></button><button data-action="notes"><span>🖊️</span><strong>Anotações</strong></button><button data-action="manager"><span>⚙️</span><strong>Personalizar aplicativo</strong></button></div>`;
 applyBrand();
+const upcoming=getUpcomingEvents(3);const agendaBox=document.createElement("section");agendaBox.innerHTML='<h3 class="section-title">🗓️ Próximos eventos</h3>';if(upcoming.length){const list=document.createElement("div");list.style.cssText="display:grid;gap:8px";upcoming.forEach(ev=>list.appendChild(eventMiniCard(ev)));agendaBox.appendChild(list)}else{const empty=document.createElement("div");empty.className="empty";empty.style.margin="0";empty.textContent="Sua agenda está livre. Toque em Agenda para adicionar compromissos.";agendaBox.appendChild(empty)}const goAgenda=document.createElement("button");goAgenda.className="btn alt";goAgenda.style.cssText="width:100%;margin-top:9px";goAgenda.textContent="Abrir agenda";goAgenda.onclick=()=>{tab="agenda";render()};agendaBox.appendChild(goAgenda);s.appendChild(agendaBox);
 if(resume.length){const f=resume[0];s.insertAdjacentHTML("beforeend",'<h3 class="section-title">▶ Continuar de onde parei</h3>');s.appendChild(fileCard(f))}
 s.insertAdjacentHTML("beforeend",'<h3 class="section-title">Acessar pastas</h3>');const fg=document.createElement("div");fg.className="folder-grid";topics.slice(0,4).forEach(t=>fg.appendChild(folderCard(t)));s.appendChild(fg);
 s.insertAdjacentHTML("beforeend",'<h3 class="section-title">Materiais recentes</h3>');if(recent.length){const g=document.createElement("div");g.className="file-grid";recent.forEach(f=>g.appendChild(fileCard(f)));s.appendChild(g)}else s.insertAdjacentHTML("beforeend",'<div class="empty">Seus materiais recentes aparecerão aqui.</div>');
@@ -129,6 +146,82 @@ const actions=document.createElement("div");actions.className="card-actions";con
 function openMove(f){movingFile=f;$("moveFileName").textContent=f.name;const sel=$("moveTarget");sel.innerHTML="";topics.filter(t=>t.id!==f.topic).forEach(t=>{const o=document.createElement("option");o.value=t.id;o.textContent=t.icon+"  "+t.name;sel.appendChild(o)});if(!sel.options.length){alert("Crie outra pasta antes de mover este arquivo.");return}$("moveModal").classList.add("show")}
 $("moveCancel").onclick=()=>$("moveModal").classList.remove("show");
 $("moveConfirm").onclick=async()=>{if(!movingFile)return;const destination=$("moveTarget").value;if(!destination)return;movingFile.topic=destination;await put("files",movingFile);$("moveModal").classList.remove("show");movingFile=null;cur=destination;tab="folder";render()};
+// Agenda escolar: os eventos ficam no armazenamento local deste navegador.
+let agendaEvents=[];try{agendaEvents=JSON.parse(localStorage.getItem("bc_agenda_events")||"[]");if(!Array.isArray(agendaEvents))agendaEvents=[]}catch(e){agendaEvents=[]}
+let agendaMonth=new Date(new Date().getFullYear(),new Date().getMonth(),1),agendaSelected=localDateKey(new Date()),editingEvent=null;
+function localDateKey(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function parseDateKey(k){const [y,m,d]=k.split("-").map(Number);return new Date(y,m-1,d)}
+function saveAgenda(){try{localStorage.setItem("bc_agenda_events",JSON.stringify(agendaEvents));return true}catch(e){alert("Não foi possível salvar os eventos neste aparelho. O armazenamento pode estar cheio.");return false}}
+function getUpcomingEvents(limit=5){const today=localDateKey(new Date());return agendaEvents.filter(e=>e.date>=today).sort((a,b)=>(a.date+(a.time||"00:00")).localeCompare(b.date+(b.time||"00:00"))).slice(0,limit)}
+function eventMiniCard(ev){const b=document.createElement("button");b.style.cssText=`display:flex;align-items:center;gap:10px;text-align:left;width:100%;border:1px solid var(--line);border-left:5px solid ${ev.color||"#2878d0"};background:white;border-radius:13px;padding:10px;color:var(--text)`;const dt=parseDateKey(ev.date);const date=dt.toLocaleDateString("pt-BR",{day:"2-digit",month:"short"});b.innerHTML=`<span style="font-size:22px">${ev.icon||"📌"}</span><span style="min-width:0;flex:1"><strong style="display:block;font-size:13px"></strong><small style="color:var(--muted)"></small></span><span style="font-size:11px;color:var(--muted);white-space:nowrap"></span>`;b.querySelector("strong").textContent=ev.title;b.querySelector("small").textContent=(ev.time?ev.time+" · ":"")+date;b.lastChild.textContent=ev.date===localDateKey(new Date())?"Hoje":"Ver";b.onclick=()=>{tab="agenda";agendaSelected=ev.date;render();setTimeout(()=>openEvent(ev),0)};return b}
+function agendaScreen(s){
+ const top=document.createElement("div");top.style.cssText="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px";
+ const monthLabel=document.createElement("strong");monthLabel.style.cssText="font-size:17px;text-transform:capitalize";monthLabel.textContent=agendaMonth.toLocaleDateString("pt-BR",{month:"long",year:"numeric"});
+ const controls=document.createElement("div");controls.style.cssText="display:flex;gap:6px";const prev=document.createElement("button"),next=document.createElement("button"),today=document.createElement("button");[prev,next,today].forEach(x=>x.className="mini");prev.textContent="‹";next.textContent="›";today.textContent="Hoje";prev.onclick=()=>{agendaMonth=new Date(agendaMonth.getFullYear(),agendaMonth.getMonth()-1,1);render()};next.onclick=()=>{agendaMonth=new Date(agendaMonth.getFullYear(),agendaMonth.getMonth()+1,1);render()};today.onclick=()=>{agendaMonth=new Date(new Date().getFullYear(),new Date().getMonth(),1);agendaSelected=localDateKey(new Date());render()};controls.append(prev,today,next);top.append(monthLabel,controls);s.appendChild(top);
+ const cal=document.createElement("div");cal.style.cssText="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;background:white;border:1px solid var(--line);border-radius:16px;padding:9px";
+ ["D","S","T","Q","Q","S","S"].forEach(x=>{const h=document.createElement("div");h.textContent=x;h.style.cssText="text-align:center;font-size:11px;font-weight:800;color:var(--muted);padding:4px";cal.appendChild(h)});
+ const first=new Date(agendaMonth.getFullYear(),agendaMonth.getMonth(),1),start=first.getDay(),days=new Date(agendaMonth.getFullYear(),agendaMonth.getMonth()+1,0).getDate();
+ for(let i=0;i<start;i++){const blank=document.createElement("div");blank.style.minHeight="42px";cal.appendChild(blank)}
+ for(let d=1;d<=days;d++){const key=localDateKey(new Date(agendaMonth.getFullYear(),agendaMonth.getMonth(),d));const evs=agendaEvents.filter(e=>e.date===key);const cell=document.createElement("button");cell.style.cssText=`min-height:48px;border:1px solid ${agendaSelected===key?'var(--accent)':'transparent'};border-radius:11px;background:${agendaSelected===key?'var(--tint)':'#fff'};color:var(--text);padding:4px 1px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px`;
+ const num=document.createElement("span");num.textContent=d;num.style.cssText="font-size:13px;font-weight:700";cell.appendChild(num);if(evs.length){const dots=document.createElement("span");dots.style.cssText="display:flex;gap:2px;height:6px";evs.slice(0,3).forEach(e=>{const dot=document.createElement("i");dot.style.cssText=`width:5px;height:5px;border-radius:50%;background:${e.color||'#2878d0'}`;dots.appendChild(dot)});cell.appendChild(dots)}cell.onclick=()=>{agendaSelected=key;render()};cal.appendChild(cell)}s.appendChild(cal);
+ const chosen=parseDateKey(agendaSelected);const section=document.createElement("div");section.style.cssText="display:flex;align-items:center;justify-content:space-between;gap:8px;margin:18px 0 10px";const title=document.createElement("h3");title.className="section-title";title.style.margin="0";title.textContent=chosen.toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long"});const add=document.createElement("button");add.className="btn";add.textContent="＋ Evento";add.onclick=()=>openEvent();section.append(title,add);s.appendChild(section);
+ const dayEvents=agendaEvents.filter(e=>e.date===agendaSelected).sort((a,b)=>(a.time||"").localeCompare(b.time||""));if(dayEvents.length){dayEvents.forEach(ev=>{const card=eventMiniCard(ev);card.style.marginBottom="8px";const edit=document.createElement("span");edit.textContent="Editar";edit.style.cssText="font-size:11px;color:var(--accent);font-weight:800";card.appendChild(edit);card.onclick=()=>openEvent(ev);s.appendChild(card)})}else{const empty=document.createElement("div");empty.className="empty";empty.textContent="Nenhum compromisso neste dia. Toque em + Evento para adicionar.";s.appendChild(empty)}
+ const upcoming=getUpcomingEvents(6);const h=document.createElement("h3");h.className="section-title";h.textContent="Próximos compromissos";s.appendChild(h);if(upcoming.length)upcoming.forEach(ev=>s.appendChild(eventMiniCard(ev)));else{const p=document.createElement("p");p.style.color="var(--muted)";p.textContent="Nenhum evento futuro cadastrado.";s.appendChild(p)}
+}
+function openEvent(ev=null){editingEvent=ev;$('eventModalTitle').textContent=ev?"Editar compromisso":"Novo compromisso";$('eventTitle').value=ev?.title||"";$('eventDate').value=ev?.date||agendaSelected||localDateKey(new Date());$('eventTime').value=ev?.time||"";$('eventDetails').value=ev?.details||"";$('eventColor').value=ev?.color||"#2878d0";$('eventIcon').value=ev?.icon||"📌";$('eventDelete').style.display=ev?"inline-block":"none";$('eventModal').classList.add("show")}
+$('eventCancel').onclick=()=>$('eventModal').classList.remove("show");
+$('eventSave').onclick=()=>{const title=$('eventTitle').value.trim(),date=$('eventDate').value;if(!title||!date){alert("Informe pelo menos o título e a data do evento.");return}const obj={id:editingEvent?.id||uid(),title,date,time:$('eventTime').value,details:$('eventDetails').value.trim(),color:$('eventColor').value,icon:$('eventIcon').value};if(editingEvent){agendaEvents=agendaEvents.map(e=>e.id===obj.id?obj:e)}else agendaEvents.push(obj);if(saveAgenda()){$('eventModal').classList.remove("show");agendaSelected=date;const dt=parseDateKey(date);agendaMonth=new Date(dt.getFullYear(),dt.getMonth(),1);render()}};
+$('eventDelete').onclick=()=>{if(!editingEvent)return;if(confirm("Excluir este compromisso da agenda?")){agendaEvents=agendaEvents.filter(e=>e.id!==editingEvent.id);saveAgenda();$('eventModal').classList.remove("show");render()}};
+
+// Anotações em texto e desenho, organizadas nas pastas existentes.
+let appNotes=[];try{appNotes=JSON.parse(localStorage.getItem("bc_app_notes")||"[]");if(!Array.isArray(appNotes))appNotes=[]}catch(e){appNotes=[]}
+function saveNotes(){try{localStorage.setItem("bc_app_notes",JSON.stringify(appNotes));return true}catch(e){alert("O armazenamento está cheio. Tente limpar o desenho ou reduzir o tamanho das anotações.");return false}}
+function notesScreen(s){
+ const top=document.createElement("div");top.style.cssText="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px";
+ const info=document.createElement("span");info.style.cssText="font-size:12px;color:var(--muted)";info.textContent=appNotes.length+" anotações salvas";
+ const add=document.createElement("button");add.className="btn";add.textContent="＋ Nova anotação";add.onclick=()=>openNote();
+ top.append(info,add);s.appendChild(top);
+ if(!appNotes.length){const e=document.createElement("div");e.className="empty";e.textContent="Seu caderno está vazio. Crie uma anotação para cada assunto, escreva ou desenhe e escolha em qual pasta salvar.";s.appendChild(e);return}
+ topics.forEach(t=>{const arr=appNotes.filter(n=>n.folder===t.id);if(!arr.length)return;
+ const h=document.createElement("h3");h.className="section-title";h.textContent=t.icon+" "+t.name+" · "+arr.length;s.appendChild(h);
+ arr.sort((a,b)=>b.updated-a.updated).forEach(n=>{const card=document.createElement("article");card.style.cssText="background:white;border:1px solid var(--line);border-left:5px solid "+(n.color||"#1769d2")+";border-radius:14px;padding:12px;margin-bottom:9px";
+ const title=document.createElement("div");title.style.cssText="font-weight:750;font-size:14px";title.textContent=(n.icon||"📝")+" "+n.title;
+ const preview=document.createElement("p");preview.style.cssText="font-size:12px;color:var(--muted);white-space:pre-wrap;margin:7px 0";preview.textContent=(n.text||"Anotação com desenho").slice(0,180);
+ card.append(title,preview);
+ if(n.drawing){const im=document.createElement("img");im.src=n.drawing;im.alt="Desenho da anotação";im.style.cssText="max-width:100%;max-height:120px;object-fit:contain;border-radius:8px;background:#fff";card.appendChild(im)}
+ const actions=document.createElement("div");actions.style.cssText="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px";
+ const edit=document.createElement("button");edit.className="mini";edit.textContent="Abrir / Editar";edit.onclick=()=>openNote(n);
+ const move=document.createElement("button");move.className="mini move";move.textContent="↗ Mover pasta";move.onclick=()=>openNote(n);
+ const del=document.createElement("button");del.className="mini";del.textContent="Excluir";del.onclick=()=>{if(confirm("Excluir esta anotação?")){appNotes=appNotes.filter(x=>x.id!==n.id);saveNotes();render()}};
+ actions.append(edit,move,del);card.appendChild(actions);s.appendChild(card)
+ })})
+}
+function setupNoteCanvas(data=""){
+ const c=$("noteCanvas"),ctx=c.getContext("2d"),rect=c.getBoundingClientRect(),ratio=Math.max(1,window.devicePixelRatio||1);
+ c.width=Math.round(rect.width*ratio);c.height=Math.round(210*ratio);ctx.setTransform(ratio,0,0,ratio,0,0);ctx.fillStyle="#fff";ctx.fillRect(0,0,rect.width,210);
+ if(data){const im=new Image();im.onload=()=>ctx.drawImage(im,0,0,rect.width,210);im.src=data}
+ const point=e=>{const r=c.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top}};
+ c.onpointerdown=e=>{noteDrawing=true;c.setPointerCapture(e.pointerId);const p=point(e);ctx.beginPath();ctx.moveTo(p.x,p.y)};
+ c.onpointermove=e=>{if(!noteDrawing)return;const p=point(e);ctx.lineCap="round";ctx.lineJoin="round";ctx.lineWidth=Number($("noteSize").value);ctx.strokeStyle=noteErase?"#ffffff":$("noteColor").value;ctx.lineTo(p.x,p.y);ctx.stroke()};
+ c.onpointerup=c.onpointercancel=()=>{noteDrawing=false;ctx.closePath()};
+}
+function openNote(n=null){
+ editingNote=n;noteErase=false;$("noteModalTitle").textContent=n?"Editar anotação":"Nova anotação";
+ $("noteTitle").value=n?.title||"";$("noteIcon").value=n?.icon||"📝";$("noteText").value=n?.text||"";
+ const sel=$("noteFolder");sel.innerHTML="";topics.forEach(t=>{const o=document.createElement("option");o.value=t.id;o.textContent=t.icon+" "+t.name;sel.appendChild(o)});
+ sel.value=n?.folder||cur||topics[0]?.id||"";$("noteDelete").style.display=n?"inline-block":"none";
+ $("noteModal").classList.add("show");requestAnimationFrame(()=>setupNoteCanvas(n?.drawing||""))
+}
+$("notePen").onclick=()=>{noteErase=false};
+$("noteEraser").onclick=()=>{noteErase=true};
+$("noteClear").onclick=()=>{const c=$("noteCanvas"),ctx=c.getContext("2d");ctx.fillStyle="#fff";ctx.fillRect(0,0,c.width,c.height)};
+$("noteCancel").onclick=()=>$("noteModal").classList.remove("show");
+$("noteSave").onclick=()=>{const title=$("noteTitle").value.trim();if(!title){alert("Dê um título para a anotação.");return}
+ const obj={id:editingNote?.id||uid(),title,icon:$("noteIcon").value,folder:$("noteFolder").value,text:$("noteText").value.trim(),drawing:$("noteCanvas").toDataURL("image/jpeg",.72),color:$("noteColor").value,updated:Date.now()};
+ if(editingNote)appNotes=appNotes.map(x=>x.id===obj.id?obj:x);else appNotes.push(obj);
+ if(saveNotes()){$("noteModal").classList.remove("show");tab="notes";render()}
+};
+$("noteDelete").onclick=()=>{if(!editingNote)return;if(confirm("Excluir esta anotação?")){appNotes=appNotes.filter(x=>x.id!==editingNote.id);saveNotes();$("noteModal").classList.remove("show");render()}};
 function filteredScreen(s){let arr=tab==="favorites"?files.filter(f=>f.favorite):tab==="photos"?files.filter(isImage):files.filter(f=>!isImage(f));arr=sortedFiles(arr);if(!arr.length){s.innerHTML='<div class="empty">Nenhum material encontrado nesta seção.</div>';return}const g=document.createElement("div");g.className="file-grid";arr.forEach(f=>g.appendChild(fileCard(f)));s.appendChild(g)}
 function dataUrl(f){if(!dcache.has(f.id))dcache.set(f.id,new Promise(resolve=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.readAsDataURL(f.blob)}));return dcache.get(f.id)}
 function loadScript(src){return new Promise((resolve,reject)=>{const s=document.createElement("script");s.src=src;s.onload=resolve;s.onerror=reject;document.head.appendChild(s)})}
@@ -158,7 +251,7 @@ function openTopic(t=null){editing=t;pickEmo=t?.icon||EMOJIS[0];$("topicTitle").
 $("topicCancel").onclick=()=>$("topicModal").classList.remove("show");$("topicSave").onclick=async()=>{const name=$("topicName").value.trim();if(!name)return;if(editing){editing.name=name;editing.icon=pickEmo;await put("topics",editing)}else{const t={id:uid(),name,icon:pickEmo,order:Math.max(-1,...topics.map(x=>x.order))+1};topics.push(t);cur=t.id} $("topicModal").classList.remove("show");tab="folders";render()};
 function confirmAction(msg,action){$("confirmText").textContent=msg;delAction=action;$("confirmModal").classList.add("show")}
 $("confirmNo").onclick=()=>$("confirmModal").classList.remove("show");$("confirmYes").onclick=async()=>{$("confirmModal").classList.remove("show");if(delAction)await delAction()};
-$("headAction").onclick=()=>{if(tab==="folder"){const t=topics.find(x=>x.id===cur);if(t)openTopic(t)}else if(tab==="folders")openTopic();else openManager()};
+$("headAction").onclick=()=>{if(tab==="folder"){const t=topics.find(x=>x.id===cur);if(t)openTopic(t)}else if(tab==="folders")openTopic();else if(tab==="agenda")openEvent();else if(tab==="notes")openNote();else openManager()};
 $("back").onclick=()=>{if(tab==="folder")tab="folders";else tab="home";render()};
 document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>{tab=b.dataset.tab;render()});
 const PALETTES={azul:{deep:'#12345f',accent2:'#1769b8',accent:'#1769d2',tint:'#eaf3ff',tint2:'#dceaff'},oceano:{deep:'#103b4a',accent2:'#087e8b',accent:'#0b8f9c',tint:'#e5f6f6',tint2:'#cceced'},verde:{deep:'#183f35',accent2:'#39795b',accent:'#4b936d',tint:'#edf7ef',tint2:'#d9eddf'},violeta:{deep:'#35264f',accent2:'#7254a3',accent:'#8063b5',tint:'#f2edfa',tint2:'#e4daf3'},grafite:{deep:'#26313d',accent2:'#526171',accent:'#64748b',tint:'#eef1f4',tint2:'#dce2e8'},terracota:{deep:'#59382f',accent2:'#a65e48',accent:'#bd7057',tint:'#fbf0eb',tint2:'#f1ddd3'}};
@@ -184,7 +277,7 @@ $("gdl").onclick=async()=>{ $("gst").textContent="Preparando PDF…";try{const b
 function net(){let b=$("net");if(!b){b=document.createElement("div");b.id="net";b.style.cssText="position:fixed;bottom:85px;left:50%;transform:translateX(-50%);background:#333;color:white;font-size:12px;padding:7px 12px;border-radius:99px;z-index:30;display:none";b.textContent="Modo offline: arquivos continuam salvos";document.body.appendChild(b)}b.style.display=navigator.onLine?"none":"block"}
 addEventListener("online",net);addEventListener("offline",net);net();
 document.querySelectorAll(".modal").forEach(m=>m.addEventListener("click",e=>{if(e.target===m){m.classList.remove("show");if(m.id==="cameraModal")stopCam()}}));
-applyBrand();init();if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});try{navigator.storage?.persist?.()}catch(e){}
+applyBrand();init();if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").then(r=>r.update()).catch(()=>{});try{navigator.storage?.persist?.()}catch(e){}
 </script>
 </body>
 </html>
