@@ -77,6 +77,906 @@ html,body{height:100dvh}#main{min-height:0;width:100%}#side{min-height:0}
 #gact{display:none;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}#gact select{padding:9px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--text);font:inherit;max-width:100%}
 #gout{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:4px 14px}#gout:empty{display:none}
 #content::-webkit-scrollbar{width:8px}#content::-webkit-scrollbar-thumb{background:var(--accent);border-radius:4px}
+
+/* ===== NOVA IDENTIDADE VISUAL BC BIOLOGIA E CIÊNCIAS ===== */
+
+:root {
+  --bg: #f3f6fb;
+  --panel: #ffffff;
+  --side: #eaf0f8;
+  --text: #142b4d;
+  --muted: #687991;
+  --accent: #1769d2;
+  --line: #dce5f0;
+  --danger: #d33;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+/* TELA INICIAL */
+#side {
+  width: 100%;
+  flex: 1;
+  padding: 24px 18px 40px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+  align-content: start;
+  overflow-y: auto;
+  background:
+    radial-gradient(circle at 90% 5%, #287fdc 0, transparent 35%),
+    linear-gradient(145deg, #10294f, #174b7e 65%, #126b70);
+}
+
+#side .hd {
+  grid-column: 1 / -1;
+  padding: 22px 18px 28px;
+  margin-bottom: 8px;
+  border-radius: 22px;
+  color: white;
+  background: linear-gradient(120deg, rgba(7,24,54,.45), rgba(15,83,113,.25));
+  border: 1px solid rgba(255,255,255,.16);
+}
+
+#side .hd h1 {
+  font-size: 25px;
+  line-height: 1.2;
+  font-weight: 800;
+  letter-spacing: -.6px;
+}
+
+#side .hd h1::before {
+  content: "🧬 ";
+}
+
+#side .hd p {
+  margin-top: 10px;
+  color: #d8eaff;
+  font-size: 13px;
+  text-transform: none;
+}
+
+/* CARTÕES DAS PASTAS */
+.tp {
+  min-width: 0;
+  min-height: 126px;
+  padding: 14px 8px;
+  margin: 0;
+  gap: 10px;
+  border-radius: 19px;
+  background: rgba(255,255,255,.97);
+  color: #17345d;
+  box-shadow: 0 7px 18px rgba(0,0,0,.16);
+  font-size: 13px;
+  font-weight: 650;
+  text-shadow: none;
+  transition: transform .15s, box-shadow .15s;
+}
+
+.tp:active {
+  transform: scale(.96);
+}
+
+.tp.on {
+  background: #e7f2ff;
+  color: #075dbd;
+  outline: 2px solid #65aaff;
+}
+
+.tp .ic {
+  width: 64px;
+  height: 64px;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #e8f1ff;
+  color: #1769d2;
+  font-size: 34px;
+  box-shadow: none;
+}
+
+.tp .n {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  line-height: 1.3;
+}
+
+.tp .ic i {
+  top: -7px;
+  right: -7px;
+  background: #16a77a;
+}
+
+/* CARTÃO NOVO TÓPICO */
+#side > .tp:last-child {
+  background: rgba(255,255,255,.13);
+  color: white;
+  border: 1px dashed rgba(255,255,255,.7);
+  box-shadow: none;
+}
+
+#side > .tp:last-child .ic {
+  background: rgba(255,255,255,.17);
+  color: white;
+}
+
+/* TELA INTERNA DAS PASTAS */
+#main {
+  background: var(--bg);
+}
+
+#main header,
+#gen header {
+  min-height: 72px;
+  padding: 12px 15px;
+  background: linear-gradient(115deg, #12345f, #1769b8);
+  color: white;
+  border: 0;
+  box-shadow: 0 3px 12px rgba(12,40,75,.16);
+}
+
+header h1 {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+header small {
+  color: #d8eaff;
+  font-size: 12px;
+}
+
+header .ib {
+  color: white;
+  border-radius: 12px;
+}
+
+header .ib:active {
+  background: rgba(255,255,255,.15);
+}
+
+#content {
+  padding: 17px 14px 65px;
+  background: var(--bg);
+}
+
+/* BOTÕES DE ADIÇÃO */
+.bar {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.btn {
+  min-height: 44px;
+  border-radius: 13px;
+  background: #1769d2;
+  box-shadow: 0 4px 10px rgba(23,105,210,.17);
+  font-weight: 650;
+}
+
+.btn.alt {
+  background: white;
+  color: #174675;
+  border: 1px solid var(--line);
+  box-shadow: none;
+}
+
+/* ARQUIVOS */
+.grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px;
+}
+
+.card {
+  border: 1px solid #e0e8f2;
+  border-radius: 17px;
+  background: white;
+  box-shadow: 0 4px 13px rgba(20,50,85,.07);
+  overflow: hidden;
+}
+
+.card img,
+.doc {
+  aspect-ratio: 1.15;
+}
+
+.doc {
+  background: linear-gradient(145deg, #e8f1ff, #dceaff);
+  color: #1769d2;
+  font-size: 39px;
+}
+
+.cap {
+  padding: 11px 10px;
+  color: #304763;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.35;
+}
+
+.x {
+  width: 28px;
+  height: 28px;
+}
+
+/* ESTADO VAZIO */
+.empty {
+  margin: 45px 12px;
+  padding: 28px 18px;
+  border-radius: 18px;
+  background: white;
+  border: 1px dashed #c6d5e8;
+  color: #60738c;
+  line-height: 1.7;
+}
+
+/* JANELAS E FORMULÁRIOS */
+.modal {
+  backdrop-filter: blur(5px);
+}
+
+.box {
+  border-radius: 21px;
+  box-shadow: 0 15px 45px rgba(0,0,0,.2);
+}
+
+.box h2 {
+  color: #173c68;
+}
+
+.emo button {
+  border-radius: 12px;
+}
+
+/* GERADOR DE SEQUÊNCIAS */
+#gbody {
+  padding: 18px 15px 70px;
+}
+
+.fm label {
+  font-weight: 600;
+}
+
+#gout {
+  border-radius: 17px;
+  padding: 15px;
+  line-height: 1.6;
+}
+
+#gst {
+  font-weight: 600;
+}
+
+/* TELAS MAIORES */
+@media (min-width: 600px) {
+  #side {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding-left: 30px;
+    padding-right: 30px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ACESSIBILIDADE */
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible {
+  outline: 3px solid #69aaff;
+  outline-offset: 3px;
+}
+
+/* ===== NOVA IDENTIDADE VISUAL BC BIOLOGIA E CIÊNCIAS ===== */
+
+:root {
+  --bg: #f3f6fb;
+  --panel: #ffffff;
+  --side: #eaf0f8;
+  --text: #142b4d;
+  --muted: #687991;
+  --accent: #1769d2;
+  --line: #dce5f0;
+  --danger: #d33;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+/* TELA INICIAL */
+#side {
+  width: 100%;
+  flex: 1;
+  padding: 24px 18px 40px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+  align-content: start;
+  overflow-y: auto;
+  background:
+    radial-gradient(circle at 90% 5%, #287fdc 0, transparent 35%),
+    linear-gradient(145deg, #10294f, #174b7e 65%, #126b70);
+}
+
+#side .hd {
+  grid-column: 1 / -1;
+  padding: 22px 18px 28px;
+  margin-bottom: 8px;
+  border-radius: 22px;
+  color: white;
+  background: linear-gradient(120deg, rgba(7,24,54,.45), rgba(15,83,113,.25));
+  border: 1px solid rgba(255,255,255,.16);
+}
+
+#side .hd h1 {
+  font-size: 25px;
+  line-height: 1.2;
+  font-weight: 800;
+  letter-spacing: -.6px;
+}
+
+#side .hd h1::before {
+  content: "🧬 ";
+}
+
+#side .hd p {
+  margin-top: 10px;
+  color: #d8eaff;
+  font-size: 13px;
+  text-transform: none;
+}
+
+/* CARTÕES DAS PASTAS */
+.tp {
+  min-width: 0;
+  min-height: 126px;
+  padding: 14px 8px;
+  margin: 0;
+  gap: 10px;
+  border-radius: 19px;
+  background: rgba(255,255,255,.97);
+  color: #17345d;
+  box-shadow: 0 7px 18px rgba(0,0,0,.16);
+  font-size: 13px;
+  font-weight: 650;
+  text-shadow: none;
+  transition: transform .15s, box-shadow .15s;
+}
+
+.tp:active {
+  transform: scale(.96);
+}
+
+.tp.on {
+  background: #e7f2ff;
+  color: #075dbd;
+  outline: 2px solid #65aaff;
+}
+
+.tp .ic {
+  width: 64px;
+  height: 64px;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #e8f1ff;
+  color: #1769d2;
+  font-size: 34px;
+  box-shadow: none;
+}
+
+.tp .n {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  line-height: 1.3;
+}
+
+.tp .ic i {
+  top: -7px;
+  right: -7px;
+  background: #16a77a;
+}
+
+/* CARTÃO NOVO TÓPICO */
+#side > .tp:last-child {
+  background: rgba(255,255,255,.13);
+  color: white;
+  border: 1px dashed rgba(255,255,255,.7);
+  box-shadow: none;
+}
+
+#side > .tp:last-child .ic {
+  background: rgba(255,255,255,.17);
+  color: white;
+}
+
+/* TELA INTERNA DAS PASTAS */
+#main {
+  background: var(--bg);
+}
+
+#main header,
+#gen header {
+  min-height: 72px;
+  padding: 12px 15px;
+  background: linear-gradient(115deg, #12345f, #1769b8);
+  color: white;
+  border: 0;
+  box-shadow: 0 3px 12px rgba(12,40,75,.16);
+}
+
+header h1 {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+header small {
+  color: #d8eaff;
+  font-size: 12px;
+}
+
+header .ib {
+  color: white;
+  border-radius: 12px;
+}
+
+header .ib:active {
+  background: rgba(255,255,255,.15);
+}
+
+#content {
+  padding: 17px 14px 65px;
+  background: var(--bg);
+}
+
+/* BOTÕES DE ADIÇÃO */
+.bar {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.btn {
+  min-height: 44px;
+  border-radius: 13px;
+  background: #1769d2;
+  box-shadow: 0 4px 10px rgba(23,105,210,.17);
+  font-weight: 650;
+}
+
+.btn.alt {
+  background: white;
+  color: #174675;
+  border: 1px solid var(--line);
+  box-shadow: none;
+}
+
+/* ARQUIVOS */
+.grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px;
+}
+
+.card {
+  border: 1px solid #e0e8f2;
+  border-radius: 17px;
+  background: white;
+  box-shadow: 0 4px 13px rgba(20,50,85,.07);
+  overflow: hidden;
+}
+
+.card img,
+.doc {
+  aspect-ratio: 1.15;
+}
+
+.doc {
+  background: linear-gradient(145deg, #e8f1ff, #dceaff);
+  color: #1769d2;
+  font-size: 39px;
+}
+
+.cap {
+  padding: 11px 10px;
+  color: #304763;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.35;
+}
+
+.x {
+  width: 28px;
+  height: 28px;
+}
+
+/* ESTADO VAZIO */
+.empty {
+  margin: 45px 12px;
+  padding: 28px 18px;
+  border-radius: 18px;
+  background: white;
+  border: 1px dashed #c6d5e8;
+  color: #60738c;
+  line-height: 1.7;
+}
+
+/* JANELAS E FORMULÁRIOS */
+.modal {
+  backdrop-filter: blur(5px);
+}
+
+.box {
+  border-radius: 21px;
+  box-shadow: 0 15px 45px rgba(0,0,0,.2);
+}
+
+.box h2 {
+  color: #173c68;
+}
+
+.emo button {
+  border-radius: 12px;
+}
+
+/* GERADOR DE SEQUÊNCIAS */
+#gbody {
+  padding: 18px 15px 70px;
+}
+
+.fm label {
+  font-weight: 600;
+}
+
+#gout {
+  border-radius: 17px;
+  padding: 15px;
+  line-height: 1.6;
+}
+
+#gst {
+  font-weight: 600;
+}
+
+/* TELAS MAIORES */
+@media (min-width: 600px) {
+  #side {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding-left: 30px;
+    padding-right: 30px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ACESSIBILIDADE */
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible {
+  outline: 3px solid #69aaff;
+  outline-offset: 3px;
+}
+
+/* ===== NOVA IDENTIDADE VISUAL BC BIOLOGIA E CIÊNCIAS ===== */
+
+:root {
+  --bg: #f3f6fb;
+  --panel: #ffffff;
+  --side: #eaf0f8;
+  --text: #142b4d;
+  --muted: #687991;
+  --accent: #1769d2;
+  --line: #dce5f0;
+  --danger: #d33;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+/* TELA INICIAL */
+#side {
+  width: 100%;
+  flex: 1;
+  padding: 24px 18px 40px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+  align-content: start;
+  overflow-y: auto;
+  background:
+    radial-gradient(circle at 90% 5%, #287fdc 0, transparent 35%),
+    linear-gradient(145deg, #10294f, #174b7e 65%, #126b70);
+}
+
+#side .hd {
+  grid-column: 1 / -1;
+  padding: 22px 18px 28px;
+  margin-bottom: 8px;
+  border-radius: 22px;
+  color: white;
+  background: linear-gradient(120deg, rgba(7,24,54,.45), rgba(15,83,113,.25));
+  border: 1px solid rgba(255,255,255,.16);
+}
+
+#side .hd h1 {
+  font-size: 25px;
+  line-height: 1.2;
+  font-weight: 800;
+  letter-spacing: -.6px;
+}
+
+#side .hd h1::before {
+  content: "🧬 ";
+}
+
+#side .hd p {
+  margin-top: 10px;
+  color: #d8eaff;
+  font-size: 13px;
+  text-transform: none;
+}
+
+/* CARTÕES DAS PASTAS */
+.tp {
+  min-width: 0;
+  min-height: 126px;
+  padding: 14px 8px;
+  margin: 0;
+  gap: 10px;
+  border-radius: 19px;
+  background: rgba(255,255,255,.97);
+  color: #17345d;
+  box-shadow: 0 7px 18px rgba(0,0,0,.16);
+  font-size: 13px;
+  font-weight: 650;
+  text-shadow: none;
+  transition: transform .15s, box-shadow .15s;
+}
+
+.tp:active {
+  transform: scale(.96);
+}
+
+.tp.on {
+  background: #e7f2ff;
+  color: #075dbd;
+  outline: 2px solid #65aaff;
+}
+
+.tp .ic {
+  width: 64px;
+  height: 64px;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #e8f1ff;
+  color: #1769d2;
+  font-size: 34px;
+  box-shadow: none;
+}
+
+.tp .n {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  line-height: 1.3;
+}
+
+.tp .ic i {
+  top: -7px;
+  right: -7px;
+  background: #16a77a;
+}
+
+/* CARTÃO NOVO TÓPICO */
+#side > .tp:last-child {
+  background: rgba(255,255,255,.13);
+  color: white;
+  border: 1px dashed rgba(255,255,255,.7);
+  box-shadow: none;
+}
+
+#side > .tp:last-child .ic {
+  background: rgba(255,255,255,.17);
+  color: white;
+}
+
+/* TELA INTERNA DAS PASTAS */
+#main {
+  background: var(--bg);
+}
+
+#main header,
+#gen header {
+  min-height: 72px;
+  padding: 12px 15px;
+  background: linear-gradient(115deg, #12345f, #1769b8);
+  color: white;
+  border: 0;
+  box-shadow: 0 3px 12px rgba(12,40,75,.16);
+}
+
+header h1 {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+header small {
+  color: #d8eaff;
+  font-size: 12px;
+}
+
+header .ib {
+  color: white;
+  border-radius: 12px;
+}
+
+header .ib:active {
+  background: rgba(255,255,255,.15);
+}
+
+#content {
+  padding: 17px 14px 65px;
+  background: var(--bg);
+}
+
+/* BOTÕES DE ADIÇÃO */
+.bar {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.btn {
+  min-height: 44px;
+  border-radius: 13px;
+  background: #1769d2;
+  box-shadow: 0 4px 10px rgba(23,105,210,.17);
+  font-weight: 650;
+}
+
+.btn.alt {
+  background: white;
+  color: #174675;
+  border: 1px solid var(--line);
+  box-shadow: none;
+}
+
+/* ARQUIVOS */
+.grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px;
+}
+
+.card {
+  border: 1px solid #e0e8f2;
+  border-radius: 17px;
+  background: white;
+  box-shadow: 0 4px 13px rgba(20,50,85,.07);
+  overflow: hidden;
+}
+
+.card img,
+.doc {
+  aspect-ratio: 1.15;
+}
+
+.doc {
+  background: linear-gradient(145deg, #e8f1ff, #dceaff);
+  color: #1769d2;
+  font-size: 39px;
+}
+
+.cap {
+  padding: 11px 10px;
+  color: #304763;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.35;
+}
+
+.x {
+  width: 28px;
+  height: 28px;
+}
+
+/* ESTADO VAZIO */
+.empty {
+  margin: 45px 12px;
+  padding: 28px 18px;
+  border-radius: 18px;
+  background: white;
+  border: 1px dashed #c6d5e8;
+  color: #60738c;
+  line-height: 1.7;
+}
+
+/* JANELAS E FORMULÁRIOS */
+.modal {
+  backdrop-filter: blur(5px);
+}
+
+.box {
+  border-radius: 21px;
+  box-shadow: 0 15px 45px rgba(0,0,0,.2);
+}
+
+.box h2 {
+  color: #173c68;
+}
+
+.emo button {
+  border-radius: 12px;
+}
+
+/* GERADOR DE SEQUÊNCIAS */
+#gbody {
+  padding: 18px 15px 70px;
+}
+
+.fm label {
+  font-weight: 600;
+}
+
+#gout {
+  border-radius: 17px;
+  padding: 15px;
+  line-height: 1.6;
+}
+
+#gst {
+  font-weight: 600;
+}
+
+/* TELAS MAIORES */
+@media (min-width: 600px) {
+  #side {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding-left: 30px;
+    padding-right: 30px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ACESSIBILIDADE */
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible {
+  outline: 3px solid #69aaff;
+  outline-offset: 3px;
+}
 </style>
 </head>
 <body>
