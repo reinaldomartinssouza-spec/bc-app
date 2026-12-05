@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BC Biologia e Ciências 2027</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="BC Bio & Cie">
+<meta name="theme-color" content="#2a7de1">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+
+<style>
+:root{--bg:#f4f6fa;--panel:#fff;--side:#e9eef6;--text:#17212f;--muted:#6b7788;--accent:#2a7de1;--line:#d8dfeb;--danger:#d33;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1621;--panel:#17212b;--side:#1c2733;--text:#e8eef5;--muted:#8a99ab;--accent:#4aa3ff;--line:#2a3846;--danger:#ff6b6b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1621;--panel:#17212b;--side:#1c2733;--text:#e8eef5;--muted:#8a99ab;--accent:#4aa3ff;--line:#2a3846;--danger:#ff6b6b;color-scheme:dark}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;overflow:hidden}
+#side{width:88px;background:var(--side);overflow-y:auto;padding:8px 4px;flex-shrink:0;border-right:1px solid var(--line)}
+.tp{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px;margin-bottom:4px;border-radius:12px;cursor:pointer;border:0;background:none;width:100%;color:var(--muted);font:inherit;font-size:11px;text-align:center;line-height:1.2}
+.tp .ic{font-size:28px;line-height:1.1}
+.tp.on{background:var(--panel);color:var(--accent);font-weight:600}
+.tp .n{word-break:break-word}
+#main{flex:1;display:flex;flex-direction:column;min-width:0}
+header{padding:12px 16px;background:var(--panel);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px}
+header h1{font-size:17px;margin:0;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+header small{color:var(--muted);display:block;font-size:12px;font-weight:400}
+.ib{border:0;background:none;color:var(--muted);font-size:20px;padding:6px 8px;border-radius:8px;cursor:pointer}
+#content{flex:1;overflow-y:auto;padding:14px}
+.bar{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.btn{border:0;background:var(--accent);color:#fff;padding:10px 14px;border-radius:10px;font:inherit;font-size:14px;cursor:pointer}
+.btn.alt{background:var(--panel);color:var(--text);border:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;position:relative;cursor:pointer}
+.card img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.doc{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:34px;background:var(--side)}
+.doc span{font-size:11px;font-weight:700;margin-left:4px;color:var(--accent)}
+.cap{font-size:11px;padding:6px 8px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.x{position:absolute;top:4px;right:4px;background:rgba(0,0,0,.55);color:#fff;border:0;border-radius:50%;width:24px;height:24px;font-size:13px;cursor:pointer}
+.empty{text-align:center;color:var(--muted);margin-top:50px;font-size:14px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;padding:20px;z-index:20}
+.modal.show{display:flex}
+.box{background:var(--panel);border-radius:16px;padding:18px;width:100%;max-width:360px}
+.box h2{margin:0 0 12px;font-size:17px}
+.box input[type=text]{width:100%;padding:11px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit;margin-bottom:10px}
+.emo{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.emo button{font-size:22px;border:2px solid transparent;background:var(--bg);border-radius:10px;padding:4px 7px;cursor:pointer}
+.emo button.on{border-color:var(--accent)}
+.row{display:flex;gap:8px;justify-content:flex-end}
+#view{max-width:min(720px,100%);max-height:90vh;overflow:auto}#view img{max-width:100%;border-radius:10px}#view canvas{width:100%;display:block;margin-bottom:8px;border:1px solid var(--line)}#view pre{white-space:pre-wrap;word-break:break-word;font-size:13px}#vid{width:100%;max-height:60vh;border-radius:10px;background:#000}#camerr{color:var(--danger);font-size:13px;margin:8px 0}
+body{flex-direction:column}
+#side{width:100%;flex:1;border:0;padding:22px 14px 40px;display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:22px 6px;align-content:start;background:radial-gradient(circle at 15% 0,#3b8cff 0,transparent 55%),radial-gradient(circle at 95% 100%,#1fb58a 0,transparent 55%),#14325f}
+body.folder #side,body.home #main{display:none}
+#side .hd{grid-column:1/-1;color:#fff;padding:6px 8px 12px}
+#side .hd h1{margin:0;font-size:22px}#side .hd p{margin:4px 0 0;opacity:.8;font-size:13px;text-transform:capitalize}
+.tp{color:#fff;font-size:12px;font-weight:500;margin:0;padding:0;text-shadow:0 1px 3px rgba(0,0,0,.4)}
+.tp.on{background:none;color:#fff;font-weight:500}
+.tp .ic{position:relative;width:66px;height:66px;border-radius:19px;background:rgba(255,255,255,.92);display:flex;align-items:center;justify-content:center;font-size:34px;box-shadow:0 8px 18px rgba(0,0,0,.25);transition:transform .15s}
+.tp:active .ic{transform:scale(.92)}
+.tp .ic i{position:absolute;top:-6px;right:-6px;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:#ff4d5e;color:#fff;font:600 12px/22px system-ui,sans-serif;text-align:center;font-style:normal}
+header{background:linear-gradient(120deg,#2a7de1,#1fb58a);color:#fff;border:0}
+header small{color:rgba(255,255,255,.85)}
+header .ib{color:#fff}
+.btn{border-radius:999px;padding:11px 18px;box-shadow:0 3px 10px rgba(0,0,0,.15)}
+.card{border-radius:16px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.grid{grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
+html,body{height:100dvh}#main{min-height:0;width:100%}#side{min-height:0}
+#content{min-height:0;overflow-y:scroll;-webkit-overflow-scrolling:touch;padding-bottom:60px;scrollbar-width:thin;scrollbar-color:var(--accent) transparent}
+#gen{flex:1;min-height:0;width:100%;display:flex;flex-direction:column}body:not(.gen) #gen{display:none}body.gen #side,body.gen #main{display:none}
+#gbody{flex:1;min-height:0;overflow-y:scroll;padding:14px 14px 70px}
+.fm label{display:block;font-size:13px;color:var(--muted);margin-bottom:10px}
+.fm input,.fm select,.fm textarea{width:100%;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--text);font:inherit;margin-top:4px}
+.fm .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#gst{margin:12px 0;font-size:13px;color:var(--accent);min-height:18px}
+#gact{display:none;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}#gact select{padding:9px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--text);font:inherit;max-width:100%}
+#gout{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:4px 14px}#gout:empty{display:none}
+#content::-webkit-scrollbar{width:8px}#content::-webkit-scrollbar-thumb{background:var(--accent);border-radius:4px}
+</style>
+</head>
+<body>
+<nav id="side"></nav>
+<div id="main">
+  <header>
+    <button class="ib" id="back" title="Voltar">←</button>
+    <h1 id="title"></h1>
+    <button class="ib" id="edit" title="Renomear">✏️</button>
+    <button class="ib" id="del" title="Excluir tópico">🗑️</button>
+  </header>
+  <div id="content">
+    <div class="bar">
+      <button class="btn" id="takePhoto">📸 Tirar foto</button>
+      <button class="btn" id="addPhoto">🖼️ Fotos da galeria</button>
+      <button class="btn alt" id="addDoc">📎 Adicionar documentos</button>
+    </div>
+    <div id="files"></div>
+  </div>
+</div>
+<section id="gen">
+<header><button class="ib" id="gback" title="Voltar">←</button><h1>✨ Gerar sequência didática</h1></header>
+<div id="gbody">
+<div class="fm">
+<label>Tema<input type="text" id="gt" placeholder="Ex.: Máquinas Simples"></label>
+<div class="two"><label>Ano / série<select id="gy"><option>6º ano</option><option selected>7º ano</option><option>8º ano</option><option>9º ano</option><option>1º ano (Ensino Médio)</option><option>2º ano (Ensino Médio)</option><option>3º ano (Ensino Médio)</option></select></label>
+<label>Componente<input type="text" id="gc" value="Ciências"></label></div>
+<div class="two"><label>Nº de aulas<select id="gn"><option>2</option><option>3</option><option>4</option><option>5</option><option selected>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></label>
+<label>Duração (min)<input type="number" id="gd" value="50" min="20" max="120"></label></div>
+<label>Habilidade BNCC/CRMG (opcional)<input type="text" id="gh" placeholder="Código e descrição, se tiver"></label>
+<label>Orientações extras (opcional)<textarea id="gx" rows="3" placeholder="Ex.: incluir um desafio inicial, estudos de caso, projeto final"></textarea></label>
+<button class="btn" id="ggo">✨ Gerar sequência</button>
+</div>
+<div id="gst"></div>
+<div id="gact"><select id="gsave"></select><button class="btn" id="gsv">Salvar na pasta</button><button class="btn alt" id="gcp">Copiar</button><button class="btn alt" id="gdl">Baixar PDF</button></div>
+<div id="gout"></div>
+</div>
+</section>
+<input type="file" id="fp" accept="image/*" multiple hidden>
+<input type="file" id="fc" accept="image/*" capture="environment" hidden>
+<input type="file" id="fd" multiple hidden>
+
+<div class="modal" id="m1"><div class="box">
+  <h2 id="mt">Novo tópico</h2>
+  <input type="text" id="nm" placeholder="Nome do tópico" maxlength="40">
+  <div class="emo" id="emo"></div>
+  <div class="row"><button class="btn alt" id="c1">Cancelar</button><button class="btn" id="ok1">Salvar</button></div>
+</div></div>
+<div class="modal" id="m2"><div class="box" id="view"></div></div>
+<div class="modal" id="m4"><div class="box"><h2>Tirar foto</h2><video id="vid" playsinline autoplay muted></video><div id="camerr"></div><div class="row" style="flex-wrap:wrap"><button class="btn alt" id="c4">Fechar</button><button class="btn alt" id="flip">Virar</button><button class="btn alt" id="nat">Câmera do celular</button><button class="btn" id="snap">Capturar</button></div></div></div>
+<div class="modal" id="m3"><div class="box"><h2 id="ct"></h2><div class="row"><button class="btn alt" id="c3">Cancelar</button><button class="btn" id="ok3" style="background:var(--danger)">Excluir</button></div></div></div>
+
+<script>
+const DEFAULTS=[["8°1 e 8°2","8️⃣"],["1°1 e 1°2","1️⃣"],["3° Ano","3️⃣"],["Horários e Calendário","📅"],["Reuniões","👨‍👩‍👧‍👦"],["Roteiros de aulas","🎬"],["Planos de Curso","📁"],["Planos de Aula","✏️"],["General","#️⃣"]];
+const EMOJIS=["📚","🧬","🔬","🧪","🌱","🦠","🌎","📝","📊","🎒","🏫","💡","🖼️","📌","⭐","🗂️"];
+let view="home",topics=[],files=[],cur=null,db=null,mem=false,editing=null,pickEmo=EMOJIS[0],urls=[];
+const $=id=>document.getElementById(id);
+
+function open(){return new Promise((res,rej)=>{try{const r=indexedDB.open("bc-pastas",1);
+ r.onupgradeneeded=()=>{const d=r.result;d.createObjectStore("topics",{keyPath:"id"});d.createObjectStore("files",{keyPath:"id"})};
+ r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}})}
+function all(s){return new Promise((res,rej)=>{const q=db.transaction(s).objectStore(s).getAll();q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)})}
+function put(s,v){if(mem)return Promise.resolve();return new Promise((res)=>{try{const t=db.transaction(s,"readwrite");t.objectStore(s).put(v);t.oncomplete=res;t.onerror=res}catch(e){res()}})}
+function rm(s,id){if(mem)return Promise.resolve();return new Promise((res)=>{try{const t=db.transaction(s,"readwrite");t.objectStore(s).delete(id);t.oncomplete=res;t.onerror=res}catch(e){res()}})}
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+
+async function init(){
+ try{db=await open();topics=await all("topics");files=await all("files")}catch(e){mem=true}
+ if(!topics.length){topics=DEFAULTS.map((d,i)=>({id:uid(),name:d[0],icon:d[1],order:i}));for(const t of topics)await put("topics",t)}
+ topics.sort((a,b)=>a.order-b.order);cur=topics[0].id;render()}
+
+function render(){
+ $("side").innerHTML="";document.body.className=view;const hd=document.createElement("div");hd.className="hd";hd.innerHTML="<h1></h1><p></p>";hd.children[0].textContent="BC Biologia e Ciências 2027";hd.children[1].textContent=new Date().toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long"});$("side").appendChild(hd);
+ topics.forEach(t=>{const b=document.createElement("button");b.className="tp"+(t.id===cur?" on":"");
+  b.innerHTML='<span class="ic"></span><span class="n"></span>';b.children[0].textContent=t.icon;const k=files.filter(f=>f.topic===t.id).length;if(k){const bg=document.createElement("i");bg.textContent=k;b.children[0].appendChild(bg)}b.children[1].textContent=t.name;
+  b.onclick=()=>{cur=t.id;view="folder";render();$("content").scrollTop=0};$("side").appendChild(b)});
+ 
+const nb=document.createElement("button");nb.className="tp";nb.innerHTML='<span class="ic" style="background:rgba(255,255,255,.15);color:#fff;box-shadow:none;border:2px dashed rgba(255,255,255,.7)">+</span><span class="n">Novo Tópico</span>';
+ nb.onclick=()=>openTopic(null);$("side").appendChild(nb);
+ const t=topics.find(x=>x.id===cur);
+ $("title").innerHTML="";const s=document.createElement("span");s.textContent=t.icon+" "+t.name;
+ const sm=document.createElement("small");const list=files.filter(f=>f.topic===cur);sm.textContent=list.length+(list.length===1?" arquivo":" arquivos");
+ $("title").append(s,sm);
+ urls.forEach(u=>URL.revokeObjectURL(u));urls=[];
+ const box=$("files");box.innerHTML="";
+ if(!list.length){box.innerHTML='<div class="empty">Nenhum arquivo aqui ainda.<br>Toque em um botão acima para adicionar.</div>';return}
+ const g=document.createElement("div");g.className="grid";
+ list.sort((a,b)=>b.date-a.date).forEach(f=>{
+  const c=document.createElement("div");c.className="card";
+  const isImg=f.type.startsWith("image/");
+  if(isImg){const i=document.createElement("img");i.alt=f.name;dataUrl(f).then(u=>i.src=u);c.appendChild(i)}
+  else{const d=document.createElement("div");d.className="doc";const ext=(f.name.split(".").pop()||"").slice(0,4).toUpperCase();d.innerHTML="📄<span></span>";d.querySelector("span").textContent=ext;c.appendChild(d)}
+  const cp=document.createElement("div");cp.className="cap";cp.textContent=f.name;c.appendChild(cp);
+  const x=document.createElement("button");x.className="x";x.textContent="✕";x.onclick=e=>{e.stopPropagation();confirmDel("Excluir “"+f.name+"”?",async()=>{files=files.filter(y=>y.id!==f.id);await rm("files",f.id);render()})};c.appendChild(x);
+  c.onclick=()=>viewFile(f,isImg);g.appendChild(c)});
+ box.appendChild(g)}
+
+const dcache=new Map();
+function dataUrl(f){if(!dcache.has(f.id))dcache.set(f.id,new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(f.blob)}));return dcache.get(f.id)}
+function loadScript(src){return new Promise((res,rej)=>{const s=document.createElement("script");s.src=src;s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
+const CDN="https://cdnjs.cloudflare.com/ajax/libs/";
+async function viewFile(f,isImg){
+ const v=$("view");v.innerHTML="";
+ const h=document.createElement("h2");h.textContent=f.name;v.appendChild(h);
+ const body=document.createElement("div");v.appendChild(body);
+ const r=document.createElement("div");r.className="row";r.style.marginTop="12px";
+ const cl=document.createElement("button");cl.className="btn";cl.textContent="Fechar";cl.onclick=()=>$("m2").classList.remove("show");
+ r.appendChild(cl);v.appendChild(r);$("m2").classList.add("show");
+ const ext=(f.name.split(".").pop()||"").toLowerCase();
+ try{
+  if(isImg){const i=document.createElement("img");i.src=await dataUrl(f);body.appendChild(i)}
+  else if(ext==="pdf"||f.type==="application/pdf"){
+   body.textContent="Carregando…";
+   if(!window.pdfjsLib){await loadScript(CDN+"pdf.js/3.11.174/pdf.min.js");pdfjsLib.GlobalWorkerOptions.workerSrc=CDN+"pdf.js/3.11.174/pdf.worker.min.js"}
+   const pdf=await pdfjsLib.getDocument({data:new Uint8Array(await f.blob.arrayBuffer())}).promise;
+   body.textContent="";
+   for(let n=1;n<=pdf.numPages;n++){const pg=await pdf.getPage(n);const vp=pg.getViewport({scale:1.5});const c=document.createElement("canvas");c.width=vp.width;c.height=vp.height;body.appendChild(c);await pg.render({canvasContext:c.getContext("2d"),viewport:vp}).promise}
+  }else if(ext==="docx"){
+   body.textContent="Carregando…";
+   if(!window.mammoth)await loadScript(CDN+"mammoth/1.6.0/mammoth.browser.min.js");
+   const res=await mammoth.convertToHtml({arrayBuffer:await f.blob.arrayBuffer()});
+   body.innerHTML=res.value;
+  }else if(ext==="md"){body.appendChild(md(await f.blob.text()))
+  }else if(f.type.startsWith("text/")||["txt","csv"].includes(ext)){
+   const p=document.createElement("pre");p.textContent=await f.blob.text();body.appendChild(p)
+  }else body.textContent="Este tipo de arquivo (."+ext+") não pode ser visualizado aqui. Dá para ver PDF, Word (.docx), texto e imagens.";
+ }catch(e){body.textContent=navigator.onLine?"Não foi possível abrir este arquivo.":"Sem internet: a visualização de PDF e Word precisa de conexão. Imagens e textos abrem offline."}
+}
+function viewFileOld(f,isImg){
+ const v=$("view");v.innerHTML="";const u=URL.createObjectURL(f.blob);
+ const h=document.createElement("h2");h.textContent=f.name;v.appendChild(h);
+ if(isImg){const i=document.createElement("img");i.src=u;v.appendChild(i)}
+ const r=document.createElement("div");r.className="row";r.style.marginTop="12px";
+ const a=document.createElement("a");a.href=u;a.target="_blank";a.rel="noopener";a.download=f.name;a.className="btn";a.style.textDecoration="none";a.textContent="Abrir";
+ const cl=document.createElement("button");cl.className="btn alt";cl.textContent="Fechar";cl.onclick=()=>$("m2").classList.remove("show");
+ r.append(cl,a);v.appendChild(r);$("m2").classList.add("show")}
+
+async function addFiles(input){
+ const arr=[...input.files];input.value="";
+ for(const file of arr){const f={id:uid(),topic:cur,name:file.name||"foto",type:file.type||"application/octet-stream",blob:file,date:Date.now()};files.push(f);await put("files",f)}
+ render()}
+$("addPhoto").onclick=()=>$("fp").click();$("addDoc").onclick=()=>$("fd").click();
+let stream=null,facing="environment";
+async function saveBlob(blob,name,tp){const f={id:uid(),topic:tp||cur,name:name,type:blob.type||"image/jpeg",blob:blob,date:Date.now()};files.push(f);await put("files",f);render()}
+async function startCam(){
+ $("m4").classList.add("show");$("camerr").textContent="";$("snap").disabled=false;
+ if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}
+ try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:facing},audio:false});$("vid").srcObject=stream}
+ catch(e){$("camerr").textContent="A câmera não está disponível dentro desta página. Toque em “Câmera do celular”.";$("snap").disabled=true}
+}
+function stopCam(){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}$("m4").classList.remove("show")}
+$("takePhoto").onclick=startCam;$("c4").onclick=stopCam;
+$("m4").addEventListener("click",e=>{if(e.target===$("m4"))stopCam()});
+$("flip").onclick=()=>{facing=facing==="environment"?"user":"environment";startCam()};
+$("nat").onclick=()=>{stopCam();$("fc").click()};
+$("snap").onclick=()=>{const v=$("vid");if(!v.videoWidth)return;const c=document.createElement("canvas");c.width=v.videoWidth;c.height=v.videoHeight;c.getContext("2d").drawImage(v,0,0);
+ c.toBlob(b=>{if(b){saveBlob(b,"Foto "+new Date().toLocaleString("pt-BR").replace(/[\/:,]/g,"-")+".jpg")}stopCam()},"image/jpeg",0.9)};$("fc").onchange=e=>addFiles(e.target);
+$("fp").onchange=e=>addFiles(e.target);$("fd").onchange=e=>addFiles(e.target);
+
+function openTopic(t){
+ editing=t;$("mt").textContent=t?"Renomear tópico":"Novo tópico";$("nm").value=t?t.name:"";pickEmo=t?t.icon:EMOJIS[0];
+ const e=$("emo");e.innerHTML="";const opts=EMOJIS.includes(pickEmo)?EMOJIS:[pickEmo,...EMOJIS];
+ opts.forEach(x=>{const b=document.createElement("button");b.textContent=x;if(x===pickEmo)b.className="on";b.onclick=()=>{pickEmo=x;[...e.children].forEach(c=>c.className=c.textContent===x?"on":"")};e.appendChild(b)});
+ $("m1").classList.add("show");setTimeout(()=>$("nm").focus(),50)}
+$("c1").onclick=()=>$("m1").classList.remove("show");
+$("ok1").onclick=async()=>{
+ const n=$("nm").value.trim();if(!n)return;
+ if(editing){editing.name=n;editing.icon=pickEmo;await put("topics",editing)}
+ else{const t={id:uid(),name:n,icon:pickEmo,order:Math.max(...topics.map(x=>x.order),0)+1};topics.push(t);await put("topics",t);cur=t.id}
+ $("m1").classList.remove("show");render()};
+$("edit").onclick=()=>openTopic(topics.find(x=>x.id===cur));
+
+let delCb=null;
+function confirmDel(msg,cb){$("ct").textContent=msg;delCb=cb;$("m3").classList.add("show")}
+$("c3").onclick=()=>$("m3").classList.remove("show");
+$("ok3").onclick=async()=>{$("m3").classList.remove("show");if(delCb)await delCb()};
+$("del").onclick=()=>{
+ if(topics.length<2)return;const t=topics.find(x=>x.id===cur);
+ confirmDel("Excluir o tópico “"+t.name+"” e todos os seus arquivos?",async()=>{
+  for(const f of files.filter(f=>f.topic===t.id))await rm("files",f.id);
+  files=files.filter(f=>f.topic!==t.id);topics=topics.filter(x=>x.id!==t.id);await rm("topics",t.id);cur=topics[0].id;view="home";render()})};
+$("back").onclick=()=>{view="home";render()};
+$("gback").onclick=()=>{view="home";render()};
+const DCSS=".dc h1{font-size:24px;margin:8px 0}.dc h2{font-size:19px;margin:22px 0 6px;padding-top:10px;border-top:2px solid rgba(128,128,128,.3)}.dc h3{font-size:16px;margin:16px 0 6px;color:#2a7de1}.dc h4{font-size:14px;margin:14px 0 4px}.dc p,.dc li{font-size:14px;line-height:1.5;margin:6px 0}.dc ul{padding-left:20px;margin:6px 0}.dc table{border-collapse:collapse;width:100%;font-size:12.5px;margin:8px 0}.dc th,.dc td{border:1px solid rgba(128,128,128,.4);padding:6px 8px;text-align:left;vertical-align:top}.dc th{background:rgba(42,125,225,.15)}.dc .bx{border-left:5px solid;border-radius:8px;padding:8px 12px;margin:10px 0}.dc .bt{font-size:11px;font-weight:700;letter-spacing:.5px;margin-bottom:4px}.dc .nota{background:rgba(42,125,225,.12);border-color:#2a7de1}.dc .nota .bt{color:#2a7de1}.dc .quadro{background:rgba(31,181,138,.14);border-color:#1fb58a}.dc .quadro .bt{color:#1fb58a}.dc .dicas{background:rgba(240,180,30,.18);border-color:#e0a800}.dc .dicas .bt{color:#b98700}";
+(()=>{const s=document.createElement("style");s.textContent=DCSS;document.head.appendChild(s)})();
+function inl(el,s){s.split(/(\*\*[^*]+\*\*)/g).forEach(p=>{if(p.length>4&&p.startsWith("**")&&p.endsWith("**")){const b=document.createElement("b");b.textContent=p.slice(2,-2);el.appendChild(b)}else el.appendChild(document.createTextNode(p))})}
+function md(src){
+ const root=document.createElement("div");root.className="dc";let cur=root,list=null,tbl=null;
+ for(const raw of src.split("\n")){const l=raw.trimEnd();
+  const m=l.match(/^:::(nota|quadro|dicas)\s*(.*)$/);
+  if(m){const d=document.createElement("div");d.className="bx "+m[1];const t=document.createElement("div");t.className="bt";t.textContent=({nota:"NOTA DO PROFESSOR",quadro:"NO QUADRO",dicas:"DICAS E GABARITOS"})[m[1]]+(m[2]?" · "+m[2]:"");d.appendChild(t);root.appendChild(d);cur=d;list=tbl=null;continue}
+  if(l===":::"){cur=root;list=tbl=null;continue}
+  if(!l.trim()){list=tbl=null;continue}
+  const h=l.match(/^(#{1,4})\s+(.*)$/);
+  if(h){const e=document.createElement("h"+h[1].length);inl(e,h[2]);cur.appendChild(e);list=tbl=null;continue}
+  if(l.startsWith("|")){if(/^\|[\s:|-]+$/.test(l))continue;
+   let first=false;if(!tbl){const w=document.createElement("div");w.style.overflowX="auto";tbl=document.createElement("table");w.appendChild(tbl);cur.appendChild(w);first=true}
+   const tr=document.createElement("tr");l.replace(/^\||\|$/g,"").split("|").forEach(c=>{const td=document.createElement(first?"th":"td");inl(td,c.trim());tr.appendChild(td)});tbl.appendChild(tr);continue}
+  tbl=null;
+  if(/^[-•]\s+/.test(l)){if(!list){list=document.createElement("ul");cur.appendChild(list)}const li=document.createElement("li");inl(li,l.replace(/^[-•]\s+/,""));list.appendChild(li);continue}
+  list=null;const p=document.createElement("p");inl(p,l);cur.appendChild(p)}
+ return root}
+const PAT=`Você é assistente de um professor da rede pública estadual de Minas Gerais (BNCC/CRMG). Escreva em português do Brasil, em tom claro e didático e cientificamente correto. Formato: Markdown simples com 3 blocos especiais que começam com ":::nota", ":::quadro" ou ":::dicas" e terminam com uma linha contendo só ":::" — nota = texto falado que o professor pode ler ou adaptar para a turma; quadro = esquema em tópicos para copiar no quadro; dicas = mediação, expectativas de resposta e gabaritos. Dentro dos blocos use apenas parágrafos e listas iniciadas por "- ". Tabelas com "|" e primeira linha de cabeçalho. Sem HTML. **Negrito** só em termos-chave. NUNCA escreva saudações ou aberturas de cortesia nas notas do professor (nada de "Bom dia", "Olá", "Pessoal", "Turma,"): comece direto pelo conteúdo. Use sempre o rótulo "Nota do professor" e nunca "Fala do professor". Questões sempre dissertativas, nunca de múltipla escolha. Não invente códigos de habilidade: se não tiver certeza do código ou da redação oficial, use o que o professor informou e acrescente "(Conferir o código e a descrição no Plano de Curso/CRMG.)". Responda apenas com o documento, sem comentários antes ou depois.`;
+const CAPA=(v,c)=>`${c}\n\nProduza SOMENTE a parte inicial da sequência didática, nesta ordem:\n# Título criativo sobre o tema\nUma linha em negrito: **Sequência didática · ${v.c} · ${v.y}**\nUma frase curta e inspiradora e, em outra linha, "Roteiro completo de ${v.n} aulas · notas do professor · esquemas para o quadro · atividades e avaliação".\nTabela Campo|Conteúdo com as linhas: Unidade temática; Habilidade BNCC; Duração (${v.n} aulas de ${v.d} minutos); Estrutura dos planos (cada aula traz o Plano de Aula na estrutura do Guia de Elaboração dos Planos de Aula da rede estadual: identificação, tema, objetivos, habilidades, metodologia, avaliação e observações, seguido do roteiro detalhado); Fio condutor (uma situação-problema ou desafio que costura as aulas); Ideia central.\n## Visão geral da sequência\nTabela Aula|Tema|Estratégia|Produto / evidência com exatamente ${v.n} linhas, em progressão lógica (problematização, conceitos, aplicação, produção criativa, fechamento com projeto ou avaliação).\n## Como ler este material\nUm bloco :::nota, um :::quadro e um :::dicas, cada um com uma frase explicando para que serve a caixa.\n## Materiais gerais\nLista.\n## Avaliação ao longo da sequência\nLista (processo, produtos, projeto final).`;
+const AULA=(v,c,ov,i)=>`${c}\n\nVisão geral já definida para a sequência (mantenha coerência com ela):\n${ov}\n\nEscreva SOMENTE a AULA ${i} de ${v.n}, que corresponde à linha ${i} da tabela de visão geral. Não repita a capa. Estrutura:\n## AULA ${i} — título da aula\nUma linha com os conceitos-chave.\n### PLANO DE AULA\nTabela Campo|Conteúdo, uma linha por campo: "1. Identificação" (Escola: ______ · Professor(a): ______ · Componente curricular: ${v.c} · Turma/Ano: ${v.y} ____ · Data: ___/___/____ · Duração: ${v.d} minutos); "2. Tema ou Unidade Temática"; "3. Objetivo geral"; "3. Objetivos específicos" (3 a 5 itens separados por ponto e vírgula); "4. Habilidades"; "5. Metodologia – Estratégias"; "5. Metodologia – Recursos"; "5. Metodologia – Início (com tempo)"; "5. Metodologia – Desenvolvimento (com tempo)"; "5. Metodologia – Fechamento (com tempo)"; "6. Avaliação"; "7. Observações".\n### ROTEIRO DA AULA\nBlocos cronometrados cujos tempos somam ${v.d} minutos. Cada bloco começa com uma linha "#### 0–8 min Título do bloco" e traz: :::nota com texto falado (2 a 4 parágrafos, com números e exemplos concretos e fórmulas quando houver), :::quadro com o esquema para copiar no caderno e :::dicas com mediação e expectativas de resposta. Em aulas de conteúdo inclua demonstração ou exemplo calculado; em aulas de aplicação inclua casos ou atividades com enunciado completo e gabarito em :::dicas; em aula de fechamento inclua revisão em gincana, orientação do projeto final com rubrica em tabela (Critério|Pontos|O que avaliar) e autoavaliação.\n### Questões para registro no caderno\n4 questões dissertativas numeradas e um bloco :::dicas com o gabarito rápido.`;
+let parts=[],pend=false,busy=false;
+function show(){if(pend)return;pend=true;requestAnimationFrame(()=>{pend=false;const o=$("gout");o.innerHTML="";o.appendChild(md(parts.filter(Boolean).join("\n\n")))})}
+function fillSel(){const s=$("gsave");s.innerHTML="";topics.forEach(t=>{const o=document.createElement("option");o.value=t.id;o.textContent=t.icon+" "+t.name;if(t.name==="Roteiros de aulas")o.selected=true;s.appendChild(o)})}
+async function gerar(){
+ if(busy)return;
+ const v={t:$("gt").value.trim(),y:$("gy").value,c:$("gc").value.trim()||"Ciências",n:+$("gn").value,d:+$("gd").value||50,h:$("gh").value.trim(),x:$("gx").value.trim()};
+ if(!v.t){$("gst").textContent="Informe o tema da sequência.";return}
+ let sample=null;try{sample=await claude.use("sample")}catch(e){}
+ if(!sample){$("gst").textContent="O gerador precisa do Claude: abra o app pelo claude.ai, logado na sua conta.";return}
+ busy=true;parts=[];$("ggo").disabled=true;$("gact").style.display="none";$("gout").innerHTML="";
+ const c=`Tema: ${v.t}. Componente: ${v.c}. Turma: ${v.y}. Número de aulas: ${v.n}. Duração de cada aula: ${v.d} minutos.`+(v.h?` Habilidade informada: ${v.h}.`:"")+(v.x?` Orientações extras do professor: ${v.x}`:"");
+ try{
+  for(let i=0;i<=v.n;i++){
+   $("gst").textContent=i?"Gerando a aula "+i+" de "+v.n+"…":"Gerando a visão geral…";
+   const r=await sample(PAT+"\n\n"+(i?AULA(v,c,parts[0],i):CAPA(v,c)),{cache:false,onText:({text})=>{parts[i]=text;show()}});
+   parts[i]=r.text;show();
+  }
+  $("gst").textContent="Pronta! Revise, salve em uma pasta ou baixe.";
+ }catch(e){
+  $("gst").textContent=e&&e.code==="not_granted"?"Permissão negada para usar o Claude nesta página.":e&&e.code==="rate_limited"?"Limite de uso atingido. Tente de novo em alguns minutos.":"Não foi possível gerar tudo"+(e&&e.message?": "+e.message:".");
+ }
+ busy=false;$("ggo").disabled=false;if(parts.some(Boolean))$("gact").style.display="flex";
+}
+$("ggo").onclick=gerar;
+const gtext=()=>parts.filter(Boolean).join("\n\n");
+const gname=()=>($("gt").value.trim()||"Sequência").replace(/[\\/:*?\"<>|]/g,"");
+async function makePdf(){
+ if(!window.html2pdf)await loadScript(CDN+"html2pdf.js/0.10.1/html2pdf.bundle.min.js");
+ const h=document.createElement("div");h.style.cssText="position:fixed;left:-10000px;top:0;width:760px;background:#fff;color:#17212f;font-family:Arial,sans-serif;padding:8px";
+ h.appendChild(md(gtext()));document.body.appendChild(h);
+ try{return await html2pdf().set({margin:[10,10,12,10],image:{type:"jpeg",quality:.92},html2canvas:{scale:2,backgroundColor:"#fff"},jsPDF:{unit:"mm",format:"a4"},pagebreak:{mode:["css","legacy"],avoid:["tr",".bx","h3","h4"]}}).from(h).outputPdf("blob")}
+ finally{h.remove()}}
+$("gsv").onclick=async()=>{const tp=$("gsave").value,nm=topics.find(t=>t.id===tp).name;$("gst").textContent="Gerando o PDF…";
+ try{await saveBlob(await makePdf(),"Sequência - "+gname()+".pdf",tp);$("gst").textContent="PDF salvo na pasta “"+nm+"”."}
+ catch(e){await saveBlob(new Blob([gtext()],{type:"text/markdown"}),"Sequência - "+gname()+".md",tp);$("gst").textContent="Não consegui gerar o PDF; salvei como texto formatado na pasta “"+nm+"”."}};
+$("gdl").onclick=async()=>{$("gst").textContent="Gerando o PDF…";try{const d=await claude.use("downloads");if(!d)throw 0;const b=await makePdf();await d.save({filename:"Sequencia - "+gname()+".pdf",data:b});$("gst").textContent="PDF enviado para download."}catch(e){$("gst").textContent="Não foi possível baixar o PDF aqui. Use Salvar na pasta."}};
+const _u1=async()=>{const tp=$("gsave").value;await saveBlob(new Blob([gtext()],{type:"text/markdown"}),"Sequência - "+gname()+".md",tp);$("gst").textContent="Salva na pasta “"+topics.find(t=>t.id===tp).name+"”."};
+$("gcp").onclick=async()=>{try{await navigator.clipboard.writeText(gtext());$("gst").textContent="Copiado!"}catch(e){$("gst").textContent="Não foi possível copiar aqui. Use Salvar ou Baixar."}};
+const _u2=async()=>{try{const d=await claude.use("downloads");if(!d)throw 0;const w=md(gtext());await d.save({filename:"Sequencia - "+gname()+".html",data:"<!DOCTYPE html><html lang=\"pt-BR\"><head><meta charset=\"utf-8\"><title>Sequência didática</title><style>"+DCSS+"</style></head><body style=\"margin:20px;background:#fff;color:#17212f;font-family:Arial,sans-serif\">"+w.outerHTML+"</body></html>"});$("gst").textContent="Arquivo enviado para download."}catch(e){$("gst").textContent="Não foi possível baixar aqui. Use Salvar na pasta."}};
+function net(){let b=$("net");if(!b){b=document.createElement("div");b.id="net";b.style.cssText="position:fixed;bottom:calc(10px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:#333;color:#fff;font-size:12px;padding:6px 12px;border-radius:999px;z-index:30;display:none;white-space:nowrap";b.textContent="Modo offline: seus arquivos continuam salvos";document.body.appendChild(b)}b.style.display=navigator.onLine?"none":"block"}
+addEventListener("online",net);addEventListener("offline",net);net();
+document.querySelectorAll(".modal").forEach(m=>m.addEventListener("click",e=>{if(e.target===m)m.classList.remove("show")}));
+init();
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+</script>
+</body>
+</html>
