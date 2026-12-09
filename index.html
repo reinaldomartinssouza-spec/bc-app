@@ -121,9 +121,9 @@ header{background:linear-gradient(115deg,var(--deep),var(--accent2))}
 <label style="font-size:13px;font-weight:700" for="noteIcon">Ícone</label><select class="field" id="noteIcon"><option>📝</option><option>📚</option><option>💡</option><option>🧬</option><option>🔬</option><option>🧪</option><option>🌱</option><option>📌</option><option>⭐</option><option>🎯</option><option>📖</option><option>✏️</option><option>🗂️</option><option>🏫</option></select>
 <label style="font-size:13px;font-weight:700" for="noteFolder">Pasta onde ficará salva (também permite mover)</label><select class="field" id="noteFolder"></select>
 <label style="font-size:13px;font-weight:700" for="noteText">Texto da anotação</label><textarea class="field" id="noteText" rows="4" placeholder="Escreva suas ideias, lembretes ou planejamento..."></textarea>
-<label style="font-size:13px;font-weight:700">Quadro de desenho livre</label>
+<div id="noteDrawArea" hidden><label style="font-size:13px;font-weight:700">Quadro de desenho livre</label>
 <div style="display:flex;gap:7px;flex-wrap:wrap;margin:5px 0 8px"><button type="button" class="mini" id="notePen">✏️ Caneta</button><button type="button" class="mini" id="noteEraser">⌫ Borracha</button><input id="noteColor" type="color" value="#1769d2" aria-label="Cor do traço" style="width:42px;height:34px;border:0"><input id="noteSize" type="range" min="2" max="18" value="4" aria-label="Espessura do traço"><button type="button" class="mini" id="noteClear">Limpar desenho</button></div>
-<canvas id="noteCanvas" style="width:100%;height:210px;display:block;border:1px solid #dce5f0;border-radius:12px;background:white;touch-action:none"></canvas>
+<canvas id="noteCanvas" style="width:100%;height:210px;display:block;border:1px solid #dce5f0;border-radius:12px;background:white;touch-action:none"></canvas></div>
 <div class="row"><button class="btn alt" id="noteCancel">Cancelar</button><button class="btn alt" id="noteDelete" style="display:none;color:#c33">Excluir</button><button class="btn" id="noteSave">Salvar anotação</button></div>
 </div></div>
 <div class="modal" id="cameraModal"><div class="box"><h2>Câmera</h2><video id="vid" autoplay playsinline muted></video><p id="camerr"></p><div class="row"><button class="btn alt" id="camClose">Fechar</button><button class="btn alt" id="camFlip">Virar</button><button class="btn alt" id="camNative">Câmera do celular</button><button class="btn" id="snap">Capturar</button></div></div></div>
@@ -138,7 +138,7 @@ const $=id=>document.getElementById(id),uid=()=>Date.now().toString(36)+Math.ran
 let db=null,storageReady=false,topics=[],files=[],cur=null,tab="home",editing=null,pickEmo="📚",stream=null,facing="environment",delAction=null,pdfState=null,movingFile=null,editingNote=null,noteDrawing=false,noteErase=false;
 const dcache=new Map(),CDN="https://cdnjs.cloudflare.com/ajax/libs/";
 const $safe=id=>document.getElementById(id)||{};
-const BUILD="v12-2026-12-08",STORES=["topics","files","agenda","notes"];
+const BUILD="v13-2026-12-09",STORES=["topics","files","agenda","notes"];
 const T0=Date.now(),initSteps=[];let memMode=false,initDone=false;
 function step(m){initSteps.push(((Date.now()-T0)/1000).toFixed(1)+"s "+m);console.log("[init]",m);if(!initDone)paintInit()}
 function paintInit(force){let box=document.getElementById("initBox");if(!box){box=document.createElement("div");box.id="initBox";box.style.cssText="position:fixed;left:12px;right:12px;top:130px;z-index:9999;background:#fff;color:#17345d;border:1px solid #c9d7ea;border-radius:16px;padding:14px;box-shadow:0 10px 30px #0004;font-size:13px;max-height:62vh;overflow:auto";document.body.appendChild(box)}
@@ -263,7 +263,7 @@ function meetingsScreen(s){
   let cm="";arr.forEach(n=>{const d=noteDay(n),mk=d.slice(0,7);if(mk!==cm){cm=mk;const h=document.createElement("h3");h.className="section-title";h.textContent="🗓️ "+MES[+mk.slice(5)-1].replace(/^./,c=>c.toUpperCase())+" de "+mk.slice(0,4);list.appendChild(h)}
    const dt=new Date(+d.slice(0,4),+d.slice(5,7)-1,+d.slice(8,10));const c=document.createElement("article");c.className="meet-card";c.innerHTML='<div class="meet-date"><b></b><span></span><small></small></div><div class="meet-body"><div class="meet-title"></div><p></p><div class="meet-acts"><button class="mini">Abrir / Editar</button><button class="mini">Excluir</button></div></div>';
    c.querySelector(".meet-date b").textContent=String(dt.getDate()).padStart(2,"0");c.querySelector(".meet-date span").textContent=MES[dt.getMonth()].slice(0,3);c.querySelector(".meet-date small").textContent=SEM[dt.getDay()];
-   c.querySelector(".meet-title").textContent=(n.icon||"📌")+" "+n.title;c.querySelector("p").textContent=(n.text||(n.drawing?"Reunião com desenho":"")).slice(0,220);
+   c.querySelector(".meet-title").textContent=(n.icon||"📌")+" "+n.title;c.querySelector("p").textContent=(n.text||"").slice(0,220);
    const[ed,del]=c.querySelectorAll(".meet-acts button");ed.onclick=()=>openNote(n);del.onclick=()=>{if(confirm("Excluir esta reunião?")){appNotes=appNotes.filter(x=>x.id!==n.id);pendingClear("notes",n.id);remove("notes",n.id).then(()=>render()).catch(e=>alert("Falha ao excluir: "+e.message))}};list.appendChild(c)})};
  $("meetQ").oninput=draw;mm.onchange=draw;draw()}
 function notesScreen(s){
@@ -271,14 +271,14 @@ function notesScreen(s){
  const plain=appNotes.filter(n=>!isMeeting(n)),nm=appNotes.length-plain.length;const info=document.createElement("button");info.className="link";info.textContent="👥 Ver reuniões ("+nm+")";info.onclick=()=>{tab="meetings";render()};
  const add=document.createElement("button");add.className="btn";add.textContent="＋ Nova anotação";add.onclick=()=>openNote();
  top.append(info,add);s.appendChild(top);
- if(!plain.length){const e=document.createElement("div");e.className="empty";e.textContent="Seu caderno está vazio. Crie uma anotação para cada assunto, escreva ou desenhe e escolha em qual pasta salvar.";s.appendChild(e);return}
+ if(!plain.length){const e=document.createElement("div");e.className="empty";e.textContent="Seu caderno está vazio. Crie uma anotação para cada assunto, escreva e escolha em qual pasta salvar.";s.appendChild(e);return}
  topics.forEach(t=>{const arr=plain.filter(n=>n.folder===t.id);if(!arr.length)return;
  const h=document.createElement("h3");h.className="section-title";h.textContent=t.icon+" "+t.name+" · "+arr.length;s.appendChild(h);
  arr.sort((a,b)=>b.updated-a.updated).forEach(n=>{const card=document.createElement("article");card.style.cssText="background:white;border:1px solid var(--line);border-left:5px solid "+(n.color||"#1769d2")+";border-radius:14px;padding:12px;margin-bottom:9px";
  const title=document.createElement("div");title.style.cssText="font-weight:750;font-size:14px";title.textContent=(n.icon||"📝")+" "+n.title;
- const preview=document.createElement("p");preview.style.cssText="font-size:12px;color:var(--muted);white-space:pre-wrap;margin:7px 0";preview.textContent=(n.text||"Anotação com desenho").slice(0,180);
+ const preview=document.createElement("p");preview.style.cssText="font-size:12px;color:var(--muted);white-space:pre-wrap;margin:7px 0";preview.textContent=(n.text||"").slice(0,180);
  card.append(title,preview);
- if(n.drawing){const im=document.createElement("img");im.src=n.drawing;im.alt="Desenho da anotação";im.style.cssText="max-width:100%;max-height:120px;object-fit:contain;border-radius:8px;background:#fff";card.appendChild(im)}
+ if(false){const im=document.createElement("img");im.style.cssText="max-width:100%;max-height:120px;object-fit:contain;border-radius:8px;background:#fff";card.appendChild(im)}
  const actions=document.createElement("div");actions.style.cssText="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px";
  const edit=document.createElement("button");edit.className="mini";edit.textContent="Abrir / Editar";edit.onclick=()=>openNote(n);
  const move=document.createElement("button");move.className="mini move";move.textContent="↗ Mover pasta";move.onclick=()=>openNote(n);
@@ -312,7 +312,7 @@ $("noteEraser").onclick=()=>{noteErase=true};
 $("noteClear").onclick=()=>{const c=$("noteCanvas"),ctx=c.getContext("2d");ctx.fillStyle="#fff";ctx.fillRect(0,0,c.width,c.height)};
 $("noteCancel").onclick=()=>$("noteModal").classList.remove("show");
 $("noteSave").onclick=async()=>{const title=$("noteTitle").value.trim();if(!title){alert("Dê um título para a anotação.");return}
- const obj={id:editingNote?.id||uid(),title,icon:$("noteIcon").value,folder:$("noteFolder").value,text:$("noteText").value.trim(),drawing:$("noteCanvas").toDataURL("image/jpeg",.72),color:$("noteColor").value,updated:Date.now(),date:$("noteDate").value||todayISO(),kind:noteKind};
+ const obj={id:editingNote?.id||uid(),title,icon:$("noteIcon").value,folder:$("noteFolder").value,text:$("noteText").value.trim(),drawing:"",color:$("noteColor").value,updated:Date.now(),date:$("noteDate").value||todayISO(),kind:noteKind};
  if(editingNote)appNotes=appNotes.map(x=>x.id===obj.id?obj:x);else appNotes.push(obj);
  if(await saveNotes(obj)){$("noteModal").classList.remove("show");tab=obj.kind==="reuniao"?"meetings":"notes";render()}
 };

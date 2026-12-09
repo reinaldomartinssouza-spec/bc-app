@@ -1,7 +1,7 @@
 
 // Service worker do BC Biologia e Ciências 2027
 // Rede primeiro: sempre tenta buscar a versão nova; usa o cache só se estiver sem internet.
-const CACHE = 'bc-app-v10';
+const CACHE = 'bc-app-v11';
 const CORE = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', event => {
