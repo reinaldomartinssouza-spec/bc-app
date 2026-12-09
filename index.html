@@ -85,6 +85,11 @@ header{background:linear-gradient(115deg,var(--deep),var(--accent2))}
 .hsec-head span{display:flex;gap:6px}
 .sub-sec{background:#fff;border:1px solid #e2eaf4;border-radius:18px;padding:14px;margin:12px 0}.sub-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr))!important}
 .card-actions{display:grid!important;grid-template-columns:1fr 1fr;gap:6px}.card-actions .mini{width:100%}
+.meet-top{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,200px);gap:8px;align-items:center;margin-bottom:6px}.meet-top .field{margin:0}
+@media(max-width:600px){.meet-top{grid-template-columns:1fr 1fr}.meet-top #newMeet{grid-column:1/-1}}
+.meet-card{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:9px;box-shadow:0 4px 12px #1432550a}
+.meet-date{background:linear-gradient(145deg,var(--tint),var(--tint2));border-radius:12px;text-align:center;padding:8px 4px;color:var(--accent);align-self:start}.meet-date b{display:block;font-size:24px;line-height:1}.meet-date span{display:block;font-weight:800;text-transform:uppercase;font-size:12px}.meet-date small{display:block;font-size:11px;color:var(--muted)}
+.meet-title{font-weight:750;font-size:15px}.meet-body p{font-size:13px;color:var(--muted);white-space:pre-wrap;margin:6px 0}.meet-acts{display:flex;gap:6px;flex-wrap:wrap}
 </style>
 </head>
 <body>
@@ -112,6 +117,7 @@ header{background:linear-gradient(115deg,var(--deep),var(--accent2))}
 <div class="modal" id="noteModal"><div class="box">
 <h2 id="noteModalTitle">Nova anotação</h2>
 <label style="font-size:13px;font-weight:700" for="noteTitle">Assunto</label><input class="field" id="noteTitle" maxlength="90" placeholder="Ex.: Ideias para aula de genética">
+<label style="font-size:13px;font-weight:700" for="noteDate">Data</label><input class="field" type="date" id="noteDate">
 <label style="font-size:13px;font-weight:700" for="noteIcon">Ícone</label><select class="field" id="noteIcon"><option>📝</option><option>📚</option><option>💡</option><option>🧬</option><option>🔬</option><option>🧪</option><option>🌱</option><option>📌</option><option>⭐</option><option>🎯</option><option>📖</option><option>✏️</option><option>🗂️</option><option>🏫</option></select>
 <label style="font-size:13px;font-weight:700" for="noteFolder">Pasta onde ficará salva (também permite mover)</label><select class="field" id="noteFolder"></select>
 <label style="font-size:13px;font-weight:700" for="noteText">Texto da anotação</label><textarea class="field" id="noteText" rows="4" placeholder="Escreva suas ideias, lembretes ou planejamento..."></textarea>
@@ -132,7 +138,7 @@ const $=id=>document.getElementById(id),uid=()=>Date.now().toString(36)+Math.ran
 let db=null,storageReady=false,topics=[],files=[],cur=null,tab="home",editing=null,pickEmo="📚",stream=null,facing="environment",delAction=null,pdfState=null,movingFile=null,editingNote=null,noteDrawing=false,noteErase=false;
 const dcache=new Map(),CDN="https://cdnjs.cloudflare.com/ajax/libs/";
 const $safe=id=>document.getElementById(id)||{};
-const BUILD="v11-2026-12-08",STORES=["topics","files","agenda","notes"];
+const BUILD="v12-2026-12-08",STORES=["topics","files","agenda","notes"];
 const T0=Date.now(),initSteps=[];let memMode=false,initDone=false;
 function step(m){initSteps.push(((Date.now()-T0)/1000).toFixed(1)+"s "+m);console.log("[init]",m);if(!initDone)paintInit()}
 function paintInit(force){let box=document.getElementById("initBox");if(!box){box=document.createElement("div");box.id="initBox";box.style.cssText="position:fixed;left:12px;right:12px;top:130px;z-index:9999;background:#fff;color:#17345d;border:1px solid #c9d7ea;border-radius:16px;padding:14px;box-shadow:0 10px 30px #0004;font-size:13px;max-height:62vh;overflow:auto";document.body.appendChild(box)}
@@ -166,6 +172,7 @@ else if(tab==="folder"){const t=topics.find(x=>x.id===cur);updateHeader(t?t.icon
 else if(tab==="photos"||tab==="docs"||tab==="favorites"){const labels={photos:"Fotos",docs:"Documentos",favorites:"Favoritos"};updateHeader(labels[tab],"Materiais organizados");filteredScreen(s)}
 else if(tab==="agenda"){updateHeader("Minha agenda","Calendário e compromissos");agendaScreen(s)}
 else if(tab==="notes"){updateHeader("Minhas anotações","Ideias, rascunhos e desenhos");notesScreen(s)}
+else if(tab==="meetings"){updateHeader("👥 Reuniões","Anotações de reunião por data");meetingsScreen(s)}
 else if(tab==="vistos"){updateHeader("Vistos no Caderno","Turmas, QR Codes e relatórios");const f=document.createElement("iframe");f.src="vistos-no-caderno.html";f.title="Vistos no Caderno";f.allow="camera; fullscreen";s.appendChild(f)}
 }
 function homeScreen(s){const recent=sortedFiles(files).slice(0,6),resume=sortedFiles(files.filter(f=>f.lastPage||f.lastOpened)).slice(0,1),d=new Date();
@@ -173,7 +180,7 @@ const hoje=d.toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"lon
 s.innerHTML=`<section class="hero"><p class="hero-date"></p><h2>Bem-vindo!</h2><p>Biologia e Ciências · Planejamento, aulas e materiais em um só lugar.</p></section>
 <input class="global-search" id="globalSearch" type="search" placeholder="🔎 Buscar turmas, arquivos, eventos e anotações…" autocomplete="off"><div id="searchResults" class="search-results"></div>
 <section class="hsec" id="secTurmas"><div class="hsec-head"><h3>🏫 Minhas turmas</h3><span><button class="link" data-action="organize">Organizar</button><button class="link" data-action="folders">Ver todas</button></span></div><div class="folder-grid" id="homeTurmas"></div></section>
-<section class="hsec"><div class="hsec-head"><h3>🧰 Ferramentas</h3></div><div class="quick tools"><button data-action="vistos"><span>✅</span><strong>Vistos no caderno</strong><small>Turmas, QR Codes e relatórios</small></button><button data-action="aulas"><span>✨</span><strong>Gerador de aulas</strong><small>Abre no Claude</small></button><button data-action="notes"><span>🖊️</span><strong>Anotações</strong><small>Ideias e rascunhos</small></button><button data-action="favorites"><span>⭐</span><strong>Favoritos</strong><small>Materiais marcados</small></button><button data-action="importGen"><span>📥</span><strong>Salvar do gerador</strong><small>Guardar aula gerada numa turma</small></button></div></section>
+<section class="hsec"><div class="hsec-head"><h3>🧰 Ferramentas</h3></div><div class="quick tools"><button data-action="vistos"><span>✅</span><strong>Vistos no caderno</strong><small>Turmas, QR Codes e relatórios</small></button><button data-action="aulas"><span>✨</span><strong>Gerador de aulas</strong><small>Abre no Claude</small></button><button data-action="meetings"><span>👥</span><strong>Reuniões</strong><small>Anotações por data</small></button><button data-action="notes"><span>🖊️</span><strong>Anotações</strong><small>Ideias e rascunhos</small></button><button data-action="favorites"><span>⭐</span><strong>Favoritos</strong><small>Materiais marcados</small></button><button data-action="importGen"><span>📥</span><strong>Salvar do gerador</strong><small>Guardar aula gerada numa turma</small></button></div></section>
 <section class="hsec" id="secAgenda"><div class="hsec-head"><h3>🗓️ Próximos eventos</h3><button class="link" data-action="agenda">Abrir agenda</button></div></section>
 <section class="hsec" id="secRecentes"><div class="hsec-head"><h3>🕘 Materiais recentes</h3></div></section>
 <div class="home-foot"><button class="link" data-action="manager">⚙️ Personalizar aplicativo</button></div>`;
@@ -244,13 +251,28 @@ $('eventDelete').onclick=()=>{if(!editingEvent)return;if(confirm("Excluir este c
 // Anotações em texto e desenho, organizadas nas pastas existentes.
 let appNotes=[];
 async function saveNotes(item){try{if(item)await put("notes",item);else for(const n of appNotes)await put("notes",n);return true}catch(e){console.error(e);if(item){if(pendingAdd('notes',item)){alert("O banco do aparelho falhou ("+errText(e)+"), mas a anotação foi guardada em uma cópia de emergência e será sincronizada ao reabrir o app. ["+BUILD+"]");return true}const lite={...item,drawing:""};if(pendingAdd('notes',lite)){alert("O banco falhou ("+errText(e)+") e o desenho era grande demais para a cópia de emergência. O texto da anotação foi guardado sem o desenho. ["+BUILD+"]");return true}}alert("Não foi possível salvar as anotações: "+errText(e)+" ["+BUILD+"]");return false}}
+function meetingsScreen(s){
+ const MES=["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"],SEM=["dom","seg","ter","qua","qui","sex","sáb"];
+ const all=appNotes.filter(isMeeting).sort((a,b)=>noteDay(b).localeCompare(noteDay(a))||(b.updated-a.updated));
+ const months=[...new Set(all.map(n=>noteDay(n).slice(0,7)))];
+ const top=document.createElement("div");top.className="meet-top";top.innerHTML='<button class="btn" id="newMeet">＋ Nova reunião</button><input class="field" id="meetQ" type="search" placeholder="🔎 Buscar nas reuniões"><select class="field" id="meetM"><option value="">Todos os meses</option></select>';s.appendChild(top);
+ const mm=$("meetM");months.forEach(m=>{const o=document.createElement("option");o.value=m;o.textContent=MES[+m.slice(5)-1]+" de "+m.slice(0,4);mm.appendChild(o)});
+ const list=document.createElement("div");s.appendChild(list);$("newMeet").onclick=()=>openNote(null,{kind:"reuniao"});
+ const draw=()=>{list.innerHTML="";const q=$("meetQ").value.trim().toLocaleLowerCase("pt-BR"),m=mm.value;const arr=all.filter(n=>(!m||noteDay(n).startsWith(m))&&(!q||(n.title+" "+(n.text||"")).toLocaleLowerCase("pt-BR").includes(q)));
+  if(!arr.length){list.innerHTML='<div class="empty">'+(all.length?"Nenhuma reunião encontrada.":"Nenhuma reunião registrada ainda. Toque em “＋ Nova reunião” para anotar a primeira, com a data dela.")+'</div>';return}
+  let cm="";arr.forEach(n=>{const d=noteDay(n),mk=d.slice(0,7);if(mk!==cm){cm=mk;const h=document.createElement("h3");h.className="section-title";h.textContent="🗓️ "+MES[+mk.slice(5)-1].replace(/^./,c=>c.toUpperCase())+" de "+mk.slice(0,4);list.appendChild(h)}
+   const dt=new Date(+d.slice(0,4),+d.slice(5,7)-1,+d.slice(8,10));const c=document.createElement("article");c.className="meet-card";c.innerHTML='<div class="meet-date"><b></b><span></span><small></small></div><div class="meet-body"><div class="meet-title"></div><p></p><div class="meet-acts"><button class="mini">Abrir / Editar</button><button class="mini">Excluir</button></div></div>';
+   c.querySelector(".meet-date b").textContent=String(dt.getDate()).padStart(2,"0");c.querySelector(".meet-date span").textContent=MES[dt.getMonth()].slice(0,3);c.querySelector(".meet-date small").textContent=SEM[dt.getDay()];
+   c.querySelector(".meet-title").textContent=(n.icon||"📌")+" "+n.title;c.querySelector("p").textContent=(n.text||(n.drawing?"Reunião com desenho":"")).slice(0,220);
+   const[ed,del]=c.querySelectorAll(".meet-acts button");ed.onclick=()=>openNote(n);del.onclick=()=>{if(confirm("Excluir esta reunião?")){appNotes=appNotes.filter(x=>x.id!==n.id);pendingClear("notes",n.id);remove("notes",n.id).then(()=>render()).catch(e=>alert("Falha ao excluir: "+e.message))}};list.appendChild(c)})};
+ $("meetQ").oninput=draw;mm.onchange=draw;draw()}
 function notesScreen(s){
  const top=document.createElement("div");top.style.cssText="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px";
- const info=document.createElement("span");info.style.cssText="font-size:12px;color:var(--muted)";info.textContent=appNotes.length+" anotações salvas";
+ const plain=appNotes.filter(n=>!isMeeting(n)),nm=appNotes.length-plain.length;const info=document.createElement("button");info.className="link";info.textContent="👥 Ver reuniões ("+nm+")";info.onclick=()=>{tab="meetings";render()};
  const add=document.createElement("button");add.className="btn";add.textContent="＋ Nova anotação";add.onclick=()=>openNote();
  top.append(info,add);s.appendChild(top);
- if(!appNotes.length){const e=document.createElement("div");e.className="empty";e.textContent="Seu caderno está vazio. Crie uma anotação para cada assunto, escreva ou desenhe e escolha em qual pasta salvar.";s.appendChild(e);return}
- topics.forEach(t=>{const arr=appNotes.filter(n=>n.folder===t.id);if(!arr.length)return;
+ if(!plain.length){const e=document.createElement("div");e.className="empty";e.textContent="Seu caderno está vazio. Crie uma anotação para cada assunto, escreva ou desenhe e escolha em qual pasta salvar.";s.appendChild(e);return}
+ topics.forEach(t=>{const arr=plain.filter(n=>n.folder===t.id);if(!arr.length)return;
  const h=document.createElement("h3");h.className="section-title";h.textContent=t.icon+" "+t.name+" · "+arr.length;s.appendChild(h);
  arr.sort((a,b)=>b.updated-a.updated).forEach(n=>{const card=document.createElement("article");card.style.cssText="background:white;border:1px solid var(--line);border-left:5px solid "+(n.color||"#1769d2")+";border-radius:14px;padding:12px;margin-bottom:9px";
  const title=document.createElement("div");title.style.cssText="font-weight:750;font-size:14px";title.textContent=(n.icon||"📝")+" "+n.title;
@@ -273,11 +295,16 @@ function setupNoteCanvas(data=""){
  c.onpointermove=e=>{if(!noteDrawing)return;const p=point(e);ctx.lineCap="round";ctx.lineJoin="round";ctx.lineWidth=Number($("noteSize").value);ctx.strokeStyle=noteErase?"#ffffff":$("noteColor").value;ctx.lineTo(p.x,p.y);ctx.stroke()};
  c.onpointerup=c.onpointercancel=()=>{noteDrawing=false;ctx.closePath()};
 }
-function openNote(n=null){
- editingNote=n;noteErase=false;$("noteModalTitle").textContent=n?"Editar anotação":"Nova anotação";
- $("noteTitle").value=n?.title||"";$("noteIcon").value=n?.icon||"📝";$("noteText").value=n?.text||"";
+const todayISO=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const meetTopic=()=>topics.find(t=>t.name.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().includes("reunio"));
+const isMeeting=n=>n.kind==="reuniao"||(!n.kind&&meetTopic()&&n.folder===meetTopic().id);
+const noteDay=n=>n.date||(()=>{const d=new Date(n.updated||Date.now());return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")})();
+let noteKind=null;
+function openNote(n=null,opts={}){
+ editingNote=n;noteErase=false;noteKind=n?(isMeeting(n)?"reuniao":(n.kind||null)):(opts.kind||null);$("noteModalTitle").textContent=n?(noteKind==="reuniao"?"Editar reunião":"Editar anotação"):(noteKind==="reuniao"?"Nova reunião":"Nova anotação");$("noteDate").value=n?noteDay(n):todayISO();
+ $("noteTitle").value=n?.title||"";$("noteIcon").value=n?.icon||(noteKind==="reuniao"?"📌":"📝");$("noteText").value=n?.text||"";
  const sel=$("noteFolder");fillTopicSelect(sel);
- sel.value=n?.folder||cur||topics[0]?.id||"";$("noteDelete").style.display=n?"inline-block":"none";
+ sel.value=n?.folder||(noteKind==="reuniao"&&meetTopic()?meetTopic().id:null)||cur||topics[0]?.id||"";$("noteDelete").style.display=n?"inline-block":"none";
  $("noteModal").classList.add("show");requestAnimationFrame(()=>setupNoteCanvas(n?.drawing||""))
 }
 $("notePen").onclick=()=>{noteErase=false};
@@ -285,9 +312,9 @@ $("noteEraser").onclick=()=>{noteErase=true};
 $("noteClear").onclick=()=>{const c=$("noteCanvas"),ctx=c.getContext("2d");ctx.fillStyle="#fff";ctx.fillRect(0,0,c.width,c.height)};
 $("noteCancel").onclick=()=>$("noteModal").classList.remove("show");
 $("noteSave").onclick=async()=>{const title=$("noteTitle").value.trim();if(!title){alert("Dê um título para a anotação.");return}
- const obj={id:editingNote?.id||uid(),title,icon:$("noteIcon").value,folder:$("noteFolder").value,text:$("noteText").value.trim(),drawing:$("noteCanvas").toDataURL("image/jpeg",.72),color:$("noteColor").value,updated:Date.now()};
+ const obj={id:editingNote?.id||uid(),title,icon:$("noteIcon").value,folder:$("noteFolder").value,text:$("noteText").value.trim(),drawing:$("noteCanvas").toDataURL("image/jpeg",.72),color:$("noteColor").value,updated:Date.now(),date:$("noteDate").value||todayISO(),kind:noteKind};
  if(editingNote)appNotes=appNotes.map(x=>x.id===obj.id?obj:x);else appNotes.push(obj);
- if(await saveNotes(obj)){$("noteModal").classList.remove("show");tab="notes";render()}
+ if(await saveNotes(obj)){$("noteModal").classList.remove("show");tab=obj.kind==="reuniao"?"meetings":"notes";render()}
 };
 $("noteDelete").onclick=()=>{if(!editingNote)return;if(confirm("Excluir esta anotação?")){appNotes=appNotes.filter(x=>x.id!==editingNote.id);pendingClear("notes",editingNote.id);remove("notes",editingNote.id).catch(e=>alert("Falha ao excluir: "+e.message));$("noteModal").classList.remove("show");render()}};
 function filteredScreen(s){let arr=tab==="favorites"?files.filter(f=>f.favorite):tab==="photos"?files.filter(isImage):files.filter(f=>!isImage(f));arr=sortedFiles(arr);if(!arr.length){s.innerHTML='<div class="empty">Nenhum material encontrado nesta seção.</div>';return}const g=document.createElement("div");g.className="file-grid";arr.forEach(f=>g.appendChild(fileCard(f)));s.appendChild(g)}
@@ -304,10 +331,25 @@ if(isImage(f)){const img=document.createElement("img");img.src=await dataUrl(f);
 else if(ext==="pdf"||f.type==="application/pdf"){
 body.textContent="Carregando PDF…";if(!window.pdfjsLib){await loadScript(CDN+"pdf.js/3.11.174/pdf.min.js");pdfjsLib.GlobalWorkerOptions.workerSrc=CDN+"pdf.js/3.11.174/pdf.worker.min.js"}
 const pdf=await pdfjsLib.getDocument({data:new Uint8Array(await f.blob.arrayBuffer())}).promise;let page=Math.min(Math.max(1,Number(f.lastPage)||1),pdf.numPages);
-body.innerHTML="";const nav=document.createElement("div");nav.className="viewer-tools";const prev=document.createElement("button"),next=document.createElement("button"),label=document.createElement("strong");prev.textContent="← Anterior";next.textContent="Próxima →";let zoom=1,task=null;const zo=document.createElement("button"),zi=document.createElement("button");zo.textContent="－";zi.textContent="＋";zo.title="Diminuir zoom";zi.title="Aumentar zoom";nav.append(prev,label,next,zo,zi);body.appendChild(nav);const wrap=document.createElement("div");wrap.style.cssText="overflow:auto;max-width:100%;-webkit-overflow-scrolling:touch";const canvas=document.createElement("canvas");canvas.style.maxWidth="none";wrap.appendChild(canvas);body.appendChild(wrap);
-async function draw(){label.textContent=`Página ${page} de ${pdf.numPages}`;prev.disabled=page<=1;next.disabled=page>=pdf.numPages;zo.disabled=zoom<=1;zi.disabled=zoom>=3;const p=await pdf.getPage(page),base=p.getViewport({scale:1});const avail=Math.max(200,(body.clientWidth||innerWidth)-4);const css=Math.min(avail,900)/base.width*zoom;const dpr=Math.min(window.devicePixelRatio||1,3);let px=css*dpr;const maxPx=4096/base.width,maxArea=Math.sqrt(16e6/(base.width*base.height));px=Math.min(px,maxPx,maxArea);const vp=p.getViewport({scale:px});canvas.width=Math.floor(vp.width);canvas.height=Math.floor(vp.height);canvas.style.width=Math.floor(base.width*css)+"px";canvas.style.height=Math.floor(base.height*css)+"px";if(task)try{task.cancel()}catch(e){}task=p.render({canvasContext:canvas.getContext("2d"),viewport:vp});try{await task.promise}catch(e){if(e&&e.name==="RenderingCancelledException")return;throw e}f.lastPage=page;f.lastOpened=Date.now();softPut("files",f)}
-zo.onclick=async()=>{zoom=Math.max(1,zoom-0.5);await draw()};zi.onclick=async()=>{zoom=Math.min(3,zoom+0.5);await draw()};
-prev.onclick=async()=>{if(page>1){page--;await draw()}};next.onclick=async()=>{if(page<pdf.numPages){page++;await draw()}};await draw();pdfState={page};
+let mode="scroll";try{mode=localStorage.getItem("bc_pdf_mode")||"scroll"}catch(e){}let zoom=1,obs=null,saveT=null;
+body.innerHTML="";const nav=document.createElement("div");nav.className="viewer-tools";const mk=(t,ti)=>{const b=document.createElement("button");b.textContent=t;if(ti)b.title=ti;return b};
+const modeB=mk("","Alternar modo de leitura"),prev=mk("← Anterior"),next=mk("Próxima →"),label=document.createElement("strong"),zo=mk("－","Diminuir zoom"),zi=mk("＋","Aumentar zoom");nav.append(modeB,prev,label,next,zo,zi);body.appendChild(nav);
+const wrap=document.createElement("div");wrap.style.cssText="overflow:auto;max-width:100%;-webkit-overflow-scrolling:touch";body.appendChild(wrap);
+const sizes=[];for(let n=1;n<=pdf.numPages;n++){const pg=await pdf.getPage(n);sizes.push(pg.getViewport({scale:1}))}
+const cssScale=n=>Math.min(Math.max(200,(body.clientWidth||innerWidth)-4),900)/sizes[n-1].width*zoom;
+async function paint(canvas,n){const p=await pdf.getPage(n),base=sizes[n-1],css=cssScale(n),dpr=Math.min(window.devicePixelRatio||1,3);let px=Math.min(css*dpr,4096/base.width,Math.sqrt(16e6/(base.width*base.height)));const vp=p.getViewport({scale:px});canvas.width=Math.floor(vp.width);canvas.height=Math.floor(vp.height);if(canvas._task)try{canvas._task.cancel()}catch(e){}canvas._task=p.render({canvasContext:canvas.getContext("2d"),viewport:vp});try{await canvas._task.promise;canvas._done=true}catch(e){if(!(e&&e.name==="RenderingCancelledException"))throw e}}
+function sizeBox(c,n){const css=cssScale(n),b=sizes[n-1];c.style.width=Math.floor(b.width*css)+"px";c.style.height=Math.floor(b.height*css)+"px";c.style.maxWidth="none"}
+function remember(){f.lastPage=page;f.lastOpened=Date.now();clearTimeout(saveT);saveT=setTimeout(()=>softPut("files",f),600)}
+function setLabel(){label.textContent=`Página ${page} de ${pdf.numPages}`;prev.disabled=page<=1;next.disabled=page>=pdf.numPages;zo.disabled=zoom<=1;zi.disabled=zoom>=3}
+async function build(){if(obs){obs.disconnect();obs=null}wrap.innerHTML="";modeB.textContent=mode==="scroll"?"📄 Página por página":"📜 Rolagem contínua";prev.style.display=next.style.display=mode==="scroll"?"none":"";setLabel();
+ if(mode==="page"){const c=document.createElement("canvas");sizeBox(c,page);wrap.appendChild(c);await paint(c,page);remember();return}
+ const cs=[];for(let n=1;n<=pdf.numPages;n++){const c=document.createElement("canvas");c.dataset.n=n;sizeBox(c,n);c.style.marginBottom="10px";c.style.background="#fff";wrap.appendChild(c);cs.push(c)}
+ obs=new IntersectionObserver(es=>{es.forEach(e=>{const c=e.target,n=+c.dataset.n;if(e.isIntersecting){if(!c._done&&!c._busy){c._busy=true;paint(c,n).finally(()=>c._busy=false)}}else if(c._done){c.width=0;c.height=0;c._done=false}})},{rootMargin:"900px 0px"});cs.forEach(c=>obs.observe(c));
+ const onScroll=()=>{if(!wrap.isConnected||mode!=="scroll"){document.removeEventListener("scroll",onScroll,true);return}const mid=innerHeight*0.45;let c0=1;cs.forEach(c=>{if(c.getBoundingClientRect().top<mid)c0=+c.dataset.n});if(c0!==page){page=c0;setLabel();remember()}};document.addEventListener("scroll",onScroll,true);const od=obs.disconnect.bind(obs);obs.disconnect=()=>{od();document.removeEventListener("scroll",onScroll,true)};
+ const start=page;requestAnimationFrame(()=>{if(start>1)cs[start-1].scrollIntoView({block:"start"})})}
+modeB.onclick=async()=>{mode=mode==="scroll"?"page":"scroll";try{localStorage.setItem("bc_pdf_mode",mode)}catch(e){}await build()};
+zo.onclick=async()=>{zoom=Math.max(1,zoom-0.5);await build()};zi.onclick=async()=>{zoom=Math.min(3,zoom+0.5);await build()};
+prev.onclick=async()=>{if(page>1){page--;await build()}};next.onclick=async()=>{if(page<pdf.numPages){page++;await build()}};await build();pdfState={page};
 }else if(ext==="docx"){body.textContent="Carregando Word…";if(!window.mammoth)await loadScript(CDN+"mammoth/1.6.0/mammoth.browser.min.js");const res=await mammoth.convertToHtml({arrayBuffer:await f.blob.arrayBuffer()});body.innerHTML=res.value}
 else if(ext==="md"){body.appendChild(md(await f.blob.text()))}
 else if(f.type.startsWith("text/")||["txt","csv"].includes(ext)){const p=document.createElement("pre");p.textContent=await f.blob.text();body.appendChild(p)}
@@ -331,7 +373,7 @@ $("renameInput").onkeydown=e=>{if(e.key==="Enter")$("renameSave").click()};
 $("renameSave").onclick=async()=>{const f=renaming;if(!f)return;const b=$("renameInput").value.trim().replace(/[\\/:*?"<>|]+/g,"-");if(!b){alert("Digite um nome.");return}const old=f.name;f.name=b+$("renameExt").textContent;if(!await softPut("files",f)){f.name=old;alert("Não foi possível salvar o nome. Tente novamente.");return}$("renameModal").classList.remove("show");render()};
 function confirmAction(msg,action){$("confirmText").textContent=msg;delAction=action;$("confirmModal").classList.add("show")}
 $("confirmNo").onclick=()=>$("confirmModal").classList.remove("show");$("confirmYes").onclick=async()=>{$("confirmModal").classList.remove("show");if(delAction)await delAction()};
-$("headAction").onclick=()=>{if(tab==="folder"){const t=topics.find(x=>x.id===cur);if(t)openTopic(t)}else if(tab==="folders")openTopic();else if(tab==="agenda")openEvent();else if(tab==="notes")openNote();else openManager()};
+$("headAction").onclick=()=>{if(tab==="folder"){const t=topics.find(x=>x.id===cur);if(t)openTopic(t)}else if(tab==="folders")openTopic();else if(tab==="agenda")openEvent();else if(tab==="notes")openNote();else if(tab==="meetings")openNote(null,{kind:"reuniao"});else openManager()};
 $("back").onclick=()=>{if(tab==="folder"){const t=topics.find(x=>x.id===cur);if(t&&t.parent&&topics.some(x=>x.id===t.parent))cur=t.parent;else tab="folders"}else tab="home";render()};
 document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>{tab=b.dataset.tab;render()});
 const PALETTES={azul:{deep:'#12345f',accent2:'#1769b8',accent:'#1769d2',tint:'#eaf3ff',tint2:'#dceaff'},oceano:{deep:'#103b4a',accent2:'#087e8b',accent:'#0b8f9c',tint:'#e5f6f6',tint2:'#cceced'},verde:{deep:'#183f35',accent2:'#39795b',accent:'#4b936d',tint:'#edf7ef',tint2:'#d9eddf'},violeta:{deep:'#35264f',accent2:'#7254a3',accent:'#8063b5',tint:'#f2edfa',tint2:'#e4daf3'},grafite:{deep:'#26313d',accent2:'#526171',accent:'#64748b',tint:'#eef1f4',tint2:'#dce2e8'},terracota:{deep:'#59382f',accent2:'#a65e48',accent:'#bd7057',tint:'#fbf0eb',tint2:'#f1ddd3'}};
