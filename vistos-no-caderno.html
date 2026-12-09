@@ -110,6 +110,7 @@ td.al,th.al{text-align:left;white-space:normal}
 #toast button{background:none;border:0;color:#9db7ff;font-weight:600;cursor:pointer;min-height:36px}
 .note{font-size:14px;color:var(--mute);margin-top:30px;border-top:1px solid var(--line);padding-top:14px}
 @media(max-width:600px){table{font-size:13px}main{padding-top:16px}.li{grid-template-columns:auto minmax(0,1fr)}.li .acts{grid-column:1/-1}.li.vl{grid-template-columns:auto minmax(0,1fr) auto}.li.vl .acts{grid-column:auto;flex-wrap:nowrap}.li.vl .pts{width:64px!important}.saved{display:none}}
+.emb .brand{display:none}.emb .top{padding-block:6px}.emb .tpill{margin-left:0;width:100%}.emb .tpill select{max-width:none;flex:1}.emb .tpill #tsel{flex:1;display:flex}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -126,6 +127,7 @@ td.al,th.al{text-align:left;white-space:normal}
 <div id="modal" hidden></div>
 <div id="prog" hidden><div class="mbox"><div class="mbody"><h3 id="progT">Processando…</h3><div class="bar" style="margin-top:14px"><i id="progB" style="width:0"></i></div><p class="small mute" id="progS"></p></div></div></div>
 <div id="toast" aria-live="polite"></div>
+<script>try{if(window.top!==window.self)document.documentElement.classList.add('emb')}catch(e){document.documentElement.classList.add('emb')}</script>
 <script>
 {
 /* ---------- dados ---------- */
@@ -363,7 +365,7 @@ async function abrirCamera(){
   try{await script(CDN.jsqr);if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error('sem câmera');
     stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment',width:{ideal:1280}}});
   }catch(e){stream=null;const nome=e&&e.name||'';let why;
-    if(window.top!==window.self)why='Dentro do Claude o navegador não deixa a página usar a câmera ao vivo.';
+    if(/claude/i.test(location.hostname))why='Dentro do Claude o navegador não deixa a página usar a câmera ao vivo.';
     else if(!window.isSecureContext||!navigator.mediaDevices)why='O navegador só libera a câmera ao vivo para páginas abertas por um endereço https://. Aberto como arquivo no celular, ele bloqueia.';
     else if(nome==='NotAllowedError')why='A permissão da câmera foi negada. Toque no cadeado ao lado do endereço e permita a câmera.';
     else if(nome==='NotFoundError')why='Nenhuma câmera foi encontrada neste aparelho.';
