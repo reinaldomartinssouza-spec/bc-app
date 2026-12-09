@@ -6,7 +6,7 @@
 <title>Vistos no Caderno</title>
 <meta name="claude:search" content="Aplicativo para professores controlarem os vistos no caderno dos alunos. Cria turmas e listas de alunos, gera etiquetas com QR Code para colar nos cadernos, lê o QR pela câmera para lançar o visto de cada atividade e monta relatórios por etapa em PDF e planilha. Painel moderno por turma, em azul de caneta com destaque vermelho de correção.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE: calmo, prático, de sala de aula; ferramenta de trabalho rápida no intervalo entre alunos.
    IDEA: o caderno corrigido: azul da caneta do aluno, vermelho do visto do professor.
@@ -20,7 +20,7 @@
 --ok:light-dark(#0f7a43,#4ade80);--ok2:light-dark(#e2f6ea,#123522);--warn:light-dark(#8a5a00,#fbbf24);--warn2:light-dark(#fff3d6,#3d2e08)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Lexend,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Plus Jakarta Sans',system-ui,sans-serif;overflow-x:clip}
 button,input,select,textarea{font:inherit;color:inherit}
 h1,h2,h3{line-height:1.1;margin:0;text-wrap:balance;font-weight:600}
 h1{font-size:clamp(26px,4vw,40px)}h2{font-size:22px}h3{font-size:17px}
@@ -59,7 +59,7 @@ label.f{display:grid;gap:4px;font-size:14px;color:var(--mute)}
 .tcard:hover{transform:translateY(-2px);border-color:var(--blue)}
 .tcard h3{font-size:19px;overflow-wrap:anywhere}
 .ring{width:78px;height:78px}
-.ring text{font:600 17px Lexend,sans-serif;fill:var(--ink)}
+.ring text{font:600 17px 'Plus Jakarta Sans',sans-serif;fill:var(--ink)}
 .tacts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;border-top:1px solid var(--line);padding-top:8px}
 .kpis{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr))}
 .kpi b{display:block;font-size:clamp(28px,4vw,38px);line-height:1.1;font-weight:700}
@@ -111,6 +111,68 @@ td.al,th.al{text-align:left;white-space:normal}
 .note{font-size:14px;color:var(--mute);margin-top:30px;border-top:1px solid var(--line);padding-top:14px}
 @media(max-width:600px){table{font-size:13px}main{padding-top:16px}.li{grid-template-columns:auto minmax(0,1fr)}.li .acts{grid-column:1/-1}.li.vl{grid-template-columns:auto minmax(0,1fr) auto}.li.vl .acts{grid-column:auto;flex-wrap:nowrap}.li.vl .pts{width:64px!important}.saved{display:none}}
 .emb .brand{display:none}.emb .top{padding-block:6px}.emb .tpill{margin-left:0;width:100%}.emb .tpill select{max-width:none;flex:1}.emb .tpill #tsel{flex:1;display:flex}
+
+/* ---- acabamento sofisticado (mesmas funções) ---- */
+:root{--bg:light-dark(#f4f6fb,#0b1020);--panel:light-dark(#ffffff,#141a2e);--line:light-dark(#e4e9f2,#252d48);
+--deep:#12345f;--blue:#1d5fd1;--grad:linear-gradient(120deg,#12345f 0%,#1769b8 70%,#2a8ae6 100%);
+--sh:0 1px 2px rgba(18,52,95,.06),0 8px 24px rgba(18,52,95,.07);--sh2:0 2px 4px rgba(18,52,95,.08),0 16px 40px rgba(18,52,95,.14)}
+body{letter-spacing:-.005em;-webkit-font-smoothing:antialiased}
+h1{font-weight:800;letter-spacing:-.02em}h2{font-weight:700;letter-spacing:-.01em}
+.top{background:var(--grad);padding-top:14px;padding-bottom:8px}
+.tabs{background:linear-gradient(120deg,#12345f 0%,#1769b8 70%,#2a8ae6 100%);padding-top:4px;padding-bottom:10px;gap:6px;box-shadow:0 8px 24px rgba(18,52,95,.18)}
+.tabs button{border-radius:999px;min-height:40px;padding:8px 16px;color:rgba(255,255,255,.82);transition:background .2s,color .2s}
+.tabs button:hover{background:rgba(255,255,255,.12);color:#fff}
+.tabs button[aria-current=true]{background:#fff;color:var(--deep);font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.15)}
+.tpill select{border-radius:999px;background:rgba(255,255,255,.16);backdrop-filter:blur(6px)}
+.card{border:1px solid var(--line);border-radius:22px;box-shadow:var(--sh);background:var(--panel)}
+.tcard{position:relative;overflow:hidden}
+.tcard::before{content:"";position:absolute;inset:0 0 auto 0;height:5px;background:var(--grad)}
+.tcard:hover{transform:translateY(-3px);box-shadow:var(--sh2);border-color:transparent}
+.ring circle:last-of-type{stroke:url(#gr)}
+.btn{border-radius:14px;font-weight:600;transition:transform .15s,box-shadow .15s,background .15s;background:var(--panel)}
+.btn:hover{transform:translateY(-1px);box-shadow:var(--sh)}
+.btn.pri{background:linear-gradient(135deg,#1d5fd1,#2a8ae6);border:0;box-shadow:0 6px 16px rgba(29,95,209,.28)}
+.btn.pri:hover{box-shadow:0 10px 22px rgba(29,95,209,.36)}
+.btn.red{background:linear-gradient(135deg,#e11d48,#f43f5e);border:0}
+.btn.ghost{box-shadow:none}.btn.ghost:hover{background:var(--blue2)}
+input[type=text],input[type=number],input[type=date],input[type=search],select,textarea{border-radius:14px;background:var(--panel);transition:border-color .15s,box-shadow .15s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 4px rgba(29,95,209,.15)}
+.banner{background:var(--grad);color:#fff;border-radius:26px;padding:clamp(22px,4vw,38px);box-shadow:var(--sh2);position:relative;overflow:hidden;display:grid;gap:18px;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:center}
+.banner::after{content:"";position:absolute;right:-60px;top:-60px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.18),transparent 70%)}
+.banner h1{color:#fff}.banner p{color:#d8e8ff;margin:.4em 0 0}
+.banner .card{background:rgba(255,255,255,.96);color:#121833;position:relative;z-index:1}
+.banner .stats{display:flex;gap:22px;flex-wrap:wrap;margin-top:18px}.banner .stats b{display:block;font-size:clamp(24px,3.4vw,32px);font-weight:800;line-height:1.1}.banner .stats span{font-size:13px;color:#cfe2ff}
+@media(max-width:760px){.banner{grid-template-columns:1fr}.banner .stats{display:grid;grid-template-columns:1fr 1fr;gap:14px}}
+.kpi.big{background:var(--grad);border:0;box-shadow:var(--sh2)}
+.kpi b{font-weight:800;letter-spacing:-.02em}
+.bar{height:8px;background:light-dark(#e9eef7,#232b45)}.bar i{background:linear-gradient(90deg,#1d5fd1,#38bdf8)}
+.li{border-radius:16px;box-shadow:0 1px 2px rgba(18,52,95,.05);background:var(--panel);transition:border-color .15s}
+.li:hover{border-color:light-dark(#c9d6ef,#34406a)}
+.li.on{background:light-dark(#effaf3,#11281c);border-color:light-dark(#9ad7b2,#1f6b40)}
+.li.on .nm::before{content:"✓ ";color:var(--ok);font-weight:800}
+.chip{font-weight:600;padding:3px 10px}
+.seg{border-radius:999px;background:var(--panel);box-shadow:var(--sh);border:1px solid var(--line);padding:3px;gap:2px}
+.seg button{border-radius:999px;background:none;font-weight:600;min-height:40px}
+.seg button[aria-pressed=true]{background:linear-gradient(135deg,#1d5fd1,#2a8ae6);box-shadow:0 4px 12px rgba(29,95,209,.3)}
+.cam{border-radius:22px;background:radial-gradient(circle at 50% 40%,#1c2a52,#0a0f1f);box-shadow:var(--sh2)}
+.cam .mira{border-color:#fff;box-shadow:0 0 0 999px rgba(5,10,25,.35),0 0 24px rgba(56,189,248,.5)}
+.res{border-radius:22px;background:var(--panel);box-shadow:var(--sh);border-width:1px}
+.res.ok{background:linear-gradient(160deg,light-dark(#ecfdf3,#0f2a1c),var(--panel));border-color:light-dark(#86d6a6,#1f6b40)}
+.res.warn{background:linear-gradient(160deg,light-dark(#fff7e0,#33270a),var(--panel))}.res.err{background:linear-gradient(160deg,light-dark(#ffe9ee,#3a1220),var(--panel))}
+.res .who{font-size:clamp(22px,3vw,28px);font-weight:800;letter-spacing:-.01em}
+.stamp{display:inline-block;color:#fff;background:linear-gradient(135deg,#e11d48,#f43f5e);padding:4px 12px;border-radius:999px;transform:rotate(-2deg);box-shadow:0 4px 12px rgba(225,29,72,.3)}
+.scroll{border-radius:18px;background:var(--panel);box-shadow:var(--sh)}
+th{background:light-dark(#f1f5fc,#1a2140);font-size:13px;color:var(--mute);text-transform:none}
+tbody tr:nth-child(even) td{background:light-dark(#fafbfe,#121831)}tbody tr:hover td{background:var(--blue2)}
+.qrs .card{border-radius:16px;box-shadow:var(--sh)}
+.empty{border:0;background:var(--panel);box-shadow:var(--sh);border-radius:22px;padding:40px 18px}
+.empty::before{content:"";display:block;width:72px;height:72px;margin:0 auto 12px;border-radius:20px;background:var(--blue2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect x='9' y='6' width='22' height='28' rx='4' fill='%23fff' stroke='%231d5fd1' stroke-width='2'/%3E%3Cpath d='M14 14h12M14 19h12M14 24h7' stroke='%2393b4ee' stroke-width='2'/%3E%3Cpath d='M19 25l4 4 9-11' fill='none' stroke='%23e11d48' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/48px no-repeat}
+#modal,#prog{background:rgba(8,14,32,.45);backdrop-filter:blur(6px)}
+.mbox{border-radius:24px;background:var(--panel)}
+#toast div{border-radius:16px;background:#12345f;box-shadow:var(--sh2)}
+.note{border-top:0;text-align:center}
+.newt{border:2px dashed light-dark(#c9d6ef,#34406a);box-shadow:none;background:transparent;display:flex;flex-direction:column;justify-content:center}
+@media(max-width:600px){.li.vl .acts .btn{padding:6px 8px;font-size:13px;min-height:38px}.li.vl .small{font-size:12px}.li.vl{gap:8px;padding:10px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -209,7 +271,7 @@ async function baixar(nome,dados){
 }
 function escolherArquivo(accept,capture){return new Promise(ok=>{const i=document.createElement('input');i.type='file';i.accept=accept;if(capture)i.setAttribute('capture','environment');i.onchange=()=>ok(i.files[0]||null);i.click()})}
 const arq=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'turma';
-const ring=(p,c='#1d4ed8')=>{const r=32,L=2*Math.PI*r,v=Math.max(0,Math.min(100,p));return`<svg class="ring" viewBox="0 0 78 78" aria-label="${fmt(v)}%"><circle cx="39" cy="39" r="${r}" fill="none" stroke="var(--line)" stroke-width="8"/><circle cx="39" cy="39" r="${r}" fill="none" stroke="${c}" stroke-width="8" stroke-linecap="round" stroke-dasharray="${L*v/100} ${L}" transform="rotate(-90 39 39)"/><text x="39" y="45" text-anchor="middle">${Math.round(v)}%</text></svg>`};
+const ring=(p,c='#1d4ed8')=>{const r=32,L=2*Math.PI*r,v=Math.max(0,Math.min(100,p));return`<svg class="ring" viewBox="0 0 78 78" aria-label="${fmt(v)}%"><defs><linearGradient id="gr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d5fd1"/><stop offset="1" stop-color="#38bdf8"/></linearGradient></defs><circle cx="39" cy="39" r="${r}" fill="none" stroke="var(--line)" stroke-width="8"/><circle cx="39" cy="39" r="${r}" fill="none" stroke="${c}" stroke-width="8" stroke-linecap="round" stroke-dasharray="${L*v/100} ${L}" transform="rotate(-90 39 39)"/><text x="39" y="45" text-anchor="middle">${Math.round(v)}%</text></svg>`};
 
 /* ---------- navegação ---------- */
 const ABAS=[['painel','Painel'],['alunos','Alunos'],['atividades','Atividades'],['vistos','Lançar vistos'],['qr','QR Codes'],['relatorio','Relatório']];
@@ -240,11 +302,11 @@ function vHome(){
     <div style="grid-column:1/-1;display:grid;gap:6px">${et}</div>
     <div class="tacts"><button class="btn sm ghost" data-a="renTurma" data-id="${t.id}">Renomear</button><button class="btn sm ghost" data-a="delTurma" data-id="${t.id}">Excluir</button><button class="btn sm" data-a="abrir" data-id="${t.id}">Painel</button><button class="btn sm pri" data-a="abrirV" data-id="${t.id}">Lançar vistos</button></div></div>`}).join('');
   const formT=`<form class="card" id="fTurma"><label class="f">Nome da nova turma<input type="text" id="nTurma" placeholder="Ex.: 7º ano B – Matemática" required></label><button class="btn pri" style="margin-top:10px;width:100%">Criar turma</button></form>`;
-  return`<section class="hero"><div><h1>Todas as turmas</h1><p class="mute">Toque numa turma para ver o painel dela ou lançar vistos. Para começar, crie uma turma, cadastre os alunos e imprima os QR Codes.</p></div>
+  return`<section class="banner"><div><h1>Todas as turmas</h1><p>Toque numa turma para ver o painel ou lançar vistos. Para começar, crie a turma, cadastre os alunos e imprima os QR Codes.</p>
+  ${S.turmas.length?`<div class="stats"><div><b>${fmt(media)}%</b><span>aproveitamento médio</span></div><div><b>${S.turmas.length}</b><span>turmas</span></div><div><b>${nA}</b><span>alunos</span></div><div><b>${nV}</b><span>vistos de ${nP}</span></div></div>`:''}</div>
   ${S.turmas.length?'':formT}</section>
-  ${S.turmas.length?`<div class="kpis sec"><div class="card kpi big"><span class="mute">Aproveitamento médio geral</span><b>${fmt(media)}%</b></div><div class="card kpi"><span class="mute">Turmas</span><b>${S.turmas.length}</b></div><div class="card kpi"><span class="mute">Alunos</span><b>${nA}</b></div><div class="card kpi"><span class="mute">Vistos lançados</span><b>${nV}</b><span class="small mute">de ${nP} possíveis</span></div></div>`:''}
-  <section class="sec">${S.turmas.length?`<div class="grid">${cards}</div>`:`<div class="empty"><h3>Nenhuma turma ainda</h3><p>Comece criando sua primeira turma no formulário acima.</p></div>`}</section>
-  ${S.turmas.length?`<section class="sec" style="max-width:520px">${formT}</section>`:''}
+  <section class="sec">${S.turmas.length?`<div class="grid">${cards}${formT.replace('class="card"','class="card newt"')}</div>`:`<div class="empty"><h3>Nenhuma turma ainda</h3><p>Comece criando sua primeira turma no formulário acima.</p></div>`}</section>
+
   <section class="sec card"><h2>Backup dos dados</h2><p class="mute small">Tudo fica salvo automaticamente só neste navegador. Baixe um backup de vez em quando e use-o para restaurar ou passar os dados para outro aparelho.</p>
   <div class="row"><button class="btn pri" data-a="backup">Baixar backup</button><button class="btn" data-a="restaurar">Restaurar backup</button></div></section>
   <p class="note">Os nomes dos alunos não são enviados a nenhum servidor: ficam guardados apenas neste aparelho. A leitura de PDF e de fotos também é feita aqui mesmo.</p>`;
