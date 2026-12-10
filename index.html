@@ -119,7 +119,7 @@ header{background:linear-gradient(115deg,var(--deep),var(--accent2))}
 <label style="font-size:13px;font-weight:700" for="noteTitle">Assunto</label><input class="field" id="noteTitle" maxlength="90" placeholder="Ex.: Ideias para aula de genética">
 <label style="font-size:13px;font-weight:700" for="noteDate">Data</label><input class="field" type="date" id="noteDate">
 <label style="font-size:13px;font-weight:700" for="noteIcon">Ícone</label><select class="field" id="noteIcon"><option>📝</option><option>📚</option><option>💡</option><option>🧬</option><option>🔬</option><option>🧪</option><option>🌱</option><option>📌</option><option>⭐</option><option>🎯</option><option>📖</option><option>✏️</option><option>🗂️</option><option>🏫</option></select>
-<label style="font-size:13px;font-weight:700" for="noteFolder">Pasta onde ficará salva (também permite mover)</label><select class="field" id="noteFolder"></select>
+<label id="noteFolderLbl" style="font-size:13px;font-weight:700" for="noteFolder">Pasta onde ficará salva (também permite mover)</label><select class="field" id="noteFolder"></select>
 <label style="font-size:13px;font-weight:700" for="noteText">Texto da anotação</label><textarea class="field" id="noteText" rows="4" placeholder="Escreva suas ideias, lembretes ou planejamento..."></textarea>
 <div id="noteDrawArea" hidden><label style="font-size:13px;font-weight:700">Quadro de desenho livre</label>
 <div style="display:flex;gap:7px;flex-wrap:wrap;margin:5px 0 8px"><button type="button" class="mini" id="notePen">✏️ Caneta</button><button type="button" class="mini" id="noteEraser">⌫ Borracha</button><input id="noteColor" type="color" value="#1769d2" aria-label="Cor do traço" style="width:42px;height:34px;border:0"><input id="noteSize" type="range" min="2" max="18" value="4" aria-label="Espessura do traço"><button type="button" class="mini" id="noteClear">Limpar desenho</button></div>
@@ -138,7 +138,7 @@ const $=id=>document.getElementById(id),uid=()=>Date.now().toString(36)+Math.ran
 let db=null,storageReady=false,topics=[],files=[],cur=null,tab="home",editing=null,pickEmo="📚",stream=null,facing="environment",delAction=null,pdfState=null,movingFile=null,editingNote=null,noteDrawing=false,noteErase=false;
 const dcache=new Map(),CDN="https://cdnjs.cloudflare.com/ajax/libs/";
 const $safe=id=>document.getElementById(id)||{};
-const BUILD="v13-2026-12-09",STORES=["topics","files","agenda","notes"];
+const BUILD="v14-2026-12-09",STORES=["topics","files","agenda","notes"];
 const T0=Date.now(),initSteps=[];let memMode=false,initDone=false;
 function step(m){initSteps.push(((Date.now()-T0)/1000).toFixed(1)+"s "+m);console.log("[init]",m);if(!initDone)paintInit()}
 function paintInit(force){let box=document.getElementById("initBox");if(!box){box=document.createElement("div");box.id="initBox";box.style.cssText="position:fixed;left:12px;right:12px;top:130px;z-index:9999;background:#fff;color:#17345d;border:1px solid #c9d7ea;border-radius:16px;padding:14px;box-shadow:0 10px 30px #0004;font-size:13px;max-height:62vh;overflow:auto";document.body.appendChild(box)}
@@ -304,7 +304,7 @@ function openNote(n=null,opts={}){
  editingNote=n;noteErase=false;noteKind=n?(isMeeting(n)?"reuniao":(n.kind||null)):(opts.kind||null);$("noteModalTitle").textContent=n?(noteKind==="reuniao"?"Editar reunião":"Editar anotação"):(noteKind==="reuniao"?"Nova reunião":"Nova anotação");$("noteDate").value=n?noteDay(n):todayISO();
  $("noteTitle").value=n?.title||"";$("noteIcon").value=n?.icon||(noteKind==="reuniao"?"📌":"📝");$("noteText").value=n?.text||"";
  const sel=$("noteFolder");fillTopicSelect(sel);
- sel.value=n?.folder||(noteKind==="reuniao"&&meetTopic()?meetTopic().id:null)||cur||topics[0]?.id||"";$("noteDelete").style.display=n?"inline-block":"none";
+ sel.value=n?.folder||cur||topics[0]?.id||"";{const m=noteKind==="reuniao";sel.style.display=m?"none":"";$("noteFolderLbl").style.display=m?"none":""}$("noteDelete").style.display=n?"inline-block":"none";
  $("noteModal").classList.add("show");requestAnimationFrame(()=>setupNoteCanvas(n?.drawing||""))
 }
 $("notePen").onclick=()=>{noteErase=false};
@@ -312,7 +312,7 @@ $("noteEraser").onclick=()=>{noteErase=true};
 $("noteClear").onclick=()=>{const c=$("noteCanvas"),ctx=c.getContext("2d");ctx.fillStyle="#fff";ctx.fillRect(0,0,c.width,c.height)};
 $("noteCancel").onclick=()=>$("noteModal").classList.remove("show");
 $("noteSave").onclick=async()=>{const title=$("noteTitle").value.trim();if(!title){alert("Dê um título para a anotação.");return}
- const obj={id:editingNote?.id||uid(),title,icon:$("noteIcon").value,folder:$("noteFolder").value,text:$("noteText").value.trim(),drawing:"",color:$("noteColor").value,updated:Date.now(),date:$("noteDate").value||todayISO(),kind:noteKind};
+ const obj={id:editingNote?.id||uid(),title,icon:$("noteIcon").value,folder:noteKind==="reuniao"?"":$("noteFolder").value,text:$("noteText").value.trim(),drawing:"",color:$("noteColor").value,updated:Date.now(),date:$("noteDate").value||todayISO(),kind:noteKind};
  if(editingNote)appNotes=appNotes.map(x=>x.id===obj.id?obj:x);else appNotes.push(obj);
  if(await saveNotes(obj)){$("noteModal").classList.remove("show");tab=obj.kind==="reuniao"?"meetings":"notes";render()}
 };
