@@ -189,7 +189,7 @@ tbody tr:nth-child(even) td{background:light-dark(#fafbfe,#121831)}tbody tr:hove
 <div id="modal" hidden></div>
 <div id="prog" hidden><div class="mbox"><div class="mbody"><h3 id="progT">Processando…</h3><div class="bar" style="margin-top:14px"><i id="progB" style="width:0"></i></div><p class="small mute" id="progS"></p></div></div></div>
 <div id="toast" aria-live="polite"></div>
-<script>try{if(window.top!==window.self)document.documentElement.classList.add('emb')}catch(e){document.documentElement.classList.add('emb')}</script>
+<script>try{if(window.top!==window.self)document.documentElement.classList.add('emb')}catch(e){document.documentElement.classList.add('emb')}try{const m=localStorage.getItem('bc_theme');if(m&&document.documentElement.classList.contains('emb')){const d=m==='dark'||(m==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.theme=d?'dark':'light'}}catch(e){}</script>
 <script>
 {
 /* ---------- dados ---------- */
@@ -212,6 +212,8 @@ const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k
 function carregar(){try{const d=JSON.parse(ls.get(K));if(d&&Array.isArray(d.turmas))return d}catch(e){}return{v:1,turmas:[]}}
 let S=carregar();
 let U=Object.assign({turmaId:null,aba:'painel',etapa:1,rel:'geral',ativ:{},qrTam:'m'},(()=>{try{return JSON.parse(ls.get(KU))||{}}catch(e){return{}}})());U.turmaId=null;
+function tk(x){return String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[º°ª]/g,'').replace(/[^a-z0-9]+/g,'')}
+let msgIni='';function abrirHash(){const hm=location.hash.match(/^#t=(.+)$/);if(hm){const nm=decodeURIComponent(hm[1]),k=tk(nm);const t=k&&(S.turmas.find(x=>tk(x.nome)===k)||S.turmas.find(x=>tk(x.nome).includes(k)||k.includes(tk(x.nome))));if(t){U.turmaId=t.id;U.aba='vistos'}else msgIni='A turma “'+nm+'” não foi encontrada no Vistos. Crie uma turma com esse nome para abrir direto daqui.';try{history.replaceState(history.state,'',location.pathname)}catch(e){}}}abrirHash();
 const $=s=>document.querySelector(s);
 function salvar(){const ok=ls.set(K,JSON.stringify(S));const el=$('#saved');el.textContent=ok?'Salvo neste aparelho':'Não foi possível salvar: baixe um backup';}
 function salvarUI(){ls.set(KU,JSON.stringify(U))}
@@ -389,10 +391,23 @@ function rel(t){const c=calc(t),m=U.rel==='datas'?'datas':U.rel==='geral'||!E(t)
     head:['Nº','Aluno',...as.map(a=>`${a.nome} (${dataBR(a.data).slice(0,5)}, ${fmt(a.valor)} pts)`),'Pontos','Vistos','Aproveitamento %'],
     rows:ls.map(({r,pct})=>({pct,v:[r.n,r.al.nome,...as.map(a=>{const x=(t.vistos[a.id]||{})[r.al.id];return x?fmt(x.p):'–'}),fmt(r.e[m].p),r.e[m].v,fmt(pct)]})),
     pe:['Pontos possíveis','',...as.map(a=>fmt(a.valor)),fmt(pos),as.length,'100']}}
+function ficha(t,al){const c=calc(t),r=c.linhas.find(x=>x.al.id===al.id);const et=E(t).map(e=>({e,pos:c.pos[e],p:r.e[e].p,v:r.e[e].v,as:ativsE(t,e).map(a=>({a,x:(t.vistos[a.id]||{})[al.id]}))}));const pend=et.reduce((s,x)=>s+x.as.filter(y=>!y.x).length,0);return{r,c,et,pend}}
+function segRel(t,m){return`<div class="sec row"><div class="seg" role="group" aria-label="Relatório de">${E(t).map(e=>`<button data-a="relE" data-e="${e}" aria-pressed="${m===e}">${e}ª etapa</button>`).join('')}<button data-a="relE" data-e="geral" aria-pressed="${m==='geral'}">Geral</button><button data-a="relE" data-e="datas" aria-pressed="${m==='datas'}">Por datas</button><button data-a="relE" data-e="aluno" aria-pressed="${m==='aluno'}">Por aluno</button></div></div>`}
+function vFicha(t){const al=ordA(t);let a=al.find(x=>x.id===U.relAluno)||al[0];U.relAluno=a.id;const F=ficha(t,a);
+ return`<div class="row" style="justify-content:space-between"><h1>Relatório</h1><div class="row"><button class="btn" data-a="pdfFicha">Baixar esta ficha (PDF)</button><button class="btn pri" data-a="pdfFichas">Fichas de todos (PDF)</button></div></div>${segRel(t,'aluno')}
+ <div class="sec row"><label class="f" style="flex:1 1 260px">Aluno<select id="selAluno">${al.map((x,i)=>`<option value="${x.id}" ${x.id===a.id?'selected':''}>${i+1}. ${esc(x.nome)}</option>`).join('')}</select></label></div>
+ <div class="kpis sec"><div class="card kpi big"><span class="mute">Aproveitamento</span><b>${fmt(F.r.pct)}%</b></div><div class="card kpi"><span class="mute">Pontos</span><b>${fmt(F.r.pts)}</b><span class="small mute">de ${fmt(F.c.tot)}</span></div><div class="card kpi"><span class="mute">Vistos</span><b>${F.r.vis}</b><span class="small mute">de ${t.atividades.length} atividades</span></div><div class="card kpi"><span class="mute">Pendências</span><b style="color:${F.pend?'var(--red)':'inherit'}">${F.pend}</b></div></div>
+ ${F.et.map(x=>`<section class="sec"><div class="row" style="justify-content:space-between;margin-bottom:8px"><h2>${etN(x.e)}</h2><span class="chip">${fmt(x.p)} de ${fmt(x.pos)} pts · ${x.v} vistos</span></div><div class="list">${x.as.map(y=>`<div class="li ${y.x?'on':''}" style="grid-template-columns:minmax(0,1fr) auto"><div><div class="nm">${esc(y.a.nome)}</div><div class="small mute">${dataBR(y.a.data)} · vale ${fmt(y.a.valor)} pts</div></div>${y.x?`<span class="chip ok">${fmt(y.x.p)} pts</span>`:'<span class="chip red">Pendente</span>'}</div>`).join('')||'<p class="mute small">Sem atividades.</p>'}</div></section>`).join('')}`}
+async function pdfFichas(t,lista){prog.abrir('Gerando fichas em PDF…');try{await script(CDN.jspdf);await script(CDN.autotable);const doc=new jspdf.jsPDF({unit:'mm',format:'a4'});const d=new Date();
+ lista.forEach((al,i)=>{if(i)doc.addPage();const F=ficha(t,al);doc.setFont('helvetica','bold');doc.setFontSize(15);doc.setTextColor(20);doc.text(`Ficha do aluno · ${al.nome}`,14,16);doc.setFont('helvetica','normal');doc.setFontSize(10);doc.setTextColor(90);
+  doc.text(`${t.nome} · Gerada em ${pad(d.getDate())}/${pad(d.getMonth()+1)}/${d.getFullYear()} · ${fmt(F.r.pts)} de ${fmt(F.c.tot)} pts · ${fmt(F.r.pct)}% · ${F.r.vis} vistos · ${F.pend} pendência(s)`,14,23);let y=29;
+  F.et.forEach(x=>{doc.autoTable({startY:y,head:[[`${etN(x.e)} — ${fmt(x.p)} de ${fmt(x.pos)} pts`,'Data','Valor','Obtido']],body:x.as.length?x.as.map(z=>[z.a.nome,dataBR(z.a.data),fmt(z.a.valor),z.x?fmt(z.x.p):'Pendente']):[['Sem atividades','','','']],styles:{fontSize:9},headStyles:{fillColor:[29,78,216]},columnStyles:{1:{halign:'center'},2:{halign:'right'},3:{halign:'right'}},
+   didParseCell:h=>{if(h.section==='body'&&h.column.index===3&&h.cell.raw==='Pendente')h.cell.styles.textColor=[225,29,72]}});y=doc.lastAutoTable.finalY+6})});
+ prog.fechar();await baixar(lista.length>1?`fichas-${arq(t.nome)}.pdf`:`ficha-${arq(lista[0].nome)}.pdf`,doc.output('blob'))}catch(e){prog.fechar();modal({titulo:'Não foi possível gerar o PDF',html:`<p>${esc(e.message)}</p>`})}}
 function vRelatorio(t){
-  if(!t.alunos.length)return`<h1>Relatório</h1><div class="empty sec"><p>Sem alunos nesta turma.</p></div>`;const R=rel(t),n=R.head.length;
+  if(!t.alunos.length)return`<h1>Relatório</h1><div class="empty sec"><p>Sem alunos nesta turma.</p></div>`;if(U.rel==='aluno')return vFicha(t);const R=rel(t),n=R.head.length;
   return`<div class="row" style="justify-content:space-between"><h1>Relatório</h1><div class="row"><button class="btn" data-a="csv">Baixar planilha (CSV)</button><button class="btn pri" data-a="pdfRel">Baixar PDF</button></div></div>
-  <div class="sec row"><div class="seg" role="group" aria-label="Relatório de">${E(t).map(e=>`<button data-a="relE" data-e="${e}" aria-pressed="${R.m===e}">${e}ª etapa</button>`).join('')}<button data-a="relE" data-e="geral" aria-pressed="${R.m==='geral'}">Geral</button><button data-a="relE" data-e="datas" aria-pressed="${R.m==='datas'}">Por datas</button></div></div>
+  ${segRel(t,R.m)}
   <h2 class="sec">${esc(R.tit)}</h2><p class="mute">${esc(R.info)}. Aproveitamento = pontos obtidos ÷ pontos possíveis.</p>
   <div class="scroll"><table><thead><tr>${R.head.map((h,i)=>`<th class="${i===1?'al':''}" style="${i>1&&i<n-3?'white-space:normal;min-width:90px':''}">${esc(h)}</th>`).join('')}</tr></thead>
   <tbody>${R.rows.map(({v,pct})=>`<tr>${v.map((x,i)=>i===1?`<td class="al">${esc(x)}</td>`:i===n-1?`<td><span class="chip ${pct>=60?'ok':'red'}">${esc(x)}%</span></td>`:i===n-3?`<td><b>${esc(x)}</b></td>`:`<td>${esc(x)}</td>`).join('')}</tr>`).join('')}<tr>${R.pe.map((x,i)=>`<td class="${i<2?'al':''}"><b>${esc(x)}</b></td>`).join('')}</tr></tbody></table></div>
@@ -567,7 +582,7 @@ const A={
   async delAtiv(b){const t=turma(),a=t.atividades.find(x=>x.id===b.dataset.id),n=Object.keys(t.vistos[a.id]||{}).length;
     if(!await confirmar('Excluir atividade?',`“${esc(a.nome)}” será excluída${n?` com ${n} visto(s) já lançado(s)`:''}.`))return;t.atividades=t.atividades.filter(x=>x!==a);delete t.vistos[a.id];salvar();render();toast('Atividade excluída.')},
   etapa(b){U.etapa=+b.dataset.e;pararCamera();render()},
-  relE(b){const e=b.dataset.e;U.rel=e==='geral'||e==='datas'?e:+e;render()},
+  relE(b){const e=b.dataset.e;U.rel=e==='geral'||e==='datas'||e==='aluno'?e:+e;render()},
   novaEtapa(){const t=turma(),es=E(t);if(es.length>=MAXE)return;let n=1;while(es.includes(n))n++;es.push(n);es.sort((a,b)=>a-b);U.etapa=n;U.rel=n;salvar();render();toast(`${etN(n)} criada. Os ${t.alunos.length} alunos da turma já estão nela.`)},
   async delEtapa(b){const t=turma(),e=+b.dataset.e,as=ativsE(t,e);if(E(t).length<2)return;
     if(!await confirmar('Excluir etapa?',`A ${etN(e)}${as.length?` e suas ${as.length} atividade(s), com todos os vistos,`:''} será excluída. Os alunos continuam na turma.`))return;
@@ -579,13 +594,14 @@ const A={
     const al=t.alunos.find(x=>x.id===id);if(b.closest('#res'))resultado('','Visto desfeito',`<p class="who">${esc(al.nome)}</p><p class="mute">O visto em “${esc(a.nome)}” foi removido.</p>`);
     toast(`Visto de ${al.nome} desfeito.`,()=>{v[id]=old;salvar();renderLista()})},
   parcial(b){const t=turma(),a=ativAtual(t);if(!vistosDe(t,a.id)[b.dataset.id])return toast('Este visto foi desfeito.');const n=setPts(b.dataset.id,$('#ptsRes').value);if(n!==false){$('#ptsRes').value=fmt(n);toast(`Valor salvo: ${fmt(n)} pts.`)}},
-  pdfQR(){pdfQR(turma())},csv(){csv(turma())},pdfRel(){pdfRel(turma())},backup,restaurar
+  pdfQR(){pdfQR(turma())},csv(){csv(turma())},pdfRel(){pdfRel(turma())},pdfFicha(){const t=turma();pdfFichas(t,[t.alunos.find(x=>x.id===U.relAluno)||ordA(t)[0]])},pdfFichas(){const t=turma();pdfFichas(t,ordA(t))},backup,restaurar
 };
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.closest('#modal'))return;e.stopPropagation();const f=A[b.dataset.a];if(f){if(b.dataset.a!=='abrir'||!e.target.closest('.tacts')||b.tagName==='BUTTON')f(b,e)}});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList.contains('tcard'))A.abrir(e.target)});
 document.addEventListener('change',e=>{const el=e.target;
   if(el.id==='trm'){U.turmaId=el.value||null;U.aba='painel';render()}
   else if(el.id==='selAtiv'){U.ativ[turma().id+'_'+U.etapa]=el.value;salvarUI();$('#res')&&resultado('','Pronto para ler','<p class="mute">Atividade trocada. Leia o próximo QR Code.</p>');renderLista()}
+  else if(el.id==='selAluno'){U.relAluno=el.value;render()}
   else if(el.id==='qrTam'){U.qrTam=el.value;salvarUI()}
   else if(el.dataset.c==='pts'){setPts(el.dataset.id,el.value)}});
 document.addEventListener('input',e=>{if(e.target.id==='buscaV')renderLista();if(e.target.id==='busca'){const q=norm(e.target.value);document.querySelectorAll('#lAl .li').forEach(r=>r.hidden=!!q&&!r.dataset.nome.includes(q))}});
@@ -596,7 +612,7 @@ document.addEventListener('submit',e=>{e.preventDefault();const f=e.target;
     turma().atividades.push({id:uid(),etapa:+f.dataset.e,nome,data:f.data.value,valor:v});salvar();render();toast('Atividade adicionada.')}});
 window.addEventListener('pagehide',pararCamera);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pararCamera()});
-render();if(S.turmas.length)$('#saved').textContent='Salvo neste aparelho';
+render();if(S.turmas.length)$('#saved').textContent='Salvo neste aparelho';if(msgIni)setTimeout(()=>toast(msgIni),300);addEventListener('hashchange',()=>{msgIni='';abrirHash();render();if(msgIni)toast(msgIni)});
 }
 </script>
 </body>
