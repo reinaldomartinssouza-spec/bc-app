@@ -22,5 +22,52 @@
       "type": "image/png",
       "purpose": "any"
     }
+  ],
+  "id": "./index.html",
+  "shortcuts": [
+    {
+      "name": "Hoje: aulas e calendário",
+      "short_name": "Hoje",
+      "url": "./widget.html",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Horário de aulas",
+      "short_name": "Horário",
+      "url": "./index.html?abrir=horario",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Agenda",
+      "short_name": "Agenda",
+      "url": "./index.html?abrir=agenda",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Vistos no caderno",
+      "short_name": "Vistos",
+      "url": "./index.html?abrir=vistos",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
   ]
 }

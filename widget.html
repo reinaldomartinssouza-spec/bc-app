@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>BC Hoje</title>
+<link rel="manifest" href="manifest-hoje.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-title" content="BC Hoje">
+<meta name="theme-color" content="#12345f">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f5fb;--card:#fff;--ink:#14213d;--mute:#64748b;--line:#e3e9f3;--acc:#1769d2;--tint:#eaf1fd;color-scheme:light}
+html.dark{--bg:#0b1222;--card:#141d33;--ink:#e8eefb;--mute:#98a8c2;--line:#263354;--tint:#1a2a4a;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 'Plus Jakarta Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased;padding:max(12px,env(safe-area-inset-top)) 12px calc(16px + env(safe-area-inset-bottom))}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:520px;margin:0 auto;display:grid;gap:12px}
+.hd{background:linear-gradient(120deg,#12345f,#1769b8 70%,#2a8ae6);color:#fff;border-radius:22px;padding:14px 16px;display:flex;align-items:center;gap:12px}
+.hd .d{flex:1}.hd small{display:block;opacity:.85;font-size:13px}.hd b{font-size:20px;font-weight:800;letter-spacing:-.01em}
+.hd .hr{font-size:30px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:12px 14px;box-shadow:0 1px 2px rgba(18,52,95,.05),0 6px 18px rgba(18,52,95,.06)}
+.ch{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}.ch h2{font-size:15px;margin:0;font-weight:800}
+.lk{border:0;background:var(--tint);color:var(--acc);font-weight:700;font-size:12px;border-radius:999px;padding:6px 12px}
+.now{display:flex;gap:12px;align-items:center;border-radius:16px;padding:12px;background:var(--tint);border-left:6px solid var(--c,#1769d2)}
+.now .tag{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:var(--c,#1769d2)}
+.now b{display:block;font-size:19px;font-weight:800}.now small{color:var(--mute)}
+.now .t{font-weight:800;font-size:15px;text-align:center;font-variant-numeric:tabular-nums}.now .t small{display:block;font-weight:600}
+.al{display:grid;gap:6px;margin-top:8px}
+.a{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 10px;border-radius:12px;border:1px solid var(--line);border-left:5px solid var(--c,#1769d2);background:var(--card);text-align:left;width:100%}
+.a .h{font-size:13px;font-weight:800;font-variant-numeric:tabular-nums}.a .h small{display:block;color:var(--mute);font-weight:600;font-size:11px}
+.a .n{display:block;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.a .s{display:block;font-size:12px;color:var(--mute)}
+.a .tg{font-size:11px;font-weight:800;border-radius:999px;padding:2px 8px;background:var(--c);color:#fff}
+.a.passou{opacity:.5}
+.em{color:var(--mute);font-size:14px;text-align:center;padding:10px;border:1px dashed var(--line);border-radius:14px}
+.mh{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}.mh b{font-size:15px}
+.mh button{border:1px solid var(--line);background:var(--card);border-radius:10px;width:34px;height:34px;font-weight:800}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;text-align:center}
+.cal .w{font-size:10px;font-weight:800;color:var(--mute);padding:2px 0}
+.dy{border:0;background:none;border-radius:10px;min-height:38px;padding:3px 0;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:13px;font-weight:700}
+.dy.has{background:color-mix(in srgb,var(--c) 18%,transparent);color:var(--c)}
+html.dark .dy.has{background:color-mix(in srgb,var(--c) 34%,transparent);color:#fff}
+.dy .dt{display:flex;gap:2px}.dy .dt i{width:5px;height:5px;border-radius:50%;background:var(--c)}
+.dy.hj span:first-child{background:var(--acc);color:#fff;border-radius:999px;padding:0 6px}
+.dy.sel{outline:2px solid var(--acc);outline-offset:-2px}
+.dy.out{visibility:hidden}
+.ev{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:12px;border-left:5px solid var(--c);background:var(--card);border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line);width:100%;text-align:left}
+.ev .i{font-size:18px}.ev b{display:block;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ev small{color:var(--mute);font-size:12px}
+.evs{display:grid;gap:6px;margin-top:8px}
+.ft{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.ft button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:9px 14px;font-weight:700;font-size:13px}
+.inst{background:var(--tint);border:1px dashed var(--acc);border-radius:16px;padding:10px 12px;font-size:13px}
+.inst button{border:0;background:var(--acc);color:#fff;border-radius:999px;padding:8px 14px;font-weight:800;margin-top:6px}
+</style>
+<script>try{const m=localStorage.getItem("bc_theme")||"auto";if(m==="dark"||(m==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("dark")}catch(e){}</script>
+</head>
+<body>
+<div class="wrap">
+  <header class="hd"><div class="d"><small id="wd"></small><b id="dt"></b></div><div class="hr" id="hr"></div></header>
+  <section class="card" id="cAulas"></section>
+  <section class="card" id="cCal"></section>
+  <section class="card" id="cEv"></section>
+  <div id="inst"></div>
+  <nav class="ft"><button data-go="home">🏠 Abrir o BC</button><button data-go="horario">🕒 Horário</button><button data-go="agenda">🗓️ Agenda</button><button data-go="vistos">✅ Vistos</button></nav>
+</div>
+<script>
+{
+const $=id=>document.getElementById(id),pad=n=>String(n).padStart(2,"0");
+const DIAS=["Domingo","Segunda","Terça","Quarta","Quinta","Sexta","Sábado"];
+const TC=["#1769d2","#0f9d58","#e8710a","#d93025","#8e24aa","#00897b","#c2185b","#6d4c41","#3949ab","#7cb342","#f4b400","#546e7a"];
+const key=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const corOk=c=>/^#[0-9a-f]{3,8}$/i.test(c||"")?c:"#1769d2";
+let topics=[],agenda=[],mes=null,sel=null;
+function hor(){try{const h=JSON.parse(localStorage.getItem("bc_horario"));if(h&&Array.isArray(h.slots))return h}catch(e){}return{slots:[],cells:{},sab:false}}
+function tColor(t){if(!t)return"#1769d2";if(t.color)return corOk(t.color);if(t.parent){const p=topics.find(x=>x.id===t.parent);if(p)return tColor(p)}let h=0;for(const ch of String(t.id))h=(h*31+ch.charCodeAt(0))>>>0;return TC[h%TC.length]}
+async function lerDB(){try{if(indexedDB.databases){const ds=await indexedDB.databases();if(!ds.some(d=>d.name==="bc-pastas"))return}
+  const db=await new Promise((ok,err)=>{const r=indexedDB.open("bc-pastas");r.onsuccess=()=>ok(r.result);r.onerror=()=>err(r.error);r.onupgradeneeded=e=>{e.target.transaction.abort()}});
+  const all=s=>new Promise(ok=>{if(!db.objectStoreNames.contains(s))return ok([]);const q=db.transaction(s,"readonly").objectStore(s).getAll();q.onsuccess=()=>ok(q.result||[]);q.onerror=()=>ok([])});
+  topics=await all("topics");agenda=(await all("agenda")).filter(e=>e&&e.date);db.close()}catch(e){}}
+function pend(nome){try{const S=JSON.parse(localStorage.getItem("vistos-caderno-v1"));const tk=x=>String(x||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[º°ª]/g,"").replace(/[^a-z0-9]+/g,"");const k=tk(nome);const t=k&&(S.turmas.find(x=>tk(x.nome)===k)||S.turmas.find(x=>{const n=tk(x.nome);return n&&(n.includes(k)||k.includes(n))}));if(!t)return null;const as=[...t.atividades].sort((a,b)=>(a.data||"").localeCompare(b.data||""));const a=as[as.length-1];return a?t.alunos.filter(al=>!(t.vistos[a.id]||{})[al.id]).length:null}catch(e){return null}}
+function aulasDo(h,d){if(!(h.sab?[1,2,3,4,5,6]:[1,2,3,4,5]).includes(d))return[];return h.slots.map(sl=>({sl,c:h.cells[d+"|"+sl.id]})).filter(x=>x.c).map(({sl,c})=>{const t=c.turma&&topics.find(x=>x.id===c.turma);return{sl,c,t,nome:t?(t.icon?t.icon+" ":"")+t.name:(c.txt||""),cor:t?tColor(t):"#94a3b8"}})}
+function rAulas(){const h=hor(),now=new Date(),d=now.getDay(),hm=pad(now.getHours())+":"+pad(now.getMinutes()),el=$("cAulas");
+  let html=`<div class="ch"><h2>📍 Aulas de hoje</h2><button class="lk" data-go="horario">Horário</button></div>`;
+  if(!Object.keys(h.cells||{}).length){el.innerHTML=html+`<div class="em">Monte seu horário no BC (Ferramentas › Horário de aulas) para ver suas aulas aqui.</div>`;return}
+  const L=aulasDo(h,d);
+  if(!L.length){let nd=null;for(let i=1;i<=7;i++){const x=(d+i)%7;if(aulasDo(h,x).length){nd=x;break}}
+    el.innerHTML=html+`<div class="em">Hoje não há aulas.${nd!=null?` Próximo dia de aula: <b>${DIAS[nd].toLowerCase()}</b>`+(aulasDo(h,nd)[0]?`, começando ${esc(aulasDo(h,nd)[0].sl.ini)} com ${esc(aulasDo(h,nd)[0].nome)}.`:"."):""}</div>`;return}
+  let foco=L.find(x=>hm>=x.sl.ini&&hm<x.sl.fim),tipo="Agora";if(!foco){foco=L.find(x=>hm<x.sl.ini);tipo="Próxima"}
+  if(foco){const p=foco.t?pend(foco.t.name):null;html+=`<div class="now" style="--c:${foco.cor}"><div class="t">${esc(foco.sl.ini)}<small>${esc(foco.sl.fim)}</small></div><div style="flex:1"><span class="tag">${tipo}</span><b>${esc(foco.nome)}</b><small>${esc(foco.c.sala||"")}${p!=null?(foco.c.sala?" · ":"")+(p?p+" vistos pendentes":"vistos em dia ✓"):""}</small></div></div>`}
+  else html+=`<div class="em">As aulas de hoje terminaram. 🎉</div>`;
+  html+=`<div class="al">${L.map(x=>{const st=hm>=x.sl.fim?"passou":hm>=x.sl.ini?"agora":"";return`<button class="a ${st}" style="--c:${x.cor}" ${x.t?`data-vt="${esc(x.t.name)}"`:'data-go="horario"'}><span class="h">${esc(x.sl.ini)}<small>${esc(x.sl.fim)}</small></span><span><span class="n">${esc(x.nome)}</span><span class="s">${esc(x.c.sala||"")}</span></span>${st==="agora"?'<span class="tg">Agora</span>':""}</button>`}).join("")}</div>`;
+  el.innerHTML=html}
+function rCal(){const el=$("cCal"),hoje=new Date(),hk=key(hoje);if(!mes)mes=new Date(hoje.getFullYear(),hoje.getMonth(),1);if(!sel)sel=hk;
+  const first=mes.getDay(),dias=new Date(mes.getFullYear(),mes.getMonth()+1,0).getDate();let nomeM=mes.toLocaleDateString("pt-BR",{month:"long",year:"numeric"});nomeM=nomeM[0].toUpperCase()+nomeM.slice(1);
+  let g=["D","S","T","Q","Q","S","S"].map(x=>`<span class="w">${x}</span>`).join("");for(let i=0;i<first;i++)g+=`<span class="dy out"></span>`;
+  for(let d=1;d<=dias;d++){const k=key(new Date(mes.getFullYear(),mes.getMonth(),d)),evs=agenda.filter(e=>e.date===k).sort((a,b)=>(b.src==="cal")-(a.src==="cal"));
+    g+=`<button class="dy ${evs.length?"has":""} ${k===hk?"hj":""} ${k===sel?"sel":""}" data-d="${k}" ${evs.length?`style="--c:${corOk(evs[0].color)}"`:""} title="${esc(evs.map(e=>e.title).join(", "))}"><span>${d}</span>${evs.length?`<span class="dt">${evs.slice(0,3).map(e=>`<i style="--c:${corOk(e.color)}"></i>`).join("")}</span>`:""}</button>`}
+  const se=agenda.filter(e=>e.date===sel).sort((a,b)=>(a.time||"").localeCompare(b.time||"")),sd=new Date(sel+"T12:00");
+  el.innerHTML=`<div class="mh"><button data-m="-1" aria-label="Mês anterior">‹</button><b>${esc(nomeM)}</b><button data-m="1" aria-label="Próximo mês">›</button></div><div class="cal">${g}</div>
+  <div class="evs"><small style="color:var(--mute);font-weight:700">${esc(sd.toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long"}))}</small>${se.length?se.map(evH).join(""):'<div class="em">Nada marcado neste dia.</div>'}</div>`}
+function evH(e,mostraData){const d=new Date(e.date+"T12:00");return`<button class="ev" style="--c:${corOk(e.color)}" data-go="agenda" data-dia="${esc(e.date)}"><span class="i">${esc(e.icon||"📌")}</span><span style="flex:1"><b>${esc(e.title)}</b><small>${mostraData?esc(d.toLocaleDateString("pt-BR",{weekday:"short",day:"2-digit",month:"short"}))+(e.time?" · ":""):""}${esc(e.time||"")}</small></span></button>`}
+function rEv(){const h=new Date(),a=key(h),l=new Date(h);l.setDate(l.getDate()+7);const b=key(l);
+  const evs=agenda.filter(e=>e.date>=a&&e.date<=b).sort((x,y)=>(x.date+(x.time||"")).localeCompare(y.date+(y.time||""))).slice(0,8);
+  $("cEv").innerHTML=`<div class="ch"><h2>🔔 Próximos 7 dias</h2><button class="lk" data-go="agenda">Agenda</button></div>${evs.length?`<div class="evs">${evs.map(e=>evH(e,true)).join("")}</div>`:'<div class="em">Nenhum compromisso nos próximos dias.</div>'}`}
+function relogio(){const n=new Date();$("hr").textContent=pad(n.getHours())+":"+pad(n.getMinutes());$("wd").textContent=DIAS[n.getDay()];$("dt").textContent=n.toLocaleDateString("pt-BR",{day:"numeric",month:"long"})}
+let ultDia="";async function tudo(){await lerDB();relogio();const k=key(new Date());if(k!==ultDia){ultDia=k;sel=k;mes=null}rAulas();rCal();rEv()}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-go],[data-vt],[data-m],[data-d]");if(!b)return;
+  if(b.dataset.m){mes=new Date(mes.getFullYear(),mes.getMonth()+ +b.dataset.m,1);rCal();return}
+  if(b.dataset.d){sel=b.dataset.d;rCal();return}
+  if(b.dataset.vt){location.href="index.html?abrir=vistos&turma="+encodeURIComponent(b.dataset.vt);return}
+  const go=b.dataset.go;location.href="index.html"+(go&&go!=="home"?"?abrir="+go+(b.dataset.dia?"&dia="+b.dataset.dia:""):"")});
+tudo();setInterval(()=>{relogio();rAulas()},30000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)tudo()});addEventListener("pageshow",tudo);
+let promptEv=null;const standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone;
+function inst(){const el=$("inst");if(standalone){el.innerHTML="";return}
+  const ios=/iphone|ipad/i.test(navigator.userAgent);
+  el.innerHTML=`<div class="inst"><b>📌 Deixe esta tela na tela inicial do celular</b><br>${promptEv?"Toque no botão abaixo para criar o ícone “BC Hoje”.":ios?"No Safari, toque em Compartilhar e depois em “Adicionar à Tela de Início”.":"No Chrome, toque no menu ⋮ e depois em “Adicionar à tela inicial” (ou “Instalar app”)."}${promptEv?'<br><button id="bInst">Adicionar à tela inicial</button>':""}</div>`;
+  const bi=$("bInst");if(bi)bi.onclick=async()=>{promptEv.prompt();try{await promptEv.userChoice}catch(e){}promptEv=null;inst()}}
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();promptEv=e;inst()});addEventListener("appinstalled",()=>{$("inst").innerHTML=""});inst();
+if("serviceWorker"in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
+}
+</script>
+</body>
+</html>
