@@ -1,7 +1,7 @@
 // Service worker do BC Biologia e Ciências 2027 e do Vistos no Caderno
 // Páginas do app: rede primeiro (sempre pega a versão nova), cache quando estiver sem internet.
 // Bibliotecas (CDN) e fontes: cache primeiro, para funcionar em sala sem internet.
-const CACHE = 'bc-app-v25';
+const CACHE = 'bc-app-v26';
 const LIBS = 'bc-libs-v1';
 const CORE = ['./', './index.html', './vistos-no-caderno.html', './simuladores.html', './widget.html', './manifest-hoje.json', './manifest.json', './icon-192.png', './icon-512.png'];
 const LIB_URLS = [

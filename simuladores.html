@@ -25,11 +25,55 @@ main{max-width:1240px;margin:auto;padding:16px 14px 40px}
 .sim p{margin:0;padding:10px 14px 14px;color:var(--mut);font-size:15px;line-height:1.4}
 .player{position:fixed;inset:0;z-index:50;background:var(--bg);display:none;grid-template-rows:auto 1fr}
 .player.on{display:grid}
-.pbar{display:flex;gap:8px;align-items:center;padding:8px 10px;background:var(--band);color:#fff}
+.pbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px 10px;background:var(--band);color:#fff}
 .pbar h2{font-size:19px;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 button{font:inherit;font-weight:800;border:0;border-radius:12px;min-height:44px;padding:8px 14px;cursor:pointer;background:rgba(255,255,255,.16);color:#fff}
 button.y{background:var(--sun);color:#1d2a26}
 iframe{border:0;width:100%;height:100%;display:block;background:#fff}
+.player{grid-template-rows:auto minmax(0,1fr)}
+.pmain{display:grid;grid-template-columns:minmax(0,1fr);min-height:0;position:relative}
+.pmain .frames{display:grid;grid-template-columns:minmax(0,1fr);min-height:0;height:100%}
+.pmain.cmp .frames{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px;background:#0f4a42}
+@media(max-width:800px){.pmain.cmp .frames{grid-template-columns:minmax(0,1fr);grid-template-rows:1fr 1fr}}
+.panel{background:var(--card);border-left:1px solid var(--line);overflow:auto;min-height:0;font-size:16px;color:var(--ink)}
+@media(min-width:1000px){.pmain.pan{grid-template-columns:minmax(0,1fr) 380px}}
+@media(max-width:999px){.panel{position:absolute;left:0;right:0;bottom:0;max-height:62%;border-left:0;border-top:3px solid var(--sun);border-radius:18px 18px 0 0;box-shadow:0 -12px 30px rgba(0,0,0,.25);z-index:5}}
+.ptabs{display:flex;gap:4px;overflow-x:auto;padding:8px;position:sticky;top:0;background:var(--card);border-bottom:1px solid var(--line);z-index:1}
+.ptabs button{flex:none;min-height:38px;padding:6px 12px;border-radius:10px;font-size:14px;background:var(--soft);color:var(--ink)}
+.ptabs button.on{background:#0f4a42;color:#fff}
+.pin{padding:12px 14px 20px;display:grid;gap:10px}
+.pin h3{font-size:20px;line-height:1.2}
+.pin p{margin:0}
+.pnote,.pstep{color:var(--mut);font-size:14px;font-weight:700}
+.pq{background:var(--soft);border-radius:14px;padding:10px 12px;display:grid;gap:6px}
+.pq textarea{min-height:64px;font-size:15px;background:var(--card)}
+.pbtn{min-height:44px;border-radius:12px;padding:8px 14px;font-weight:800;background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+.pbtn.pri{background:#2f8f62;color:#fff;border:0}
+.pbtn:disabled{opacity:.5}
+.prow{display:flex;gap:8px;flex-wrap:wrap}.prow .pbtn{flex:1}
+.pchk{font-weight:800;color:#b86e00;background:#fff2d6;border-radius:10px;padding:6px 10px}
+.pchk.ok{color:#1d6b46;background:#dff3e8}
+.rprog{display:flex;gap:4px}.rprog i{flex:1;height:6px;border-radius:4px;background:var(--line)}.rprog i.d{background:#2f8f62}.rprog i.c{background:var(--sun)}
+.rlist li{margin-bottom:8px}
+.pops{margin:0;padding-left:22px}.pops li{margin:3px 0}.pops li.ok{font-weight:800;color:#1d6b46}
+.pexp{background:#dff3e8;color:#1d4d36;border-radius:10px;padding:8px 10px;font-weight:600}
+.pch{display:flex;gap:10px;align-items:center;background:var(--soft);border-radius:14px;padding:10px 12px}
+.pch div{flex:1}.pch small{display:block;color:var(--mut)}
+.pch .star{font-size:28px;color:#c9b98f;line-height:1}.pch.done .star{color:#f2a900}
+.pch.done{background:#fff4d1}
+.qops{display:grid;gap:6px}.qops button{text-align:left;min-height:46px;border-radius:12px;padding:8px 12px;background:var(--soft);color:var(--ink);font-weight:700;border:2px solid transparent}
+.qops button.ok{border-color:#2f8f62;background:#dff3e8;color:#1d4d36}.qops button.bad{border-color:#f0603c;background:#fde3da;color:#7a2210}
+.pbig{font-family:Fredoka,sans-serif;font-size:44px;color:#2f8f62;line-height:1}
+.gchips{display:flex;gap:6px;flex-wrap:wrap}.gchips button{min-height:38px;border-radius:999px;padding:6px 12px;background:var(--soft);color:var(--ink);font-weight:700}
+.pck{display:flex;gap:8px;align-items:center;font-weight:700;min-height:36px}.pck input{width:20px;height:20px;min-height:0}
+.pmsg{color:var(--mut);font-weight:700;font-size:14px}
+.lvtoast{position:fixed;left:50%;top:70px;transform:translateX(-50%);background:#1d2a26;color:#fff;padding:12px 18px;border-radius:14px;font-weight:800;z-index:100;box-shadow:0 10px 30px rgba(0,0,0,.3);max-width:90vw;text-align:center}
+.conf{position:fixed;top:-10px;width:9px;height:14px;z-index:99;border-radius:2px;animation:fall 1.6s ease-in forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(540deg)}}
+@media(prefers-reduced-motion:reduce){.conf{display:none}}
+.pq textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;font-size:15px;color:var(--ink)}
+.frames iframe[hidden],.panel[hidden]{display:none}
+
 </style>
 </head>
 <body>
@@ -37,7 +81,7 @@ iframe{border:0;width:100%;height:100%;display:block;background:#fff}
   <a class="ia" href="https://claude.ai/artifact/7nm98B3R9P8t24PR214xcs" target="_blank" rel="noopener"><div><h2>Criar simulador com IA</h2><p>Digite um tema no Laboratório Vivo e salve em pastas. Abre no Claude.</p></div><span>Abrir</span></a>
   <div class="grid" id="grid"></div>
 </main>
-<div class="player" id="player"><div class="pbar"><button id="back">← Voltar</button><h2 id="pt"></h2><button class="y" id="fs">Tela cheia</button></div><iframe id="fr" title="Simulador" sandbox="allow-scripts allow-pointer-lock" allow="fullscreen" allowfullscreen></iframe></div>
+<div class="player" id="player"><div class="pbar"><button id="back">← Voltar</button><h2 id="pt"></h2><button id="paula">Aula</button><button id="pcmp">Comparar</button><button class="y" id="fs">Tela cheia</button></div><div class="pmain" id="pmain"><div class="frames"><iframe id="frame" title="Simulador" sandbox="allow-scripts allow-pointer-lock" allow="fullscreen" allowfullscreen></iframe><iframe id="frame2" title="Simulador para comparar" sandbox="allow-scripts allow-pointer-lock" allow="fullscreen" allowfullscreen hidden></iframe></div><aside class="panel" id="panel" hidden></aside></div></div>
 <template id="t-preas">
 
 
@@ -402,7 +446,13 @@ function draw(){
 }
 function resize(){BG=null;const r=cv.getBoundingClientRect();DPR=Math.min(2,devicePixelRatio||1);W=r.width;H=Math.max(220,Math.min(W*.52,window.innerHeight*.62));if(document.fullscreenElement){H=Math.min(window.innerHeight,W*.6)}cv.style.height=H+'px';cv.width=W*DPR;cv.height=H*DPR;draw()}
 const ro=new ResizeObserver(resize);ro.observe($('scene'));
-function hud(){$('hGen').textContent=Math.floor(S.g);$('hPop').textContent=alive().length}
+let _lvT=0;function lvState(force){const n=performance.now();if(!force&&n-_lvT<300)return;_lvT=n;const al=alive(),c=counts(al),N=al.length||1;
+  try{parent.postMessage({lv:'st',s:{gen:Math.floor(S.g),n:al.length,env:S.env,f:{...S.f},added:{...S.added},dom:{...S.dom},run:S.run,ended:S.ended,pct:{c:c.c.ph[1]/N*100,f:c.f.ph[1]/N*100,t:c.t.ph[1]/N*100}}},'*')}catch(e){}}
+addEventListener('message',e=>{if(!e.data||e.data.lvCmd!=='data')return;const nf=v=>String(Math.round(v*10)/10).replace('.',',');
+  const rows=S.snaps.map((sn,i)=>sn?[i,sn.n,...GENES.flatMap(g=>{const c=sn.c[g.k],n=sn.n||1;return[nf(c.ph[1]/n*100),nf((c.gt[1]+2*c.gt[2])/(2*n)*100)]})]:null).filter(Boolean);
+  let img=null;try{img=$('ch').toDataURL('image/png')}catch(x){}
+  try{parent.postMessage({lv:'data',title:document.title,img,tab:{cols:['geração','população',...GENES.flatMap(g=>[g.nome+': '+g.mut+' (% fenótipo)',g.nome+': alelo '+g.mut+' (%)'])],rows}},'*')}catch(x){}});
+function hud(){lvState();$('hGen').textContent=Math.floor(S.g);$('hPop').textContent=alive().length}
 function showOver(t,p){$('oT').textContent=t;$('oP').textContent=p;$('over').classList.add('on');$('play').textContent='▶ Iniciar'}
 const CAUSE={P:'gaviões',F:'frio',C:'fome',I:'velhice',E:'falta de espaço'};
 function updDeaths(){const d=S.lastD;if(!d){$('deaths').innerHTML='<span>Aperte Iniciar. Cada volta do relógio é uma geração: os preás se espalham, enfrentam o ambiente e os sobreviventes formam casais.</span>';return}
@@ -486,7 +536,7 @@ cv.addEventListener('click',ev=>{const r=cv.getBoundingClientRect(),mx=ev.client
   const t=$('tip');if(!best||bd>40*sc(best.y)){S.sel=null;t.hidden=true;return}
   S.sel=best;const dom=S.dom;
   t.innerHTML='<b>Preá selecionado</b><br>'+GENES.map(g=>{const v=best.G[g.k][0]+best.G[g.k][1];return `${g.nome}: <b>${gtName(g,v,dom[g.k])}</b> (${ph(best,g.k)?g.mut:g.orig})`}).join('<br>')+`<br>Idade: ${best.age} ${best.age===1?'geração':'gerações'}`;t.hidden=false});
-reset();S.gsel='c';resize();requestAnimationFrame(frame);
+setInterval(()=>{if(S)lvState(true)},700);reset();S.gsel='c';resize();requestAnimationFrame(frame);
 }
 </script>
 
@@ -586,6 +636,11 @@ function lineChart(cv,series,o){const r=cv.getBoundingClientRect();if(!r.width)r
    c.fillStyle='rgba(20,30,28,.9)';c.beginPath();c.roundRect(bx,T+4,bw,bh,10);c.fill();c.fillStyle='#fff';lines.forEach((t,i)=>c.fillText(t,bx+10,T+22+i*18))}}}
 function tip(sc,x,y,html){const t=sc.querySelector('.tip');if(!html){t.hidden=true;return}t.innerHTML=html;t.hidden=false;const W=sc.clientWidth;t.style.left=Math.min(W-t.offsetWidth-6,Math.max(6,x-t.offsetWidth/2))+'px';t.style.top=Math.max(6,y-t.offsetHeight-14)+'px'}
 $('fs')&&($('fs').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch(e){$('fs').textContent='Tela cheia indisponível'}});
+let _lvT=0,_lvData=null;
+function lvState(o,force){const n=performance.now();if(!force&&n-_lvT<300)return;_lvT=n;try{parent.postMessage({lv:'st',s:o},'*')}catch(e){}}
+function lvData(fn){_lvData=fn}
+addEventListener('message',e=>{const d=e.data;if(!d||d.lvCmd!=='data')return;let tab=null,img=null;try{tab=_lvData?_lvData():null}catch(x){}try{const c=document.getElementById('ch');if(c)img=c.toDataURL('image/png')}catch(x){}try{parent.postMessage({lv:'data',tab,img,title:document.title},'*')}catch(x){}});
+const nf=v=>typeof v==='number'?String(Math.round(v*100)/100).replace('.',','):v;
 
 {
 const sc=$('sc'),cv=$('cv');let G,run=true,t=0,acc=0,tot=0,bubbles=[],hist=[],last=performance.now(),cor='branca';
@@ -628,7 +683,7 @@ function step(dt){const f=fac();t+=dt;acc+=f.rate/60*dt;
   while(acc>=1){acc--;tot++;const p=P.pts[Math.floor(Math.random()*5)];bubbles.push({x:(p.ex||p.x)+(Math.random()-.5)*10,y:p.ey||p.y,r:3+Math.random()*3,v:40+Math.random()*30})}
   const top=G.h*.22+6;for(const b of bubbles){b.y-=b.v*dt;b.x+=Math.sin(b.y*.05)*.4}bubbles=bubbles.filter(b=>b.y>top);
   if(!hist.length||t-hist[hist.length-1][0]>=.25){hist.push([t,f.rate]);if(hist.length>2400)hist.shift();chart()}
-  $('rate').textContent=Math.round(f.rate);$('tot').textContent=tot;$('lim').textContent=f.lim}
+  lvState({rate:Math.round(f.rate),L:f.L,C:f.C,T:f.T,cor,tot,lim:f.lim});$('rate').textContent=Math.round(f.rate);$('tot').textContent=tot;$('lim').textContent=f.lim}
 function chart(){lineChart($('ch'),[{name:'O₂',color:'#2f8f45',data:hist}],{ymax:65,xlab:'tempo (s)',ylab:'bolhas/min',window:90,right:80,xmin:30})}
 function loop(n){const dt=Math.min(.1,(n-last)/1000);last=n;if(run&&G)step(dt);draw();requestAnimationFrame(loop)}
 for(const id of['L','C','T'])$(id).oninput=()=>{$('vL').textContent=$('L').value+'%';$('vC').textContent=$('C').value+'%';$('vT').textContent=$('T').value+' °C'};
@@ -640,7 +695,7 @@ cv.onclick=e=>{const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY
   if(y<h*.12&&Math.abs(x-w*.5)<60)return tip(sc,x,y+40,'<b>Lâmpada</b><br>Fonte de energia luminosa. Mais luz, mais energia para os cloroplastos, até certo limite.');
   if(y>h*.3&&Math.abs(x-w*.5)<h*.35)return tip(sc,x,y,'<b>Folhas da elódea</b><br>Cada célula tem dezenas de cloroplastos com clorofila, que capturam a luz.');
   tip(sc,0,0,'')};
-size();requestAnimationFrame(loop);
+lvData(()=>({cols:['tempo (s)','bolhas de O2 por minuto'],rows:hist.map(p=>[nf(p[0]),nf(p[1])])}));size();requestAnimationFrame(loop);
 }
 </script>
 </template>
@@ -735,6 +790,11 @@ function lineChart(cv,series,o){const r=cv.getBoundingClientRect();if(!r.width)r
    c.fillStyle='rgba(20,30,28,.9)';c.beginPath();c.roundRect(bx,T+4,bw,bh,10);c.fill();c.fillStyle='#fff';lines.forEach((t,i)=>c.fillText(t,bx+10,T+22+i*18))}}}
 function tip(sc,x,y,html){const t=sc.querySelector('.tip');if(!html){t.hidden=true;return}t.innerHTML=html;t.hidden=false;const W=sc.clientWidth;t.style.left=Math.min(W-t.offsetWidth-6,Math.max(6,x-t.offsetWidth/2))+'px';t.style.top=Math.max(6,y-t.offsetHeight-14)+'px'}
 $('fs')&&($('fs').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch(e){$('fs').textContent='Tela cheia indisponível'}});
+let _lvT=0,_lvData=null;
+function lvState(o,force){const n=performance.now();if(!force&&n-_lvT<300)return;_lvT=n;try{parent.postMessage({lv:'st',s:o},'*')}catch(e){}}
+function lvData(fn){_lvData=fn}
+addEventListener('message',e=>{const d=e.data;if(!d||d.lvCmd!=='data')return;let tab=null,img=null;try{tab=_lvData?_lvData():null}catch(x){}try{const c=document.getElementById('ch');if(c)img=c.toDataURL('image/png')}catch(x){}try{parent.postMessage({lv:'data',tab,img,title:document.title},'*')}catch(x){}});
+const nf=v=>typeof v==='number'?String(Math.round(v*100)/100).replace('.',','):v;
 
 {
 const CAR=[{L:'A',nome:'cor da semente',d:'amarela',r:'verde',cd:'#f2c230',cr:'#7fb348'},{L:'R',nome:'forma da semente',d:'lisa',r:'rugosa',cd:'#e6c56a',cr:'#c7a64a'},{L:'B',nome:'cor da flor',d:'roxa',r:'branca',cd:'#8a3fc0',cr:'#f4f1f7'}];
@@ -748,7 +808,7 @@ function upd(){const c=[0,0,0];for(const k of kids)c[k.n]++;const N=kids.length|
   const exp=[0,0,0];for(const a of[0,1])for(const b of[0,1]){const g=al(p1,a)+al(p2,b);exp[2-(g.match(/[A-Z]/g)||[]).length]+=.25}
   const pd=(c[0]+c[1])/N*100;
   $('st').innerHTML=`<div><small>Descendentes</small><span class="big">${kids.length}</span></div><div><small>${K.d}</small><span class="big">${kids.length?Math.round(pd):0}%</span></div><div><small>${K.r}</small><span class="big">${kids.length?100-Math.round(pd):0}%</span></div><div><small>Genótipos</small><b>${gt(0)} ${c[0]} · ${gt(1)} ${c[1]} · ${gt(2)} ${c[2]}</b></div>`;
-  bars(c,exp);draw()}
+  bars(c,exp);draw();lvState({n:kids.length,p1,p2,car,pDom:kids.length?pd:0,gt:c},true);window._lvc=[c,exp]}
 function bars(c,exp){const cv=$('ch'),r=cv.getBoundingClientRect();if(!r.width)return;cv.width=r.width*DPR;cv.height=r.height*DPR;const x=cv.getContext('2d');x.setTransform(DPR,0,0,DPR,0,0);
   const w=r.width,h=r.height,N=kids.length||1,K=CAR[car];const rows=[[gt(0),c[0]/N,exp[0],K.cd],[gt(1),c[1]/N,exp[1],K.cd],[gt(2),c[2]/N,exp[2],K.cr]];
   const L=60,R=20,top=30,rh=(h-top-10)/3;x.font='800 14px Nunito';x.fillStyle='#5b6a63';x.fillText('observado (barra) e esperado pelo quadro de Punnett (linha)',L,18);
@@ -785,6 +845,7 @@ for(const id of['p1','p2'])$(id).onclick=e=>{const b=e.target.closest('button');
 $('c1').onclick=()=>cross(1);$('c10').onclick=()=>cross(10);$('c100').onclick=()=>cross(100);$('clr').onclick=()=>{kids=[];last=null;upd()};
 $('cv').onclick=e=>{const r=$('cv').getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;const s=slots.find(s=>Math.hypot(s.x-x,s.y-y)<s.r);
   if(!s)return tip($('sc'),0,0,'');const K=CAR[car];tip($('sc'),x,y,`<b>Genótipo ${gt(s.k.n)}</b><br>${s.k.n===1?'Heterozigoto':'Homozigoto'} · fenótipo ${s.k.n<2?K.d:K.r}<br>Recebeu ${al(p1,s.k.a)} da mãe e ${al(p2,s.k.b)} do pai`)};
+lvData(()=>{const [c,e]=window._lvc||[[0,0,0],[0,0,0]];return{cols:['genótipo','descendentes','% observado','% esperado'],rows:[0,1,2].map(i=>[gt(i),c[i],nf(kids.length?c[i]/kids.length*100:0),nf(e[i]*100)])}});
 segs();
 }
 </script>
@@ -879,6 +940,11 @@ function lineChart(cv,series,o){const r=cv.getBoundingClientRect();if(!r.width)r
    c.fillStyle='rgba(20,30,28,.9)';c.beginPath();c.roundRect(bx,T+4,bw,bh,10);c.fill();c.fillStyle='#fff';lines.forEach((t,i)=>c.fillText(t,bx+10,T+22+i*18))}}}
 function tip(sc,x,y,html){const t=sc.querySelector('.tip');if(!html){t.hidden=true;return}t.innerHTML=html;t.hidden=false;const W=sc.clientWidth;t.style.left=Math.min(W-t.offsetWidth-6,Math.max(6,x-t.offsetWidth/2))+'px';t.style.top=Math.max(6,y-t.offsetHeight-14)+'px'}
 $('fs')&&($('fs').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch(e){$('fs').textContent='Tela cheia indisponível'}});
+let _lvT=0,_lvData=null;
+function lvState(o,force){const n=performance.now();if(!force&&n-_lvT<300)return;_lvT=n;try{parent.postMessage({lv:'st',s:o},'*')}catch(e){}}
+function lvData(fn){_lvData=fn}
+addEventListener('message',e=>{const d=e.data;if(!d||d.lvCmd!=='data')return;let tab=null,img=null;try{tab=_lvData?_lvData():null}catch(x){}try{const c=document.getElementById('ch');if(c)img=c.toDataURL('image/png')}catch(x){}try{parent.postMessage({lv:'data',tab,img,title:document.title},'*')}catch(x){}});
+const nf=v=>typeof v==='number'?String(Math.round(v*100)/100).replace('.',','):v;
 
 {
 const CW=40,CH=24,MAXH=420,MAXP=90;let semSapos=false,grass,H,P,t,hist,run=true,spd=1,G,last=performance.now(),sel=null,cs=0;
@@ -902,7 +968,7 @@ function step(dt){t+=dt;const rain=+$('R').value/100,gr=.02+rain*.16;
   H=H.filter(h=>h.e>0);if(H.length<12&&r()<dt/3)H.push(mk(1,0,r()*CH));if(!semSapos&&P.length<3&&r()<dt/6)P.push(mk(2,0,r()*CH));
   P=P.filter(p=>p.e>0&&p.age<70);P.push(...pb);
   if(!hist.length||t-hist[hist.length-1].t>=.5){let s=0;for(const g of grass)s+=g;hist.push({t,g:s/grass.length*100,h:H.length,p:P.length});if(hist.length>3000)hist.shift();chart()}
-  $('nG').textContent=Math.round(hist[hist.length-1].g)+'%';$('nH').textContent=H.length;$('nP').textContent=P.length;$('nT').textContent=Math.floor(t)+' d'}
+  lvState({t,g:hist[hist.length-1].g,H:H.length,P:P.length,semSapos,rain:+$('R').value});$('nG').textContent=Math.round(hist[hist.length-1].g)+'%';$('nH').textContent=H.length;$('nP').textContent=P.length;$('nT').textContent=Math.floor(t)+' d'}
 function chart(){lineChart($('ch'),[{name:'capim %',color:'#3d8b37',data:hist.map(p=>[p.t,p.g]),w:2},{name:'gafanhotos',color:'#b8620f',data:hist.map(p=>[p.t,p.h])},{name:'sapos',color:'#2a6f8f',data:hist.map(p=>[p.t,p.p*5])}],{xlab:'tempo (dias)',ylab:'população (sapos ×5)',window:240,right:120,xmin:60,fmt:v=>Math.round(v)})}
 function bug(c,x,y,s,a,o){c.save();c.translate(x,y);c.rotate(a);c.globalAlpha=o;c.strokeStyle='#5a3a10';c.lineWidth=1.2;
   for(const k of[-1,1]){c.beginPath();c.moveTo(-2*s,0);c.lineTo(-6*s,k*5*s);c.lineTo(-9*s,k*3*s);c.stroke()}
@@ -929,7 +995,7 @@ $('spd').onclick=e=>{const b=e.target.closest('button');if(!b)return;spd=+b.data
 $('rst').onclick=rst;
 $('cv').onclick=e=>{const rc=$('cv').getBoundingClientRect(),{w,h}=G,ox=(w-cs*CW)/2,oy=(h-cs*CH)/2,x=(e.clientX-rc.left-ox)/cs,y=(e.clientY-rc.top-oy)/cs;
   let best=null,bd=1.5;for(const o of[...H,...P]){const d=Math.hypot(o.x-x,o.y-y);if(d<bd){bd=d;best=o}}sel=best;if(!best)tip($('sc'),0,0,'')};
-rst();requestAnimationFrame(loop);
+lvData(()=>({cols:['dia','capim (%)','gafanhotos','sapos'],rows:hist.map(p=>[nf(p.t),nf(p.g),p.h,p.p])}));rst();requestAnimationFrame(loop);
 }
 </script>
 </template>
@@ -1022,6 +1088,11 @@ function lineChart(cv,series,o){const r=cv.getBoundingClientRect();if(!r.width)r
    c.fillStyle='rgba(20,30,28,.9)';c.beginPath();c.roundRect(bx,T+4,bw,bh,10);c.fill();c.fillStyle='#fff';lines.forEach((t,i)=>c.fillText(t,bx+10,T+22+i*18))}}}
 function tip(sc,x,y,html){const t=sc.querySelector('.tip');if(!html){t.hidden=true;return}t.innerHTML=html;t.hidden=false;const W=sc.clientWidth;t.style.left=Math.min(W-t.offsetWidth-6,Math.max(6,x-t.offsetWidth/2))+'px';t.style.top=Math.max(6,y-t.offsetHeight-14)+'px'}
 $('fs')&&($('fs').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch(e){$('fs').textContent='Tela cheia indisponível'}});
+let _lvT=0,_lvData=null;
+function lvState(o,force){const n=performance.now();if(!force&&n-_lvT<300)return;_lvT=n;try{parent.postMessage({lv:'st',s:o},'*')}catch(e){}}
+function lvData(fn){_lvData=fn}
+addEventListener('message',e=>{const d=e.data;if(!d||d.lvCmd!=='data')return;let tab=null,img=null;try{tab=_lvData?_lvData():null}catch(x){}try{const c=document.getElementById('ch');if(c)img=c.toDataURL('image/png')}catch(x){}try{parent.postMessage({lv:'data',tab,img,title:document.title},'*')}catch(x){}});
+const nf=v=>typeof v==='number'?String(Math.round(v*100)/100).replace('.',','):v;
 
 {
 let tipo='h',V=1,state='normal',t=0,hist=[],run=true,G,last=performance.now(),parts=[],burst=0;
@@ -1035,7 +1106,7 @@ function step(dt){t+=dt;const S=out();
     if(tipo==='h'&&V>1.5){state='lise';burst=t}
     else state=tipo==='h'?(V>1.12?'inchada':V<.85?'crenada':'normal'):(V>1.03?'túrgida':V<.8?'plasmolisada':V<.95?'flácida':'normal')}
   if(!hist.length||t-hist[hist.length-1][0]>=.2){hist.push([t,state==='lise'?0:V*100]);if(hist.length>1500)hist.shift();chart()}
-  $('vol').textContent=state==='lise'?'estourou':Math.round(V*100)+'%';$('est').textContent=state==='lise'?'hemólise':state;
+  lvState({V,state,S:out(),tipo});$('vol').textContent=state==='lise'?'estourou':Math.round(V*100)+'%';$('est').textContent=state==='lise'?'hemólise':state;
   const s=out();$('sol').textContent=Math.abs(s-IN)<.06?'isotônica':s<IN?'hipotônica':'hipertônica'}
 function chart(){lineChart($('ch'),[{name:'volume %',color:'#1f6fb2',data:hist}],{ymax:170,xlab:'tempo (s)',ylab:'volume (%)',window:60,right:110,xmin:20})}
 function cellPath(c,cx,cy,R,now){c.beginPath();const n=60;for(let i=0;i<=n;i++){const a=i/n*Math.PI*2;let r=R;
@@ -1079,7 +1150,7 @@ $('cv').onclick=e=>{const r=$('cv').getBoundingClientRect(),x=e.clientX-r.left,y
   if(p)return tip($('sc'),x,y,p.k==='w'?'<b>Molécula de água</b><br>Pequena, atravessa a membrana nos dois sentidos.':'<b>Partícula de sal (soluto)</b><br>Não atravessa a membrana.');
   const{w,h}=G;if(Math.hypot(x-w/2,y-h*.55)<Math.min(w,h)*.25)return tip($('sc'),x,y,`<b>${tipo==='h'?'Hemácia':'Célula vegetal'}</b><br>Volume ${Math.round(V*100)}% · ${$('est').textContent}`);
   tip($('sc'),0,0,'')};
-rst();requestAnimationFrame(loop);
+lvData(()=>({cols:['tempo (s)','volume da célula (%)'],rows:hist.map(p=>[nf(p[0]),nf(p[1])])}));rst();requestAnimationFrame(loop);
 }
 </script>
 </template>
@@ -1172,6 +1243,11 @@ function lineChart(cv,series,o){const r=cv.getBoundingClientRect();if(!r.width)r
    c.fillStyle='rgba(20,30,28,.9)';c.beginPath();c.roundRect(bx,T+4,bw,bh,10);c.fill();c.fillStyle='#fff';lines.forEach((t,i)=>c.fillText(t,bx+10,T+22+i*18))}}}
 function tip(sc,x,y,html){const t=sc.querySelector('.tip');if(!html){t.hidden=true;return}t.innerHTML=html;t.hidden=false;const W=sc.clientWidth;t.style.left=Math.min(W-t.offsetWidth-6,Math.max(6,x-t.offsetWidth/2))+'px';t.style.top=Math.max(6,y-t.offsetHeight-14)+'px'}
 $('fs')&&($('fs').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch(e){$('fs').textContent='Tela cheia indisponível'}});
+let _lvT=0,_lvData=null;
+function lvState(o,force){const n=performance.now();if(!force&&n-_lvT<300)return;_lvT=n;try{parent.postMessage({lv:'st',s:o},'*')}catch(e){}}
+function lvData(fn){_lvData=fn}
+addEventListener('message',e=>{const d=e.data;if(!d||d.lvCmd!=='data')return;let tab=null,img=null;try{tab=_lvData?_lvData():null}catch(x){}try{const c=document.getElementById('ch');if(c)img=c.toDataURL('image/png')}catch(x){}try{parent.postMessage({lv:'data',tab,img,title:document.title},'*')}catch(x){}});
+const nf=v=>typeof v==='number'?String(Math.round(v*100)/100).replace('.',','):v;
 
 {
 const PH=[['Intérfase',0,.34,'A célula cresce e duplica seu DNA (fase S). Os cromossomos ainda estão desenrolados, como fios de cromatina dentro do núcleo.'],
@@ -1227,7 +1303,7 @@ function draw(){if(!G)return;const{c,w,h}=G,now=performance.now()/1000;c.clearRe
   if(lab){c.font=`800 ${Math.max(13,16*s)}px Nunito`;c.fillStyle='#5a2a40';c.textAlign='center';
     if(u<.34)c.fillText('núcleo',cx,cy-R*.55);if(u>=.5&&u<.62)c.fillText('placa equatorial',cx,cy+R*.78);if(u>=.34&&u<.87)c.fillText('fuso',poles[1][0]-30*s,poles[1][1]-14*s);
     if(u>=.87)c.fillText('duas células-filhas',cx,cy+R*.98)}
-  const pp=PH[pi<0?0:pi];$('fase').textContent=pp[0];$('dna').textContent=(u>=.62&&u<.87?'4C (2C em cada polo)':Math.round(dnaC()*10)/10+'C').replace('.',',');$('ncel').textContent=(2**cyc).toLocaleString('pt-BR');
+  lvState({fase:pi,cyc,n2});const pp=PH[pi<0?0:pi];$('fase').textContent=pp[0];$('dna').textContent=(u>=.62&&u<.87?'4C (2C em cada polo)':Math.round(dnaC()*10)/10+'C').replace('.',',');$('ncel').textContent=(2**cyc).toLocaleString('pt-BR');
   if($('exp').dataset.p!=pp[0]){$('exp').dataset.p=pp[0];$('exp').textContent=pp[3]}
   for(const b of $('ph').children)b.classList.toggle('on',+b.dataset.i===pi)}
 function loop(n2_){const dt=Math.min(.1,(n2_-last)/1000);last=n2_;if(run)step(dt);draw();requestAnimationFrame(loop)}
@@ -1241,7 +1317,7 @@ $('play').onclick=()=>{run=!run;$('play').textContent=run?'Pausar':'Continuar'};
 $('lab').onclick=()=>{lab=!lab;$('lab').classList.toggle('on',lab)};
 $('cv').onclick=e=>{const r=$('cv').getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;const hh=hits.find(q=>Math.hypot(q.x-x,q.y-y)<22);
   if(!hh)return tip($('sc'),0,0,'');tip($('sc'),x,y,hh.dup?`<b>Cromossomo duplicado</b><br>Duas cromátides-irmãs idênticas unidas pelo centrômero. Par ${hh.ch.pair+1} de homólogos.`:`<b>Cromátide-irmã</b><br>Agora é um cromossomo simples indo para uma das células-filhas.`)};
-mk();requestAnimationFrame(loop);
+lvData(()=>({cols:['tempo (s)','DNA por célula (C)'],rows:hist.map(p=>[nf(p[0]),nf(p[1])])}));mk();requestAnimationFrame(loop);
 }
 </script>
 </template>
@@ -1336,6 +1412,11 @@ function lineChart(cv,series,o){const r=cv.getBoundingClientRect();if(!r.width)r
    c.fillStyle='rgba(20,30,28,.9)';c.beginPath();c.roundRect(bx,T+4,bw,bh,10);c.fill();c.fillStyle='#fff';lines.forEach((t,i)=>c.fillText(t,bx+10,T+22+i*18))}}}
 function tip(sc,x,y,html){const t=sc.querySelector('.tip');if(!html){t.hidden=true;return}t.innerHTML=html;t.hidden=false;const W=sc.clientWidth;t.style.left=Math.min(W-t.offsetWidth-6,Math.max(6,x-t.offsetWidth/2))+'px';t.style.top=Math.max(6,y-t.offsetHeight-14)+'px'}
 $('fs')&&($('fs').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch(e){$('fs').textContent='Tela cheia indisponível'}});
+let _lvT=0,_lvData=null;
+function lvState(o,force){const n=performance.now();if(!force&&n-_lvT<300)return;_lvT=n;try{parent.postMessage({lv:'st',s:o},'*')}catch(e){}}
+function lvData(fn){_lvData=fn}
+addEventListener('message',e=>{const d=e.data;if(!d||d.lvCmd!=='data')return;let tab=null,img=null;try{tab=_lvData?_lvData():null}catch(x){}try{const c=document.getElementById('ch');if(c)img=c.toDataURL('image/png')}catch(x){}try{parent.postMessage({lv:'data',tab,img,title:document.title},'*')}catch(x){}});
+const nf=v=>typeof v==='number'?String(Math.round(v*100)/100).replace('.',','):v;
 
 {
 const ATV=[['repouso',0],['caminhada',.35],['corrida',.7],['sprint',.95]];
@@ -1350,7 +1431,7 @@ function step(dt){t+=dt;const tg=target();hr+=(tg-hr)*Math.min(1,dt/(cond?6:9));
   const flow=hr*sv()/1000/5;for(const p of parts){p.p=(p.p+dt*flow*.09)%1}
   ecg.push(ecgV(beat%1));if(ecg.length>240)ecg.shift();
   if(!hist.length||t-hist[hist.length-1][0]>=.25){hist.push([t,hr]);if(hist.length>3000)hist.shift();chart()}
-  $('bpm').textContent=Math.round(hr);$('vs').textContent=Math.round(sv())+' mL';$('dc').textContent=(hr*sv()/1000).toFixed(1).replace('.',',')+' L/min';$('fmax').textContent=fmax()}
+  lvState({hr,atv,cond,idade:+$('I').value,dc:hr*sv()/1000,sv:sv()});$('bpm').textContent=Math.round(hr);$('vs').textContent=Math.round(sv())+' mL';$('dc').textContent=(hr*sv()/1000).toFixed(1).replace('.',',')+' L/min';$('fmax').textContent=fmax()}
 function ecgV(f){return f<.08?Math.sin(f/.08*Math.PI)*.15:f<.16?0:f<.18?-.15:f<.21?1:f<.24?-.3:f<.4?0:f<.55?Math.sin((f-.4)/.15*Math.PI)*.28:0}
 function chart(){lineChart($('ch'),[{name:'bpm',color:'#c0263a',data:hist}],{ymax:220,xlab:'tempo (s)',ylab:'batimentos por minuto',window:90,right:90,xmin:30})}
 function path(w,h,side,p){const L=loopPts(w,h),{cx,cy}=L;// side 0: circulação pulmonar, 1: sistêmica
@@ -1391,7 +1472,7 @@ seg('atv',v=>atv=v);seg('cond',v=>cond=v);
 $('I').oninput=()=>{$('vI').textContent=$('I').value+' anos'};
 $('play').onclick=()=>{run=!run;$('play').textContent=run?'Pausar':'Continuar'};$('rst').onclick=()=>{hist=[];t=0;chart()};
 $('cv').onclick=e=>{const r=$('cv').getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let b=null,bd=60;for(const q of hits){const d=Math.hypot(q.x-x,q.y-y);if(d<bd){bd=d;b=q}}tip($('sc'),x,y,b?b.t:'')};
-mkParts();requestAnimationFrame(loop);
+lvData(()=>({cols:['tempo (s)','batimentos por minuto'],rows:hist.map(p=>[nf(p[0]),Math.round(p[1])])}));mkParts();requestAnimationFrame(loop);
 }
 </script>
 </template>
@@ -1484,6 +1565,11 @@ function lineChart(cv,series,o){const r=cv.getBoundingClientRect();if(!r.width)r
    c.fillStyle='rgba(20,30,28,.9)';c.beginPath();c.roundRect(bx,T+4,bw,bh,10);c.fill();c.fillStyle='#fff';lines.forEach((t,i)=>c.fillText(t,bx+10,T+22+i*18))}}}
 function tip(sc,x,y,html){const t=sc.querySelector('.tip');if(!html){t.hidden=true;return}t.innerHTML=html;t.hidden=false;const W=sc.clientWidth;t.style.left=Math.min(W-t.offsetWidth-6,Math.max(6,x-t.offsetWidth/2))+'px';t.style.top=Math.max(6,y-t.offsetHeight-14)+'px'}
 $('fs')&&($('fs').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch(e){$('fs').textContent='Tela cheia indisponível'}});
+let _lvT=0,_lvData=null;
+function lvState(o,force){const n=performance.now();if(!force&&n-_lvT<300)return;_lvT=n;try{parent.postMessage({lv:'st',s:o},'*')}catch(e){}}
+function lvData(fn){_lvData=fn}
+addEventListener('message',e=>{const d=e.data;if(!d||d.lvCmd!=='data')return;let tab=null,img=null;try{tab=_lvData?_lvData():null}catch(x){}try{const c=document.getElementById('ch');if(c)img=c.toDataURL('image/png')}catch(x){}try{parent.postMessage({lv:'data',tab,img,title:document.title},'*')}catch(x){}});
+const nf=v=>typeof v==='number'?String(Math.round(v*100)/100).replace('.',','):v;
 
 {
 let T=14,run=true,t=0,hist=[],G,last=performance.now(),ph=[],mol=[],spawn=0,escN=0,escW=[];
@@ -1503,7 +1589,7 @@ function step(dt){t+=dt;T+=(Teq()-T)*Math.min(1,dt/10);mkMol();
   for(const m of mol){m.v=Math.max(0,m.v-dt*2);m.a+=dt}
   escW.push(escN);escN=0;if(escW.length>120)escW.shift();
   if(!hist.length||t-hist[hist.length-1][0]>=.25){hist.push([t,T]);if(hist.length>3000)hist.shift();chart()}
-  $('tmp').textContent=T.toFixed(1).replace('.',',')+' °C';$('co2v').textContent=co2()+' ppm';const e=escW.reduce((a,b)=>a+b,0);$('esc').textContent=e<6?'pouco':e<12?'médio':'muito'}
+  lvState({T,co2:co2(),nuv:nuv()});$('tmp').textContent=T.toFixed(1).replace('.',',')+' °C';$('co2v').textContent=co2()+' ppm';const e=escW.reduce((a,b)=>a+b,0);$('esc').textContent=e<6?'pouco':e<12?'médio':'muito'}
 function chart(){lineChart($('ch'),[{name:'°C',color:'#d9480f',data:hist}],{xlab:'tempo (s)',ylab:'temperatura média (°C)',window:120,right:80,xmin:40,ymax:Math.max(25,Math.ceil(Math.max(...hist.map(p=>p[1]),0)/5)*5+5),fmt:v=>v.toFixed(1).replace('.',',')})}
 let hits=[];
 function draw(){if(!G)return;const{c,w,h}=G;c.clearRect(0,0,w,h);hits=[];
@@ -1534,7 +1620,7 @@ $('C').oninput=()=>{$('vC').textContent=$('C').value+' ppm'};$('N').oninput=()=>
 document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{$('C').value=b.dataset.c;$('C').oninput()});
 $('play').onclick=()=>{run=!run;$('play').textContent=run?'Pausar':'Continuar'};$('rst').onclick=()=>{hist=[];t=0;chart()};
 $('cv').onclick=e=>{const r=$('cv').getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let b=null,bd=24;for(const q of hits){const d=Math.hypot(q.x-x,q.y-y);if(d<bd){bd=d;b=q}}tip($('sc'),x,y,b?b.t:'')};
-requestAnimationFrame(loop);
+lvData(()=>({cols:['tempo (s)','temperatura média (°C)'],rows:hist.map(p=>[nf(p[0]),nf(p[1])])}));requestAnimationFrame(loop);
 }
 </script>
 </template>
@@ -1628,6 +1714,11 @@ function lineChart(cv,series,o){const r=cv.getBoundingClientRect();if(!r.width)r
    c.fillStyle='rgba(20,30,28,.9)';c.beginPath();c.roundRect(bx,T+4,bw,bh,10);c.fill();c.fillStyle='#fff';lines.forEach((t,i)=>c.fillText(t,bx+10,T+22+i*18))}}}
 function tip(sc,x,y,html){const t=sc.querySelector('.tip');if(!html){t.hidden=true;return}t.innerHTML=html;t.hidden=false;const W=sc.clientWidth;t.style.left=Math.min(W-t.offsetWidth-6,Math.max(6,x-t.offsetWidth/2))+'px';t.style.top=Math.max(6,y-t.offsetHeight-14)+'px'}
 $('fs')&&($('fs').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch(e){$('fs').textContent='Tela cheia indisponível'}});
+let _lvT=0,_lvData=null;
+function lvState(o,force){const n=performance.now();if(!force&&n-_lvT<300)return;_lvT=n;try{parent.postMessage({lv:'st',s:o},'*')}catch(e){}}
+function lvData(fn){_lvData=fn}
+addEventListener('message',e=>{const d=e.data;if(!d||d.lvCmd!=='data')return;let tab=null,img=null;try{tab=_lvData?_lvData():null}catch(x){}try{const c=document.getElementById('ch');if(c)img=c.toDataURL('image/png')}catch(x){}try{parent.postMessage({lv:'data',tab,img,title:document.title},'*')}catch(x){}});
+const nf=v=>typeof v==='number'?String(Math.round(v*100)/100).replace('.',','):v;
 
 {
 const N=320,DUR=12;let P=[],t=0,hist=[],run=true,spd=1,G,last=performance.now(),peak=0,started=false,sel=null;
@@ -1645,7 +1736,7 @@ function step(dt){t+=dt;const r=.022,beta=+$('T').value*.11,ef=+$('E').value/100
   const ni=P.filter(p=>p.s==='I').length;peak=Math.max(peak,ni);
   if(!hist.length||t-hist[hist.length-1].t>=.25){const s=P.filter(p=>p.s==='S').length,rr=P.filter(p=>p.s==='R').length;hist.push({t,s,i:ni,r:rr});chart()}
   stats()}
-function stats(){const ni=P.filter(p=>p.s==='I').length,tot=P.filter(p=>p.s!=='S').length;$('ni').textContent=ni;$('nt').textContent=Math.round(tot/N*100)+'%';$('np').textContent=peak;$('nd').textContent=Math.floor(t)}
+function stats(){const ni=P.filter(p=>p.s==='I').length,tot=P.filter(p=>p.s!=='S').length;lvState({started,t,ni,peak,tot:tot/N*100,vac:+$('V').value,ef:+$('E').value,tr:+$('T').value});$('ni').textContent=ni;$('nt').textContent=Math.round(tot/N*100)+'%';$('np').textContent=peak;$('nd').textContent=Math.floor(t)}
 function chart(){const d=k=>hist.map(p=>[p.t,p[k]/N*100]);lineChart($('ch'),[{name:'suscetíveis',color:'#7a8b99',data:d('s'),w:2.5},{name:'infectadas',color:'#e63946',data:d('i')},{name:'recuperadas',color:'#2a9d8f',data:d('r'),w:2.5}],{ymax:100,xlab:'dias',ylab:'% da população',right:130,xmin:60,fmt:v=>Math.round(v)+'%'})}
 function draw(){if(!G)return;const{c,w,h}=G;c.clearRect(0,0,w,h);
   c.fillStyle='#dfe9e1';c.fillRect(0,0,w,h);c.strokeStyle='#ffffff';c.lineWidth=Math.max(8,w*.02);
@@ -1666,11 +1757,834 @@ $('go').onclick=()=>{start();$('go').textContent='Recomeçar surto'};
 $('play').onclick=()=>{run=!run;$('play').textContent=run?'Pausar':'Continuar'};
 $('spd').onclick=e=>{const b=e.target.closest('button');if(!b)return;spd=+b.dataset.v;for(const x of $('spd').children)x.classList.toggle('on',x===b)};
 $('cv').onclick=e=>{const r=$('cv').getBoundingClientRect(),{w,h}=G,x=e.clientX-r.left,y=e.clientY-r.top;let b=null,bd=16;for(const p of P){const d=Math.hypot(6+p.x*(w-12)-x,6+p.y*(h-12)-y);if(d<bd){bd=d;b=p}}sel=b;if(!b)tip($('sc'),0,0,'')};
-setup();requestAnimationFrame(loop);
+lvData(()=>({cols:['dia','suscetíveis (%)','infectadas (%)','recuperadas (%)'],rows:hist.map(p=>[nf(p.t),nf(p.s/N*100),nf(p.i/N*100),nf(p.r/N*100)])}));setup();requestAnimationFrame(loop);
+}
+</script>
+</template>
+<template id="t-respiracao"><title>Usina da Célula</title>
+<style>:root{color-scheme:light;--bg:#f6f1e4;--card:#fffdf7;--ink:#1d2a26;--mut:#5b6a63;--line:#e2dac6;--soft:#efe8d6;--sun:#ffc23c;--coral:#f0603c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;margin:0;line-height:1.1}
+header{background:var(--hue);color:#fff;padding:12px 16px}
+header .in{max-width:1400px;margin:auto;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+header h1{font-size:clamp(26px,3.4vw,40px)}header p{margin:0;opacity:.88;flex:1 1 220px;font-size:15px}
+header button{background:rgba(255,255,255,.18);color:#fff}
+main{max-width:1400px;margin:auto;padding:14px 16px 40px;display:grid;gap:16px}
+@media(min-width:1050px){main{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr)}}
+.stage,.side{display:grid;gap:14px;align-content:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px}
+.sc{position:relative;border-radius:18px;overflow:hidden;background:#dfeef0}
+.sc canvas{display:block;width:100%}
+#ch{display:block;width:100%;height:240px}
+h2.t{font-size:21px;margin-bottom:10px}
+button{font:inherit;font-weight:800;border:0;border-radius:12px;min-height:44px;padding:8px 14px;cursor:pointer;background:var(--soft);color:var(--ink)}
+button.pri{background:var(--hue);color:#fff}
+button.on{background:var(--hue);color:#fff}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.sl{display:grid;gap:2px;margin-bottom:10px}
+.sl span{display:flex;justify-content:space-between;font-weight:800;font-size:15px}.sl span b{color:var(--hue)}
+input[type=range]{width:100%;height:32px;accent-color:var(--hue)}
+select{font:inherit;font-size:16px;min-height:44px;border-radius:12px;border:0;background:var(--soft);padding:6px 10px;color:var(--ink)}
+.seg{display:inline-flex;flex-wrap:wrap;gap:3px;background:var(--soft);border-radius:12px;padding:3px}
+.seg button{background:transparent;min-height:38px;padding:5px 12px}.seg button.on{background:var(--hue);color:#fff}
+.big{font-family:Fredoka,sans-serif;font-size:clamp(26px,3vw,36px);color:var(--hue);line-height:1}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.stats div{background:var(--soft);border-radius:14px;padding:10px 12px}.stats small{display:block;color:var(--mut);font-weight:800;font-size:13px}
+.tip{position:absolute;background:rgba(255,255,255,.96);border-radius:14px;padding:8px 12px;font-size:14px;line-height:1.35;box-shadow:0 8px 24px rgba(0,0,0,.22);pointer-events:none;max-width:240px;z-index:3}
+.tip b{font-family:Fredoka,sans-serif}
+details summary{cursor:pointer;font-family:Fredoka,sans-serif;font-size:19px;font-weight:600;min-height:32px}
+details ol{padding-left:20px;margin:8px 0 0}details li{margin-bottom:6px}
+.note{color:var(--mut);font-size:15px;margin:6px 0 0}
+:root{--hue:#b5179e}</style>
+<header><div class="in"><h1>Usina da Célula</h1><p>Respiração celular: a mitocôndria usa glicose e oxigênio para produzir energia (ATP). Sem oxigênio suficiente, o músculo fermenta e cansa</p><button id="fs">Tela cheia</button></div></header>
+<main>
+<section class="stage">
+  <div class="sc" id="sc" style="background:#fdf0f7"><canvas id="cv" aria-label="Mitocôndria recebendo glicose e oxigênio e liberando energia"></canvas><div class="tip" hidden></div></div>
+  <div class="stats"><div><small>Energia (ATP por segundo)</small><span class="big" id="atp">0</span></div><div><small>Pedida pelo músculo</small><span class="big" id="dem">0</span></div><div><small>Ácido lático</small><span class="big" id="lac">0</span></div><div><small>Músculo</small><span class="big" id="fad" style="font-size:24px">disposto</span></div></div>
+  <div class="card"><canvas id="ch" aria-label="Gráfico da energia produzida e do ácido lático"></canvas></div>
+</section>
+<aside class="side">
+  <div class="card"><h2 class="t">Atividade</h2><div class="seg" id="atv"><button data-v="0" class="on">Repouso</button><button data-v="1">Caminhada</button><button data-v="2">Corrida</button><button data-v="3">Sprint</button></div></div>
+  <div class="card"><h2 class="t">O que chega à célula</h2>
+    <label class="sl"><span>Oxigênio <b id="vO">100%</b></span><input type="range" id="O" min="0" max="100" value="100"></label>
+    <label class="sl"><span>Glicose no sangue <b id="vG">100%</b></span><input type="range" id="Gl" min="0" max="100" value="100"></label>
+    <div class="row"><button class="pri" id="play">Pausar</button><button id="rst">Zerar</button></div>
+  </div>
+  <div class="card"><h2 class="t">Entenda</h2><p class="note" style="margin:0">Na respiração celular aeróbia, a glicose é quebrada com oxigênio dentro da mitocôndria: C₆H₁₂O₆ + 6 O₂ → 6 CO₂ + 6 H₂O + energia (cerca de 30 ATP por glicose). Quando o oxigênio não chega rápido o bastante, a célula muscular faz fermentação lática: rende só 2 ATP por glicose e acumula ácido lático, que contribui para a fadiga. Toque nas moléculas.</p></div>
+  <div class="card"><details><summary>Ideias para a aula</summary><ol>
+    <li>Compare a energia produzida no repouso e na corrida. De onde vem o oxigênio extra?</li>
+    <li>Faça um sprint. Por que o ácido lático começa a subir?</li>
+    <li>Baixe o oxigênio para 20% em repouso. A célula consegue a energia que precisa?</li>
+    <li>Por que respiramos mais rápido durante e depois do exercício?</li>
+  </ol></details></div>
+</aside>
+</main>
+<script>const $=id=>document.getElementById(id);
+const DPR=Math.min(2,window.devicePixelRatio||1);
+function fit(cv,ratio,minH){const w=cv.getBoundingClientRect().width||cv.parentElement.clientWidth;const h=Math.max(minH||220,Math.min(w*ratio,innerHeight*.62));cv.style.height=h+'px';cv.width=w*DPR;cv.height=h*DPR;const c=cv.getContext('2d');c.setTransform(DPR,0,0,DPR,0,0);return{c,w,h}}
+function niceStep(x){const p=10**Math.floor(Math.log10(Math.max(1e-9,x)));const n=x/p;return (n<1.5?1:n<3?2:n<7?5:10)*p}
+function lineChart(cv,series,o){const r=cv.getBoundingClientRect();if(!r.width)return;cv.width=r.width*DPR;cv.height=r.height*DPR;const c=cv.getContext('2d');c.setTransform(DPR,0,0,DPR,0,0);
+ cv._a=[series,o];if(!cv._b){cv._b=1;cv.style.touchAction='pan-y';cv.addEventListener('pointermove',e=>{cv._hx=e.clientX-cv.getBoundingClientRect().left;lineChart(cv,...cv._a)});cv.addEventListener('pointerleave',()=>{cv._hx=null;lineChart(cv,...cv._a)})}
+ const w=r.width,h=r.height,L=52,R=w<520?Math.min(o.right||110,80):(o.right||110),T=14,B=36,pw=w-L-R,ph=h-T-B;
+ let xmax=o.xmin||10,ymax=o.ymax||1;for(const s of series)for(const p of s.data){if(p[0]>xmax)xmax=p[0];if(!o.ymax&&p[1]*1.12>ymax)ymax=p[1]*1.12}
+ const xmin=Math.max(0,xmax-(o.window||1e9));const X=v=>L+(v-xmin)/(xmax-xmin||1)*pw,Y=v=>T+ph-v/ymax*ph;
+ c.font='600 13px Nunito';c.fillStyle='#1d2a26';c.textAlign='right';
+ const ys=niceStep(ymax/4);for(let v=0;v<=ymax+1e-9;v+=ys){c.strokeStyle='rgba(0,0,0,.07)';c.beginPath();c.moveTo(L,Y(v));c.lineTo(L+pw,Y(v));c.stroke();c.fillText(+v.toFixed(2),L-8,Y(v)+4)}
+ c.textAlign='center';const xs=niceStep((xmax-xmin)/6);for(let v=Math.ceil(xmin/xs)*xs;v<=xmax;v+=xs)c.fillText(Math.round(v),X(v),h-18);
+ c.fillStyle='#5b6a63';c.fillText(o.xlab||'tempo',L+pw/2,h-2);c.save();c.translate(13,T+ph/2);c.rotate(-Math.PI/2);c.fillText(o.ylab||'',0,0);c.restore();
+ const labs=[],vis=[];
+ for(const s of series){const d=s.data.filter(p=>p[0]>=xmin);vis.push(d);if(d.length<2)continue;
+  const path=()=>{c.beginPath();c.moveTo(X(d[0][0]),Y(d[0][1]));for(let i=1;i<d.length;i++){const a=d[i-1],b=d[i],mx=(X(a[0])+X(b[0]))/2;c.quadraticCurveTo(X(a[0]),Y(a[1]),mx,(Y(a[1])+Y(b[1]))/2)}c.lineTo(X(d[d.length-1][0]),Y(d[d.length-1][1]))};
+  path();c.lineTo(X(d[d.length-1][0]),T+ph);c.lineTo(X(d[0][0]),T+ph);c.closePath();const g=c.createLinearGradient(0,T,0,T+ph);g.addColorStop(0,s.color+'40');g.addColorStop(1,s.color+'05');c.fillStyle=g;c.fill();
+  path();c.strokeStyle=s.color;c.lineWidth=s.w||3;c.lineJoin='round';c.lineCap='round';c.stroke();
+  const lp=d[d.length-1];c.fillStyle=s.color;c.beginPath();c.arc(X(lp[0]),Y(lp[1]),4.5,0,7);c.fill();labs.push({y:Y(lp[1]),x:X(lp[0]),s,v:lp[1]})}
+ labs.sort((a,b)=>a.y-b.y);for(let i=1;i<labs.length;i++)if(labs[i].y-labs[i-1].y<17)labs[i].y=labs[i-1].y+17;
+ c.textAlign='left';c.font='800 14px Nunito';for(const l of labs){c.fillStyle=l.s.color;c.fillText(l.s.name+' '+(o.fmt?o.fmt(l.v):Math.round(l.v)),l.x+8,Math.min(T+ph,l.y+5))}
+ const hx=cv._hx;if(hx!=null&&hx>=L&&hx<=L+pw){const xv=xmin+(hx-L)/pw*(xmax-xmin);const rows=[];let px=null;
+  series.forEach((s,k)=>{const d=vis[k];if(!d.length)return;let b=d[0];for(const p of d)if(Math.abs(p[0]-xv)<Math.abs(b[0]-xv))b=p;px=X(b[0]);c.fillStyle=s.color;c.beginPath();c.arc(X(b[0]),Y(b[1]),5,0,7);c.fill();rows.push([s.color,s.name+': '+(o.fmt?o.fmt(b[1]):Math.round(b[1]*10)/10)]);rows.t=b[0]});
+  if(px!=null){c.strokeStyle='rgba(0,0,0,.4)';c.lineWidth=1;c.beginPath();c.moveTo(px,T);c.lineTo(px,T+ph);c.stroke();
+   const lines=[(o.xlab||'tempo')+': '+Math.round(rows.t*10)/10,...rows.map(r=>r[1])];c.font='700 13px Nunito';const bw=Math.max(...lines.map(t=>c.measureText(t).width))+20,bh=lines.length*18+10;let bx=px+12;if(bx+bw>w-4)bx=px-12-bw;
+   c.fillStyle='rgba(20,30,28,.9)';c.beginPath();c.roundRect(bx,T+4,bw,bh,10);c.fill();c.fillStyle='#fff';lines.forEach((t,i)=>c.fillText(t,bx+10,T+22+i*18))}}}
+function tip(sc,x,y,html){const t=sc.querySelector('.tip');if(!html){t.hidden=true;return}t.innerHTML=html;t.hidden=false;const W=sc.clientWidth;t.style.left=Math.min(W-t.offsetWidth-6,Math.max(6,x-t.offsetWidth/2))+'px';t.style.top=Math.max(6,y-t.offsetHeight-14)+'px'}
+$('fs')&&($('fs').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch(e){$('fs').textContent='Tela cheia indisponível'}});
+let _lvT=0,_lvData=null;
+function lvState(o,force){const n=performance.now();if(!force&&n-_lvT<300)return;_lvT=n;try{parent.postMessage({lv:'st',s:o},'*')}catch(e){}}
+function lvData(fn){_lvData=fn}
+addEventListener('message',e=>{const d=e.data;if(!d||d.lvCmd!=='data')return;let tab=null,img=null;try{tab=_lvData?_lvData():null}catch(x){}try{const c=document.getElementById('ch');if(c)img=c.toDataURL('image/png')}catch(x){}try{parent.postMessage({lv:'data',tab,img,title:document.title},'*')}catch(x){}});
+const nf=v=>typeof v==='number'?String(Math.round(v*100)/100).replace('.',','):v;
+
+{
+const DEM=[20,50,95,160];let atv=0,run=true,t=0,hist=[],G,last=performance.now(),lac=0,aer=0,ana=0,parts=[],acc={g:0,o:0},hits=[];
+const O=()=>+$('O').value/100,Gl=()=>+$('Gl').value/100;
+function step(dt){t+=dt;const D=DEM[atv];const cap=120*Math.min(O(),1)*Math.min(1,Gl()*1.2);aer=Math.min(D,cap);ana=Math.min(D-aer,60*Gl());
+  lac=Math.max(0,lac+(ana*.06-(aer<cap?(cap-aer)*.02:0)-.4)*dt);lac=Math.min(100,lac);
+  acc.g+=dt*(aer/15+ana/4)*.6;acc.o+=dt*aer/6*.6;
+  while(acc.g>=1){acc.g--;parts.push({k:'g',x:0,y:.5+(Math.random()-.5)*.3,p:0})}
+  while(acc.o>=1){acc.o--;parts.push({k:'o',x:.35+Math.random()*.3,y:0,p:0})}
+  for(const p of parts){p.p+=dt*.45;
+    if(p.k==='g'){p.x=Math.min(.42,p.p);if(p.p>.45){p.dead=1;if(Math.random()<aer/(aer+ana+1e-6)){for(let i=0;i<2;i++)parts.push({k:'c',x:.5,y:.5,p:0,a:Math.random()*6})}else parts.push({k:'l',x:.25+Math.random()*.2,y:.3+Math.random()*.4,p:0})
+      for(let i=0;i<(aer>ana?3:1);i++)parts.push({k:'a',x:.55,y:.5,p:0,a:(Math.random()-.5)*1.2})}}
+    else if(p.k==='o'){p.y=Math.min(.42,p.p*1.1);if(p.p>.4)p.dead=1}
+    else if(p.k==='c'){p.x=.5+Math.cos(p.a)*p.p*.9;p.y=.5+Math.sin(p.a)*p.p*.9;if(p.p>.7)p.dead=1}
+    else if(p.k==='a'){p.x=.55+p.p*.8;p.y=.5+p.a*p.p*.3;if(p.x>.92)p.dead=1}
+    else if(p.k==='l'){if(p.p>lac/20+1)p.dead=1}}
+  parts=parts.filter(p=>!p.dead);if(parts.length>500)parts.splice(0,parts.length-500);
+  const atp=aer*1+ana*1;
+  if(!hist.length||t-hist[hist.length-1][0]>=.25){hist.push([t,atp,lac]);if(hist.length>3000)hist.shift();chart()}
+  $('atp').textContent=Math.round(atp);$('dem').textContent=DEM[atv];$('lac').textContent=Math.round(lac);$('fad').textContent=atp<DEM[atv]*.9?'sem energia':lac>60?'muito cansado':lac>25?'cansando':'disposto';
+  lvState({atv,o2:O()*100,gl:Gl()*100,atp,dem:DEM[atv],lac,aer,ana})}
+function chart(){lineChart($('ch'),[{name:'ATP/s',color:'#b5179e',data:hist.map(p=>[p[0],p[1]])},{name:'ácido lático',color:'#e85d04',data:hist.map(p=>[p[0],p[2]])}],{xlab:'tempo (s)',ylab:'energia e ácido lático',window:90,right:130,xmin:30,ymax:180})}
+function draw(){if(!G)return;const{c,w,h}=G,now=performance.now()/1000;c.clearRect(0,0,w,h);hits=[];const X=v=>v*w,Y=v=>v*h,k=Math.min(w,h)/400;
+  c.fillStyle='#fde8f2';c.fillRect(0,0,w,h);
+  // vaso sanguíneo
+  c.fillStyle='#f4c2c2';c.fillRect(0,0,w*.12,h);c.fillStyle='rgba(200,30,50,.5)';for(let i=0;i<6;i++){const y=((i*.19+now*.08)%1)*h;c.beginPath();c.ellipse(w*.06,y,10*k,6*k,0,0,7);c.fill()}
+  c.fillStyle='#8a1c2c';c.font=`800 ${12*k+4}px Nunito`;c.textAlign='center';c.fillText('sangue',w*.06,h-8);
+  // fibra muscular
+  const fat=Math.min(1,lac/80),beat=atv?Math.sin(now*(2+atv*2))*.5+.5:0;c.fillStyle=`rgb(${220-fat*40},${90-fat*30},${100-fat*40})`;c.beginPath();c.roundRect(w*.86,h*.15,w*.11,h*.7,20*k);c.fill();
+  c.strokeStyle='rgba(120,20,40,.35)';c.lineWidth=2;for(let i=0;i<9;i++){const y=h*(.2+i*.07);c.beginPath();c.moveTo(w*.87,y+beat*3);c.lineTo(w*.96,y-beat*3);c.stroke()}
+  c.fillStyle='#5a0f2a';c.fillText('músculo',w*.915,h*.12);hits.push({x:w*.915,y:h*.5,t:'<b>Fibra muscular</b><br>Usa ATP para contrair. Quanto mais intensa a atividade, mais ATP pede.'});
+  // mitocôndria
+  const mx=w*.5,my=h*.5,rx=w*.2,ry=h*.22;const g=c.createRadialGradient(mx-rx*.3,my-ry*.3,5,mx,my,rx);g.addColorStop(0,'#ffd6a5');g.addColorStop(1,'#f08a4b');c.fillStyle=g;c.beginPath();c.ellipse(mx,my,rx,ry,0,0,7);c.fill();c.strokeStyle='#b5531d';c.lineWidth=4;c.stroke();
+  c.strokeStyle='#c96a2c';c.lineWidth=3;c.beginPath();for(let i=0;i<7;i++){const x=mx-rx*.75+i*rx*.25;c.moveTo(x,my+(i%2?-1:1)*ry*.75);c.quadraticCurveTo(x+rx*.12,my,x,my-(i%2?-1:1)*ry*.1)}c.stroke();
+  c.fillStyle='#7a2e0b';c.fillText('mitocôndria',mx,my+ry+18*k);hits.push({x:mx,y:my,t:'<b>Mitocôndria</b><br>Organela onde acontece a respiração aeróbia. As dobras internas (cristas) aumentam a área para produzir ATP.'});
+  // partículas
+  for(const p of parts){const x=X(p.k==='g'?.12+p.x*.8:p.x),y=Y(p.y);
+    if(p.k==='g'){c.fillStyle='#ffd23f';c.strokeStyle='#a67c00';c.beginPath();for(let i=0;i<6;i++){const a=i/6*7;c.lineTo(x+Math.cos(a)*7*k,y+Math.sin(a)*7*k)}c.closePath();c.fill();c.stroke();hits.push({x,y,t:'<b>Glicose</b><br>Açúcar que vem do sangue. É o combustível da respiração.'})}
+    else if(p.k==='o'){c.fillStyle='#3a86ff';c.beginPath();c.arc(x-4*k,y,4.5*k,0,7);c.arc(x+4*k,y,4.5*k,0,7);c.fill();hits.push({x,y,t:'<b>Oxigênio (O₂)</b><br>Chega pelo sangue, vindo dos pulmões.'})}
+    else if(p.k==='c'){c.fillStyle='#6c757d';c.beginPath();c.arc(x-6*k,y,3.5*k,0,7);c.arc(x+6*k,y,3.5*k,0,7);c.fill();c.fillStyle='#212529';c.beginPath();c.arc(x,y,4*k,0,7);c.fill();hits.push({x,y,t:'<b>Gás carbônico (CO₂)</b><br>Sai da célula, vai ao sangue e é expirado.'})}
+    else if(p.k==='a'){c.fillStyle='#ffbe0b';c.font=`900 ${10*k+5}px Nunito`;c.fillText('ATP',x,y);hits.push({x,y,t:'<b>ATP</b><br>A "moeda de energia" da célula, usada na contração do músculo.'})}
+    else{c.fillStyle='rgba(232,93,4,.8)';c.beginPath();c.arc(x,y,4*k,0,7);c.fill();hits.push({x,y,t:'<b>Ácido lático</b><br>Produzido na fermentação quando falta oxigênio.'})}}
+  c.textAlign='left';c.fillStyle='#5a0f2a';c.font=`800 ${12*k+4}px Nunito`;c.fillText(ana>1?'⚠ fermentação lática':'respiração aeróbia',w*.14,h*.08)}
+function loop(n){const dt=Math.min(.1,(n-last)/1000);last=n;if(run)step(dt);draw();requestAnimationFrame(loop)}
+function size(){G=fit($('cv'),.55,260);chart()}
+new ResizeObserver(size).observe($('sc'));
+$('atv').onclick=e=>{const b=e.target.closest('button');if(!b)return;atv=+b.dataset.v;for(const x of $('atv').children)x.classList.toggle('on',x===b)};
+$('O').oninput=()=>$('vO').textContent=$('O').value+'%';$('Gl').oninput=()=>$('vG').textContent=$('Gl').value+'%';
+$('play').onclick=()=>{run=!run;$('play').textContent=run?'Pausar':'Continuar'};$('rst').onclick=()=>{hist=[];t=0;lac=0;parts=[];chart()};
+$('cv').onclick=e=>{const r=$('cv').getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let b=null,bd=30;for(const q of hits){const d=Math.hypot(q.x-x,q.y-y);if(d<bd){bd=d;b=q}}if(!b){bd=1e9;for(const q of hits.slice(0,3)){const d=Math.hypot(q.x-x,q.y-y);if(d<bd&&d<120){bd=d;b=q}}}tip($('sc'),x,y,b?b.t:'')};
+lvData(()=>({cols:['tempo (s)','ATP por segundo','ácido lático'],rows:hist.map(p=>[nf(p[0]),nf(p[1]),nf(p[2])])}));requestAnimationFrame(loop);
+}
+</script>
+</template>
+<template id="t-enzimas"><title>Enzimas da Digestão</title>
+<style>:root{color-scheme:light;--bg:#f6f1e4;--card:#fffdf7;--ink:#1d2a26;--mut:#5b6a63;--line:#e2dac6;--soft:#efe8d6;--sun:#ffc23c;--coral:#f0603c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;margin:0;line-height:1.1}
+header{background:var(--hue);color:#fff;padding:12px 16px}
+header .in{max-width:1400px;margin:auto;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+header h1{font-size:clamp(26px,3.4vw,40px)}header p{margin:0;opacity:.88;flex:1 1 220px;font-size:15px}
+header button{background:rgba(255,255,255,.18);color:#fff}
+main{max-width:1400px;margin:auto;padding:14px 16px 40px;display:grid;gap:16px}
+@media(min-width:1050px){main{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr)}}
+.stage,.side{display:grid;gap:14px;align-content:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px}
+.sc{position:relative;border-radius:18px;overflow:hidden;background:#dfeef0}
+.sc canvas{display:block;width:100%}
+#ch{display:block;width:100%;height:240px}
+h2.t{font-size:21px;margin-bottom:10px}
+button{font:inherit;font-weight:800;border:0;border-radius:12px;min-height:44px;padding:8px 14px;cursor:pointer;background:var(--soft);color:var(--ink)}
+button.pri{background:var(--hue);color:#fff}
+button.on{background:var(--hue);color:#fff}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.sl{display:grid;gap:2px;margin-bottom:10px}
+.sl span{display:flex;justify-content:space-between;font-weight:800;font-size:15px}.sl span b{color:var(--hue)}
+input[type=range]{width:100%;height:32px;accent-color:var(--hue)}
+select{font:inherit;font-size:16px;min-height:44px;border-radius:12px;border:0;background:var(--soft);padding:6px 10px;color:var(--ink)}
+.seg{display:inline-flex;flex-wrap:wrap;gap:3px;background:var(--soft);border-radius:12px;padding:3px}
+.seg button{background:transparent;min-height:38px;padding:5px 12px}.seg button.on{background:var(--hue);color:#fff}
+.big{font-family:Fredoka,sans-serif;font-size:clamp(26px,3vw,36px);color:var(--hue);line-height:1}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.stats div{background:var(--soft);border-radius:14px;padding:10px 12px}.stats small{display:block;color:var(--mut);font-weight:800;font-size:13px}
+.tip{position:absolute;background:rgba(255,255,255,.96);border-radius:14px;padding:8px 12px;font-size:14px;line-height:1.35;box-shadow:0 8px 24px rgba(0,0,0,.22);pointer-events:none;max-width:240px;z-index:3}
+.tip b{font-family:Fredoka,sans-serif}
+details summary{cursor:pointer;font-family:Fredoka,sans-serif;font-size:19px;font-weight:600;min-height:32px}
+details ol{padding-left:20px;margin:8px 0 0}details li{margin-bottom:6px}
+.note{color:var(--mut);font-size:15px;margin:6px 0 0}
+:root{--hue:#2b9348}</style>
+<header><div class="in"><h1>Enzimas da Digestão</h1><p>Teste cada enzima do sistema digestório em diferentes pH e temperaturas e veja o alimento sendo quebrado em partes menores</p><button id="fs">Tela cheia</button></div></header>
+<main>
+<section class="stage">
+  <div class="sc" id="sc" style="background:#eef7ee"><canvas id="cv" aria-label="Tubo de ensaio com enzimas cortando moléculas de alimento e o sistema digestório ao lado"></canvas><div class="tip" hidden></div></div>
+  <div class="stats"><div><small>Alimento ainda inteiro</small><span class="big" id="rest">100%</span></div><div><small>Atividade da enzima</small><span class="big" id="atvz">0%</span></div><div><small>Onde ela age</small><span class="big" id="onde" style="font-size:22px">boca</span></div></div>
+  <div class="card"><canvas id="ch" aria-label="Gráfico do alimento restante ao longo do tempo"></canvas></div>
+</section>
+<aside class="side">
+  <div class="card"><h2 class="t">Enzima</h2><div class="seg" id="enz"><button data-v="0" class="on">Amilase salivar</button><button data-v="1">Pepsina</button><button data-v="2">Lipase</button></div><p class="note" id="enzd"></p></div>
+  <div class="card"><h2 class="t">Condições do tubo</h2>
+    <label class="sl"><span>pH <b id="vP">7</b></span><input type="range" id="P" min="1" max="12" step=".5" value="7"></label>
+    <label class="sl"><span>Temperatura <b id="vT">37 °C</b></span><input type="range" id="T" min="0" max="80" value="37"></label>
+    <div class="row"><button data-p="2">Como no estômago</button><button data-p="7">Como na boca</button><button data-p="8">Como no intestino</button></div>
+    <div class="row" style="margin-top:8px"><button class="pri" id="rst">Novo tubo</button><button id="play">Pausar</button></div>
+  </div>
+  <div class="card"><h2 class="t">Entenda</h2><p class="note" style="margin:0">Enzimas são proteínas que aceleram a quebra dos alimentos em moléculas menores, que o intestino consegue absorver. Cada enzima tem um pH e uma temperatura ideais: a amilase da saliva trabalha em pH neutro, a pepsina do estômago em pH ácido e a lipase do intestino em pH levemente básico. Acima de uns 45 °C as enzimas se deformam (desnaturam) e param de funcionar. Toque nas moléculas e no desenho do corpo.</p></div>
+  <div class="card"><details><summary>Ideias para a aula</summary><ol>
+    <li>Coloque a amilase em pH 2. Por que ela quase para no estômago?</li>
+    <li>Encontre o pH ideal de cada enzima e anote numa tabela.</li>
+    <li>Aqueça a pepsina a 70 °C e depois esfrie para 37 °C. Ela volta a funcionar? Por quê?</li>
+    <li>Por que mastigar bem ajuda a digestão do pão?</li>
+  </ol></details></div>
+</aside>
+</main>
+<script>const $=id=>document.getElementById(id);
+const DPR=Math.min(2,window.devicePixelRatio||1);
+function fit(cv,ratio,minH){const w=cv.getBoundingClientRect().width||cv.parentElement.clientWidth;const h=Math.max(minH||220,Math.min(w*ratio,innerHeight*.62));cv.style.height=h+'px';cv.width=w*DPR;cv.height=h*DPR;const c=cv.getContext('2d');c.setTransform(DPR,0,0,DPR,0,0);return{c,w,h}}
+function niceStep(x){const p=10**Math.floor(Math.log10(Math.max(1e-9,x)));const n=x/p;return (n<1.5?1:n<3?2:n<7?5:10)*p}
+function lineChart(cv,series,o){const r=cv.getBoundingClientRect();if(!r.width)return;cv.width=r.width*DPR;cv.height=r.height*DPR;const c=cv.getContext('2d');c.setTransform(DPR,0,0,DPR,0,0);
+ cv._a=[series,o];if(!cv._b){cv._b=1;cv.style.touchAction='pan-y';cv.addEventListener('pointermove',e=>{cv._hx=e.clientX-cv.getBoundingClientRect().left;lineChart(cv,...cv._a)});cv.addEventListener('pointerleave',()=>{cv._hx=null;lineChart(cv,...cv._a)})}
+ const w=r.width,h=r.height,L=52,R=w<520?Math.min(o.right||110,80):(o.right||110),T=14,B=36,pw=w-L-R,ph=h-T-B;
+ let xmax=o.xmin||10,ymax=o.ymax||1;for(const s of series)for(const p of s.data){if(p[0]>xmax)xmax=p[0];if(!o.ymax&&p[1]*1.12>ymax)ymax=p[1]*1.12}
+ const xmin=Math.max(0,xmax-(o.window||1e9));const X=v=>L+(v-xmin)/(xmax-xmin||1)*pw,Y=v=>T+ph-v/ymax*ph;
+ c.font='600 13px Nunito';c.fillStyle='#1d2a26';c.textAlign='right';
+ const ys=niceStep(ymax/4);for(let v=0;v<=ymax+1e-9;v+=ys){c.strokeStyle='rgba(0,0,0,.07)';c.beginPath();c.moveTo(L,Y(v));c.lineTo(L+pw,Y(v));c.stroke();c.fillText(+v.toFixed(2),L-8,Y(v)+4)}
+ c.textAlign='center';const xs=niceStep((xmax-xmin)/6);for(let v=Math.ceil(xmin/xs)*xs;v<=xmax;v+=xs)c.fillText(Math.round(v),X(v),h-18);
+ c.fillStyle='#5b6a63';c.fillText(o.xlab||'tempo',L+pw/2,h-2);c.save();c.translate(13,T+ph/2);c.rotate(-Math.PI/2);c.fillText(o.ylab||'',0,0);c.restore();
+ const labs=[],vis=[];
+ for(const s of series){const d=s.data.filter(p=>p[0]>=xmin);vis.push(d);if(d.length<2)continue;
+  const path=()=>{c.beginPath();c.moveTo(X(d[0][0]),Y(d[0][1]));for(let i=1;i<d.length;i++){const a=d[i-1],b=d[i],mx=(X(a[0])+X(b[0]))/2;c.quadraticCurveTo(X(a[0]),Y(a[1]),mx,(Y(a[1])+Y(b[1]))/2)}c.lineTo(X(d[d.length-1][0]),Y(d[d.length-1][1]))};
+  path();c.lineTo(X(d[d.length-1][0]),T+ph);c.lineTo(X(d[0][0]),T+ph);c.closePath();const g=c.createLinearGradient(0,T,0,T+ph);g.addColorStop(0,s.color+'40');g.addColorStop(1,s.color+'05');c.fillStyle=g;c.fill();
+  path();c.strokeStyle=s.color;c.lineWidth=s.w||3;c.lineJoin='round';c.lineCap='round';c.stroke();
+  const lp=d[d.length-1];c.fillStyle=s.color;c.beginPath();c.arc(X(lp[0]),Y(lp[1]),4.5,0,7);c.fill();labs.push({y:Y(lp[1]),x:X(lp[0]),s,v:lp[1]})}
+ labs.sort((a,b)=>a.y-b.y);for(let i=1;i<labs.length;i++)if(labs[i].y-labs[i-1].y<17)labs[i].y=labs[i-1].y+17;
+ c.textAlign='left';c.font='800 14px Nunito';for(const l of labs){c.fillStyle=l.s.color;c.fillText(l.s.name+' '+(o.fmt?o.fmt(l.v):Math.round(l.v)),l.x+8,Math.min(T+ph,l.y+5))}
+ const hx=cv._hx;if(hx!=null&&hx>=L&&hx<=L+pw){const xv=xmin+(hx-L)/pw*(xmax-xmin);const rows=[];let px=null;
+  series.forEach((s,k)=>{const d=vis[k];if(!d.length)return;let b=d[0];for(const p of d)if(Math.abs(p[0]-xv)<Math.abs(b[0]-xv))b=p;px=X(b[0]);c.fillStyle=s.color;c.beginPath();c.arc(X(b[0]),Y(b[1]),5,0,7);c.fill();rows.push([s.color,s.name+': '+(o.fmt?o.fmt(b[1]):Math.round(b[1]*10)/10)]);rows.t=b[0]});
+  if(px!=null){c.strokeStyle='rgba(0,0,0,.4)';c.lineWidth=1;c.beginPath();c.moveTo(px,T);c.lineTo(px,T+ph);c.stroke();
+   const lines=[(o.xlab||'tempo')+': '+Math.round(rows.t*10)/10,...rows.map(r=>r[1])];c.font='700 13px Nunito';const bw=Math.max(...lines.map(t=>c.measureText(t).width))+20,bh=lines.length*18+10;let bx=px+12;if(bx+bw>w-4)bx=px-12-bw;
+   c.fillStyle='rgba(20,30,28,.9)';c.beginPath();c.roundRect(bx,T+4,bw,bh,10);c.fill();c.fillStyle='#fff';lines.forEach((t,i)=>c.fillText(t,bx+10,T+22+i*18))}}}
+function tip(sc,x,y,html){const t=sc.querySelector('.tip');if(!html){t.hidden=true;return}t.innerHTML=html;t.hidden=false;const W=sc.clientWidth;t.style.left=Math.min(W-t.offsetWidth-6,Math.max(6,x-t.offsetWidth/2))+'px';t.style.top=Math.max(6,y-t.offsetHeight-14)+'px'}
+$('fs')&&($('fs').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch(e){$('fs').textContent='Tela cheia indisponível'}});
+let _lvT=0,_lvData=null;
+function lvState(o,force){const n=performance.now();if(!force&&n-_lvT<300)return;_lvT=n;try{parent.postMessage({lv:'st',s:o},'*')}catch(e){}}
+function lvData(fn){_lvData=fn}
+addEventListener('message',e=>{const d=e.data;if(!d||d.lvCmd!=='data')return;let tab=null,img=null;try{tab=_lvData?_lvData():null}catch(x){}try{const c=document.getElementById('ch');if(c)img=c.toDataURL('image/png')}catch(x){}try{parent.postMessage({lv:'data',tab,img,title:document.title},'*')}catch(x){}});
+const nf=v=>typeof v==='number'?String(Math.round(v*100)/100).replace('.',','):v;
+
+{
+const ENZ=[{n:'Amilase salivar',sub:'amido (pão, arroz)',prod:'açúcares (maltose)',ph:6.8,org:'boca',col:'#f4a261',d:'Produzida nas glândulas salivares. Quebra o amido em açúcares menores.'},
+ {n:'Pepsina',sub:'proteínas (carne, ovo)',prod:'peptídeos',ph:2,org:'estômago',col:'#e76f51',d:'Produzida no estômago. Começa a quebra das proteínas em pedaços menores.'},
+ {n:'Lipase pancreática',sub:'gorduras (óleo, manteiga)',prod:'ácidos graxos e glicerol',ph:8,org:'intestino delgado',col:'#e9c46a',d:'Vem do pâncreas e age no intestino, ajudada pela bile. Quebra as gorduras.'}];
+let e=0,run=true,t=0,hist=[],G,last=performance.now(),mol=[],den=0,hits=[];
+const pH=()=>+$('P').value,TT=()=>+$('T').value;
+function act(){const E=ENZ[e];const fp=Math.exp(-(((pH()-E.ph)/1.6)**2));const T=TT();const fT=Math.max(0,(T<=40?Math.exp(-(((T-37)/14)**2)):Math.exp(-(((T-37)/6)**2))));return fp*fT*(1-den)}
+function reset(){mol=[];for(let i=0;i<14;i++)mol.push({x:.15+Math.random()*.7,y:.15+Math.random()*.7,n:8,a:Math.random()*6,vx:(Math.random()-.5)*.05,vy:(Math.random()-.5)*.05});t=0;hist=[];den=0;chart()}
+function remaining(){let tot=0,whole=0;for(const m of mol){tot+=m.n;if(m.n>=4)whole+=m.n}return tot?whole/tot*100:0}
+function step(dt){t+=dt;if(TT()>55)den=Math.min(1,den+dt*.25*(TT()-55)/25);const A=act();
+  for(const m of mol){m.x+=m.vx*dt;m.y+=m.vy*dt;if(m.x<.05||m.x>.95)m.vx*=-1;if(m.y<.08||m.y>.95)m.vy*=-1;m.a+=dt*.5;
+    if(m.n>=2&&Math.random()<A*dt*.7){const k=Math.max(1,Math.floor(m.n/2));m.n-=k;mol.push({x:m.x,y:m.y,n:k,a:m.a,vx:(Math.random()-.5)*.08,vy:(Math.random()-.5)*.08,cut:performance.now()})}}
+  if(!hist.length||t-hist[hist.length-1][0]>=.25){hist.push([t,remaining()]);if(hist.length>2000)hist.shift();chart()}
+  const E=ENZ[e];$('rest').textContent=Math.round(remaining())+'%';$('atvz').textContent=Math.round(A*100)+'%';$('onde').textContent=E.org;
+  lvState({e,ph:pH(),T:TT(),act:A*100,rest:remaining(),den:den>.5,t})}
+function chart(){lineChart($('ch'),[{name:'alimento inteiro',color:'#2b9348',data:hist}],{ymax:100,xlab:'tempo (s)',ylab:'alimento inteiro (%)',window:120,right:150,xmin:40,fmt:v=>Math.round(v)+'%'})}
+function body(c,x,y,s){const E=ENZ[e];
+  c.strokeStyle='#8a6a55';c.lineWidth=3;c.fillStyle='#f6e0d2';c.beginPath();c.arc(x,y-120*s,26*s,0,7);c.fill();c.stroke();
+  c.beginPath();c.roundRect(x-48*s,y-90*s,96*s,190*s,30*s);c.fill();c.stroke();
+  const org={boca:[x,y-112*s],'estômago':[x+8*s,y-30*s],'intestino delgado':[x,y+40*s]};
+  c.strokeStyle='#d98c7a';c.lineWidth=7*s;c.beginPath();c.moveTo(x,y-105*s);c.lineTo(x,y-55*s);c.stroke();
+  c.fillStyle=E.org==='estômago'?'#e76f51':'#e9a68e';c.beginPath();c.ellipse(x+8*s,y-30*s,24*s,16*s,.4,0,7);c.fill();
+  c.strokeStyle=E.org==='intestino delgado'?'#e9c46a':'#e9a68e';c.lineWidth=7*s;c.beginPath();for(let i=0;i<=40;i++){const a=i/40*Math.PI*6;c.lineTo(x+Math.cos(a)*28*s*(1-i/60),y+20*s+i*1.1*s+Math.sin(a)*6*s)}c.stroke();
+  const [ox,oy]=org[E.org];c.strokeStyle='#ffc23c';c.lineWidth=4;c.beginPath();c.arc(ox,oy,22*s,0,7);c.stroke();
+  c.fillStyle='#1d2a26';c.font=`800 ${12*s+5}px Nunito`;c.textAlign='center';c.fillText(E.org,x,y+125*s);
+  hits.push({x:x,y:y,t:`<b>${E.n}</b><br>Age no(a) ${E.org}, em pH perto de ${String(E.ph).replace('.',',')}.`})}
+function draw(){if(!G)return;const{c,w,h}=G;c.clearRect(0,0,w,h);hits=[];const E=ENZ[e],k=Math.min(w,h)/400;
+  const tx=w*.06,tw=w*.6,ty=h*.06,th=h*.88;
+  const acid=Math.max(0,Math.min(1,(7-pH())/6)),base=Math.max(0,Math.min(1,(pH()-7)/5));c.fillStyle=`rgba(${200+acid*55|0},${230-acid*60|0},${230-base*30|0},.7)`;c.beginPath();c.roundRect(tx,ty,tw,th,[8,8,40,40]);c.fill();c.strokeStyle='rgba(60,90,80,.6)';c.lineWidth=4;c.stroke();
+  c.fillStyle='rgba(255,255,255,.35)';c.fillRect(tx+10,ty+8,8,th-40);
+  for(const m of mol){const x=tx+m.x*tw,y=ty+m.y*th;c.save();c.translate(x,y);c.rotate(m.a);c.fillStyle=E.col;c.strokeStyle='rgba(0,0,0,.35)';c.lineWidth=1;
+    for(let i=0;i<m.n;i++){const px=(i-(m.n-1)/2)*9*k;c.beginPath();if(e===1){c.arc(px,0,4.5*k,0,7)}else if(e===2){c.rect(px-4*k,-4*k,8*k,8*k)}else{for(let j=0;j<6;j++){const a=j/6*7;c.lineTo(px+Math.cos(a)*4.6*k,Math.sin(a)*4.6*k)}c.closePath()}c.fill();c.stroke()}
+    c.restore();hits.push({x,y,t:m.n>=4?`<b>${E.sub}</b><br>Molécula grande, ainda não pode ser absorvida.`:`<b>${E.prod}</b><br>Pedaço pequeno, pronto para ser absorvido no intestino.`});
+    if(m.cut&&performance.now()-m.cut<500){c.strokeStyle='#ffc23c';c.lineWidth=2;c.beginPath();c.arc(x,y,14*k,0,7);c.stroke()}}
+  // enzimas (pac-man)
+  const A=act(),now=performance.now()/1000;for(let i=0;i<5;i++){const x=tx+tw*(.2+.15*i)+Math.sin(now*.7+i)*20,y=ty+th*(.3+.12*(i%3))+Math.cos(now*.6+i*2)*20,mo=den>.5?.05:.2+.25*Math.abs(Math.sin(now*8*A+i));
+    c.fillStyle=den>.5?'#9aa5a0':'#2b9348';c.beginPath();c.moveTo(x,y);c.arc(x,y,11*k,mo,Math.PI*2-mo);c.closePath();c.fill();hits.push({x,y,t:`<b>${E.n}</b><br>${den>.5?'Desnaturada pelo calor: perdeu a forma e não funciona mais.':E.d}`})}
+  c.fillStyle='#1d2a26';c.font=`800 ${12*k+5}px Nunito`;c.textAlign='left';c.fillText(`pH ${String(pH()).replace('.',',')} · ${TT()} °C`,tx+24,ty+th-14);
+  body(c,w*.82,h*.5,k*1.05)}
+function loop(n){const dt=Math.min(.1,(n-last)/1000);last=n;if(run)step(dt);draw();requestAnimationFrame(loop)}
+function size(){G=fit($('cv'),.55,280);chart()}
+new ResizeObserver(size).observe($('sc'));
+function setE(v){e=v;$('enzd').textContent=`Quebra ${ENZ[e].sub} em ${ENZ[e].prod}. ${ENZ[e].d}`;reset()}
+$('enz').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;for(const x of $('enz').children)x.classList.toggle('on',x===b);setE(+b.dataset.v)};
+$('P').oninput=()=>$('vP').textContent=String($('P').value).replace('.',',');$('T').oninput=()=>$('vT').textContent=$('T').value+' °C';
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{$('P').value=b.dataset.p;$('P').oninput()});
+$('rst').onclick=reset;$('play').onclick=()=>{run=!run;$('play').textContent=run?'Pausar':'Continuar'};
+$('cv').onclick=ev=>{const r=$('cv').getBoundingClientRect(),x=ev.clientX-r.left,y=ev.clientY-r.top;let b=null,bd=26;for(const q of hits){const d=Math.hypot(q.x-x,q.y-y);if(d<bd){bd=d;b=q}}if(!b&&x>G.w*.7)b=hits.find(q=>q.t.includes('Age no'));tip($('sc'),x,y,b?b.t:'')};
+lvData(()=>({cols:['tempo (s)','alimento inteiro (%)'],rows:hist.map(p=>[nf(p[0]),nf(p[1])])}));setE(0);requestAnimationFrame(loop);
+}
+</script>
+</template>
+<template id="t-lua"><title>Lua e Sombras</title>
+<style>:root{color-scheme:light;--bg:#f6f1e4;--card:#fffdf7;--ink:#1d2a26;--mut:#5b6a63;--line:#e2dac6;--soft:#efe8d6;--sun:#ffc23c;--coral:#f0603c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;margin:0;line-height:1.1}
+header{background:var(--hue);color:#fff;padding:12px 16px}
+header .in{max-width:1400px;margin:auto;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+header h1{font-size:clamp(26px,3.4vw,40px)}header p{margin:0;opacity:.88;flex:1 1 220px;font-size:15px}
+header button{background:rgba(255,255,255,.18);color:#fff}
+main{max-width:1400px;margin:auto;padding:14px 16px 40px;display:grid;gap:16px}
+@media(min-width:1050px){main{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr)}}
+.stage,.side{display:grid;gap:14px;align-content:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px}
+.sc{position:relative;border-radius:18px;overflow:hidden;background:#dfeef0}
+.sc canvas{display:block;width:100%}
+#ch{display:block;width:100%;height:240px}
+h2.t{font-size:21px;margin-bottom:10px}
+button{font:inherit;font-weight:800;border:0;border-radius:12px;min-height:44px;padding:8px 14px;cursor:pointer;background:var(--soft);color:var(--ink)}
+button.pri{background:var(--hue);color:#fff}
+button.on{background:var(--hue);color:#fff}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.sl{display:grid;gap:2px;margin-bottom:10px}
+.sl span{display:flex;justify-content:space-between;font-weight:800;font-size:15px}.sl span b{color:var(--hue)}
+input[type=range]{width:100%;height:32px;accent-color:var(--hue)}
+select{font:inherit;font-size:16px;min-height:44px;border-radius:12px;border:0;background:var(--soft);padding:6px 10px;color:var(--ink)}
+.seg{display:inline-flex;flex-wrap:wrap;gap:3px;background:var(--soft);border-radius:12px;padding:3px}
+.seg button{background:transparent;min-height:38px;padding:5px 12px}.seg button.on{background:var(--hue);color:#fff}
+.big{font-family:Fredoka,sans-serif;font-size:clamp(26px,3vw,36px);color:var(--hue);line-height:1}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.stats div{background:var(--soft);border-radius:14px;padding:10px 12px}.stats small{display:block;color:var(--mut);font-weight:800;font-size:13px}
+.tip{position:absolute;background:rgba(255,255,255,.96);border-radius:14px;padding:8px 12px;font-size:14px;line-height:1.35;box-shadow:0 8px 24px rgba(0,0,0,.22);pointer-events:none;max-width:240px;z-index:3}
+.tip b{font-family:Fredoka,sans-serif}
+details summary{cursor:pointer;font-family:Fredoka,sans-serif;font-size:19px;font-weight:600;min-height:32px}
+details ol{padding-left:20px;margin:8px 0 0}details li{margin-bottom:6px}
+.note{color:var(--mut);font-size:15px;margin:6px 0 0}
+:root{--hue:#3d348b}</style>
+<header><div class="in"><h1>Lua e Sombras</h1><p>Fases da Lua e eclipses: veja de cima a Lua girando em volta da Terra e, ao lado, como ela aparece no céu</p><button id="fs">Tela cheia</button></div></header>
+<main>
+<section class="stage">
+  <div class="sc" id="sc" style="background:#0b0d21"><canvas id="cv" aria-label="Sol, Terra e Lua vistos de cima e a Lua vista da Terra"></canvas><div class="tip" hidden></div></div>
+  <div class="stats"><div><small>Fase</small><span class="big" id="fase" style="font-size:24px">Lua nova</span></div><div><small>Parte iluminada visível</small><span class="big" id="ilu">0%</span></div><div><small>Dia do ciclo</small><span class="big" id="dia">0</span></div><div><small>Eclipse</small><span class="big" id="ecl" style="font-size:22px">não</span></div></div>
+  <div class="card"><canvas id="ch" aria-label="Gráfico da parte iluminada ao longo dos dias"></canvas></div>
+</section>
+<aside class="side">
+  <div class="card"><h2 class="t">Controles</h2>
+    <label class="sl"><span>Dia do ciclo lunar <b id="vD">0</b></span><input type="range" id="D" min="0" max="29.5" step=".1" value="0"></label>
+    <div class="row"><button data-d="0">Nova</button><button data-d="7.4">Crescente</button><button data-d="14.8">Cheia</button><button data-d="22.1">Minguante</button></div>
+    <div class="sl" style="margin-top:10px"><span>Órbita da Lua</span><div class="seg" id="inc"><button data-v="1" class="on">Inclinada (real)</button><button data-v="0">No mesmo plano</button></div></div>
+    <div class="sl"><span>Hemisfério de quem observa</span><div class="seg" id="hem"><button data-v="s" class="on">Sul (Brasil)</button><button data-v="n">Norte</button></div></div>
+    <div class="row"><button class="pri" id="play">Pausar</button><span class="seg" id="spd"><button data-v="1" class="on">1 dia/s</button><button data-v="3">3 dias/s</button></span></div>
+  </div>
+  <div class="card"><h2 class="t">Entenda</h2><p class="note" style="margin:0">A Lua não tem luz própria: metade dela está sempre iluminada pelo Sol. As fases mudam porque, ao girar em volta da Terra (cerca de 29,5 dias), vemos partes diferentes dessa metade iluminada. A sombra da Terra NÃO causa as fases. Ela só causa o eclipse lunar, que acontece na Lua cheia quando Sol, Terra e Lua ficam bem alinhados. Como a órbita da Lua é inclinada, isso não acontece todo mês. No hemisfério sul, a Lua crescente aparece com a parte iluminada à esquerda. Toque nos astros.</p></div>
+  <div class="card"><details><summary>Ideias para a aula</summary><ol>
+    <li>Em que posição da Lua vemos a Lua cheia? E a nova?</li>
+    <li>Mude a órbita para "no mesmo plano". Por que passam a acontecer eclipses todo mês?</li>
+    <li>Compare a Lua crescente vista do hemisfério sul e do norte.</li>
+    <li>Explique para um colega por que a sombra da Terra não causa as fases.</li>
+    <li>Observe a Lua por uma semana e desenhe. Compare com o simulador.</li>
+  </ol></details></div>
+</aside>
+</main>
+<script>const $=id=>document.getElementById(id);
+const DPR=Math.min(2,window.devicePixelRatio||1);
+function fit(cv,ratio,minH){const w=cv.getBoundingClientRect().width||cv.parentElement.clientWidth;const h=Math.max(minH||220,Math.min(w*ratio,innerHeight*.62));cv.style.height=h+'px';cv.width=w*DPR;cv.height=h*DPR;const c=cv.getContext('2d');c.setTransform(DPR,0,0,DPR,0,0);return{c,w,h}}
+function niceStep(x){const p=10**Math.floor(Math.log10(Math.max(1e-9,x)));const n=x/p;return (n<1.5?1:n<3?2:n<7?5:10)*p}
+function lineChart(cv,series,o){const r=cv.getBoundingClientRect();if(!r.width)return;cv.width=r.width*DPR;cv.height=r.height*DPR;const c=cv.getContext('2d');c.setTransform(DPR,0,0,DPR,0,0);
+ cv._a=[series,o];if(!cv._b){cv._b=1;cv.style.touchAction='pan-y';cv.addEventListener('pointermove',e=>{cv._hx=e.clientX-cv.getBoundingClientRect().left;lineChart(cv,...cv._a)});cv.addEventListener('pointerleave',()=>{cv._hx=null;lineChart(cv,...cv._a)})}
+ const w=r.width,h=r.height,L=52,R=w<520?Math.min(o.right||110,80):(o.right||110),T=14,B=36,pw=w-L-R,ph=h-T-B;
+ let xmax=o.xmin||10,ymax=o.ymax||1;for(const s of series)for(const p of s.data){if(p[0]>xmax)xmax=p[0];if(!o.ymax&&p[1]*1.12>ymax)ymax=p[1]*1.12}
+ const xmin=Math.max(0,xmax-(o.window||1e9));const X=v=>L+(v-xmin)/(xmax-xmin||1)*pw,Y=v=>T+ph-v/ymax*ph;
+ c.font='600 13px Nunito';c.fillStyle='#1d2a26';c.textAlign='right';
+ const ys=niceStep(ymax/4);for(let v=0;v<=ymax+1e-9;v+=ys){c.strokeStyle='rgba(0,0,0,.07)';c.beginPath();c.moveTo(L,Y(v));c.lineTo(L+pw,Y(v));c.stroke();c.fillText(+v.toFixed(2),L-8,Y(v)+4)}
+ c.textAlign='center';const xs=niceStep((xmax-xmin)/6);for(let v=Math.ceil(xmin/xs)*xs;v<=xmax;v+=xs)c.fillText(Math.round(v),X(v),h-18);
+ c.fillStyle='#5b6a63';c.fillText(o.xlab||'tempo',L+pw/2,h-2);c.save();c.translate(13,T+ph/2);c.rotate(-Math.PI/2);c.fillText(o.ylab||'',0,0);c.restore();
+ const labs=[],vis=[];
+ for(const s of series){const d=s.data.filter(p=>p[0]>=xmin);vis.push(d);if(d.length<2)continue;
+  const path=()=>{c.beginPath();c.moveTo(X(d[0][0]),Y(d[0][1]));for(let i=1;i<d.length;i++){const a=d[i-1],b=d[i],mx=(X(a[0])+X(b[0]))/2;c.quadraticCurveTo(X(a[0]),Y(a[1]),mx,(Y(a[1])+Y(b[1]))/2)}c.lineTo(X(d[d.length-1][0]),Y(d[d.length-1][1]))};
+  path();c.lineTo(X(d[d.length-1][0]),T+ph);c.lineTo(X(d[0][0]),T+ph);c.closePath();const g=c.createLinearGradient(0,T,0,T+ph);g.addColorStop(0,s.color+'40');g.addColorStop(1,s.color+'05');c.fillStyle=g;c.fill();
+  path();c.strokeStyle=s.color;c.lineWidth=s.w||3;c.lineJoin='round';c.lineCap='round';c.stroke();
+  const lp=d[d.length-1];c.fillStyle=s.color;c.beginPath();c.arc(X(lp[0]),Y(lp[1]),4.5,0,7);c.fill();labs.push({y:Y(lp[1]),x:X(lp[0]),s,v:lp[1]})}
+ labs.sort((a,b)=>a.y-b.y);for(let i=1;i<labs.length;i++)if(labs[i].y-labs[i-1].y<17)labs[i].y=labs[i-1].y+17;
+ c.textAlign='left';c.font='800 14px Nunito';for(const l of labs){c.fillStyle=l.s.color;c.fillText(l.s.name+' '+(o.fmt?o.fmt(l.v):Math.round(l.v)),l.x+8,Math.min(T+ph,l.y+5))}
+ const hx=cv._hx;if(hx!=null&&hx>=L&&hx<=L+pw){const xv=xmin+(hx-L)/pw*(xmax-xmin);const rows=[];let px=null;
+  series.forEach((s,k)=>{const d=vis[k];if(!d.length)return;let b=d[0];for(const p of d)if(Math.abs(p[0]-xv)<Math.abs(b[0]-xv))b=p;px=X(b[0]);c.fillStyle=s.color;c.beginPath();c.arc(X(b[0]),Y(b[1]),5,0,7);c.fill();rows.push([s.color,s.name+': '+(o.fmt?o.fmt(b[1]):Math.round(b[1]*10)/10)]);rows.t=b[0]});
+  if(px!=null){c.strokeStyle='rgba(0,0,0,.4)';c.lineWidth=1;c.beginPath();c.moveTo(px,T);c.lineTo(px,T+ph);c.stroke();
+   const lines=[(o.xlab||'tempo')+': '+Math.round(rows.t*10)/10,...rows.map(r=>r[1])];c.font='700 13px Nunito';const bw=Math.max(...lines.map(t=>c.measureText(t).width))+20,bh=lines.length*18+10;let bx=px+12;if(bx+bw>w-4)bx=px-12-bw;
+   c.fillStyle='rgba(20,30,28,.9)';c.beginPath();c.roundRect(bx,T+4,bw,bh,10);c.fill();c.fillStyle='#fff';lines.forEach((t,i)=>c.fillText(t,bx+10,T+22+i*18))}}}
+function tip(sc,x,y,html){const t=sc.querySelector('.tip');if(!html){t.hidden=true;return}t.innerHTML=html;t.hidden=false;const W=sc.clientWidth;t.style.left=Math.min(W-t.offsetWidth-6,Math.max(6,x-t.offsetWidth/2))+'px';t.style.top=Math.max(6,y-t.offsetHeight-14)+'px'}
+$('fs')&&($('fs').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch(e){$('fs').textContent='Tela cheia indisponível'}});
+let _lvT=0,_lvData=null;
+function lvState(o,force){const n=performance.now();if(!force&&n-_lvT<300)return;_lvT=n;try{parent.postMessage({lv:'st',s:o},'*')}catch(e){}}
+function lvData(fn){_lvData=fn}
+addEventListener('message',e=>{const d=e.data;if(!d||d.lvCmd!=='data')return;let tab=null,img=null;try{tab=_lvData?_lvData():null}catch(x){}try{const c=document.getElementById('ch');if(c)img=c.toDataURL('image/png')}catch(x){}try{parent.postMessage({lv:'data',tab,img,title:document.title},'*')}catch(x){}});
+const nf=v=>typeof v==='number'?String(Math.round(v*100)/100).replace('.',','):v;
+
+{
+const P=29.53;let d=0,run=true,spd=1,inc=1,hem='s',t=0,hist=[],G,last=performance.now(),hits=[],seen=0;
+function fase(dd){const f=dd/P;return f<.03||f>.97?'Lua nova':f<.22?'Crescente côncava':f<.28?'Quarto crescente':f<.47?'Crescente gibosa':f<.53?'Lua cheia':f<.72?'Minguante gibosa':f<.78?'Quarto minguante':'Minguante côncava'}
+const illum=dd=>(1-Math.cos(dd/P*Math.PI*2))/2;
+function eclipse(dd){const f=dd/P,node=inc?Math.abs(Math.sin((t/P/6.2)*Math.PI*2+1.1))<.12:true;if(Math.abs(f-.5)<.017&&node)return'lunar';if((f<.017||f>.983)&&node)return'solar';return''}
+function step(dt){if(run){d=(d+dt*spd)%P;t+=dt*spd;$('D').value=d.toFixed(1)}
+  if(!hist.length||t-hist[hist.length-1][0]>=.2){hist.push([t,illum(d)*100]);if(hist.length>3000)hist.shift();chart()}
+  const ec=eclipse(d);$('fase').textContent=fase(d);$('ilu').textContent=Math.round(illum(d)*100)+'%';$('dia').textContent=d.toFixed(1).replace('.',',');$('vD').textContent=d.toFixed(1).replace('.',',');$('ecl').textContent=ec?('eclipse '+ec):'não';
+  lvState({d,fase:fase(d),ilu:illum(d)*100,ecl:ec,inc,hem})}
+function chart(){lineChart($('ch'),[{name:'iluminada',color:'#3d348b',data:hist}],{ymax:100,xlab:'dias',ylab:'parte iluminada visível (%)',window:60,right:120,xmin:30,fmt:v=>Math.round(v)+'%'})}
+function moonView(c,x,y,r,dd,ec){const f=dd/P;c.save();c.translate(x,y);if(hem==='n')c.scale(-1,1);
+  c.fillStyle='#2b2d42';c.beginPath();c.arc(0,0,r,0,7);c.fill();
+  const lit=ec==='lunar'?'#b5532e':'#f1f0e8';c.fillStyle=lit;c.beginPath();
+  const k=Math.cos(f*Math.PI*2);// 1 nova, -1 cheia
+  if(f<.5){c.arc(0,0,r,Math.PI/2,-Math.PI/2,false);c.ellipse(0,0,Math.abs(k)*r,r,0,-Math.PI/2,Math.PI/2,k>0)}else{c.arc(0,0,r,-Math.PI/2,Math.PI/2,false);c.ellipse(0,0,Math.abs(k)*r,r,0,Math.PI/2,-Math.PI/2,k>0)}
+  c.fill();c.fillStyle='rgba(0,0,0,.12)';for(const [a,b,s] of[[-.3,-.2,.18],[.25,.3,.12],[.1,-.45,.09],[-.4,.35,.1]]){c.beginPath();c.arc(a*r,b*r,s*r,0,7);c.fill()}c.restore()}
+function draw(){if(!G)return;const{c,w,h}=G;c.clearRect(0,0,w,h);hits=[];
+  c.fillStyle='#0b0d21';c.fillRect(0,0,w,h);for(let i=0;i<90;i++){c.fillStyle=`rgba(255,255,255,${.3+(i%5)*.12})`;c.fillRect((i*137.5)%w,(i*71.3)%h,1.5,1.5)}
+  const narrow=w<640,vw=narrow?w:w*.62,ex=narrow?w*.5:vw*.55,ey=narrow?h*.3:h*.5,R=Math.min(vw*.32,(narrow?h*.25:h*.38));
+  // raios do Sol
+  {const g=c.createLinearGradient(0,0,vw*.5,0);g.addColorStop(0,'rgba(255,210,63,.22)');g.addColorStop(1,'rgba(255,210,63,0)');c.fillStyle=g;c.fillRect(0,0,vw*.5,h);
+   c.strokeStyle='rgba(255,210,63,.7)';c.fillStyle='rgba(255,210,63,.7)';c.lineWidth=2;for(let i=-2;i<=2;i++){const y=ey+i*R*.45;c.beginPath();c.moveTo(6,y);c.lineTo(34,y);c.stroke();c.beginPath();c.moveTo(40,y);c.lineTo(31,y-5);c.lineTo(31,y+5);c.fill()}}
+  c.fillStyle='#ffd23f';c.font='800 14px Nunito';c.textAlign='left';c.fillText('luz do Sol →',8,ey-R-14);hits.push({x:20,y:ey,t:'<b>Sol</b><br>Fica muito longe, à esquerda. Ilumina sempre a metade da Terra e da Lua voltada para ele.'});
+  c.strokeStyle='rgba(255,255,255,.25)';c.setLineDash([4,6]);c.beginPath();c.ellipse(ex,ey,R,R*(narrow?.55:.9),0,0,7);c.stroke();c.setLineDash([]);
+  // Terra
+  const er=R*.2;c.fillStyle='#1d4e89';c.beginPath();c.arc(ex,ey,er,0,7);c.fill();c.fillStyle='#3a9d5d';c.beginPath();c.ellipse(ex-er*.2,ey-er*.1,er*.4,er*.55,.4,0,7);c.fill();
+  c.fillStyle='rgba(0,0,0,.55)';c.beginPath();c.arc(ex,ey,er,-Math.PI/2,Math.PI/2);c.fill();
+  c.fillStyle='rgba(0,0,0,.35)';c.fillRect(ex,ey-er,vw-ex,er*2);hits.push({x:ex,y:ey,t:'<b>Terra</b><br>O lado direito é noite. A faixa escura atrás dela é a sua sombra.'});
+  // Lua na órbita (Sol à esquerda: nova quando Lua entre Terra e Sol)
+  const a=Math.PI+d/P*Math.PI*2,mx=ex+Math.cos(a)*R,my=ey-Math.sin(a)*R*(narrow?.55:.9),mr=R*.08;
+  c.fillStyle='#2b2d42';c.beginPath();c.arc(mx,my,mr,0,7);c.fill();c.fillStyle='#f1f0e8';c.beginPath();c.arc(mx,my,mr,Math.PI/2,-Math.PI/2);c.fill();
+  c.strokeStyle='rgba(255,255,255,.5)';c.setLineDash([2,4]);c.beginPath();c.moveTo(ex,ey);c.lineTo(mx,my);c.stroke();c.setLineDash([]);
+  hits.push({x:mx,y:my,t:`<b>Lua · ${fase(d)}</b><br>A metade voltada para o Sol está sempre iluminada. Da Terra vemos ${Math.round(illum(d)*100)}% do disco iluminado.`});
+  // vista da Terra
+  const vx=narrow?w*.5:vw+(w-vw)/2,vy=narrow?h*.78:h*.45,vr=narrow?h*.15:Math.min((w-vw)*.36,h*.3);
+  c.fillStyle='#14173a';c.beginPath();c.roundRect(vx-vr*1.45,vy-vr*1.45,vr*2.9,vr*2.9+30,18);c.fill();
+  const ec=eclipse(d);moonView(c,vx,vy,vr,d,ec);if(ec==='solar'){c.fillStyle='#ffd23f';c.beginPath();c.arc(vx,vy,vr*1.05,0,7);c.fill();c.fillStyle='#111';c.beginPath();c.arc(vx,vy,vr,0,7);c.fill()}
+  c.fillStyle='#fff';c.font='800 15px Nunito';c.textAlign='center';c.fillText('como vemos da Terra',vx,vy+vr*1.45+18);
+  hits.push({x:vx,y:vy,t:`<b>Vista do hemisfério ${hem==='s'?'sul':'norte'}</b><br>${fase(d)}${ec?' · eclipse '+ec+'!':''}`})}
+function loop(n){const dt=Math.min(.1,(n-last)/1000);last=n;step(dt);draw();requestAnimationFrame(loop)}
+function size(){G=fit($('cv'),innerWidth<640?1.15:.55,300);chart()}
+new ResizeObserver(size).observe($('sc'));
+$('D').oninput=()=>{d=+$('D').value};document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{d=+b.dataset.d;$('D').value=d});
+const seg=(id,fn)=>$(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;fn(b.dataset.v);for(const x of $(id).children)x.classList.toggle('on',x===b)};
+seg('inc',v=>inc=+v);seg('hem',v=>hem=v);seg('spd',v=>spd=+v);
+$('play').onclick=()=>{run=!run;$('play').textContent=run?'Pausar':'Continuar'};
+$('cv').onclick=e=>{const r=$('cv').getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let b=null,bd=50;for(const q of hits){const dd=Math.hypot(q.x-x,q.y-y);if(dd<bd){bd=dd;b=q}}tip($('sc'),x,y,b?b.t:'')};
+lvData(()=>({cols:['dia','parte iluminada (%)'],rows:hist.map(p=>[nf(p[0]),nf(p[1])])}));requestAnimationFrame(loop);
+}
+</script>
+</template>
+<template id="t-carbono"><title>Carbono em Viagem</title>
+<style>:root{color-scheme:light;--bg:#f6f1e4;--card:#fffdf7;--ink:#1d2a26;--mut:#5b6a63;--line:#e2dac6;--soft:#efe8d6;--sun:#ffc23c;--coral:#f0603c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;margin:0;line-height:1.1}
+header{background:var(--hue);color:#fff;padding:12px 16px}
+header .in{max-width:1400px;margin:auto;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+header h1{font-size:clamp(26px,3.4vw,40px)}header p{margin:0;opacity:.88;flex:1 1 220px;font-size:15px}
+header button{background:rgba(255,255,255,.18);color:#fff}
+main{max-width:1400px;margin:auto;padding:14px 16px 40px;display:grid;gap:16px}
+@media(min-width:1050px){main{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr)}}
+.stage,.side{display:grid;gap:14px;align-content:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px}
+.sc{position:relative;border-radius:18px;overflow:hidden;background:#dfeef0}
+.sc canvas{display:block;width:100%}
+#ch{display:block;width:100%;height:240px}
+h2.t{font-size:21px;margin-bottom:10px}
+button{font:inherit;font-weight:800;border:0;border-radius:12px;min-height:44px;padding:8px 14px;cursor:pointer;background:var(--soft);color:var(--ink)}
+button.pri{background:var(--hue);color:#fff}
+button.on{background:var(--hue);color:#fff}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.sl{display:grid;gap:2px;margin-bottom:10px}
+.sl span{display:flex;justify-content:space-between;font-weight:800;font-size:15px}.sl span b{color:var(--hue)}
+input[type=range]{width:100%;height:32px;accent-color:var(--hue)}
+select{font:inherit;font-size:16px;min-height:44px;border-radius:12px;border:0;background:var(--soft);padding:6px 10px;color:var(--ink)}
+.seg{display:inline-flex;flex-wrap:wrap;gap:3px;background:var(--soft);border-radius:12px;padding:3px}
+.seg button{background:transparent;min-height:38px;padding:5px 12px}.seg button.on{background:var(--hue);color:#fff}
+.big{font-family:Fredoka,sans-serif;font-size:clamp(26px,3vw,36px);color:var(--hue);line-height:1}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.stats div{background:var(--soft);border-radius:14px;padding:10px 12px}.stats small{display:block;color:var(--mut);font-weight:800;font-size:13px}
+.tip{position:absolute;background:rgba(255,255,255,.96);border-radius:14px;padding:8px 12px;font-size:14px;line-height:1.35;box-shadow:0 8px 24px rgba(0,0,0,.22);pointer-events:none;max-width:240px;z-index:3}
+.tip b{font-family:Fredoka,sans-serif}
+details summary{cursor:pointer;font-family:Fredoka,sans-serif;font-size:19px;font-weight:600;min-height:32px}
+details ol{padding-left:20px;margin:8px 0 0}details li{margin-bottom:6px}
+.note{color:var(--mut);font-size:15px;margin:6px 0 0}
+:root{--hue:#386641}</style>
+<header><div class="in"><h1>Carbono em Viagem</h1><p>Ciclo do carbono: acompanhe o carbono passando pelo ar, plantas, animais, solo, oceano e combustíveis, e o que acontece quando queimamos e desmatamos</p><button id="fs">Tela cheia</button></div></header>
+<main>
+<section class="stage">
+  <div class="sc" id="sc" style="background:#e8f1f8"><canvas id="cv" aria-label="Paisagem com setas do carbono entre ar, floresta, solo, oceano e fábricas"></canvas><div class="tip" hidden></div></div>
+  <div class="stats"><div><small>CO₂ no ar</small><span class="big" id="ppm">283 ppm</span></div><div><small>Carbono nas plantas</small><span class="big" id="pl">100%</span></div><div><small>Ano</small><span class="big" id="ano">1800</span></div></div>
+  <div class="card"><canvas id="ch" aria-label="Gráfico do gás carbônico no ar ao longo dos anos"></canvas></div>
+</section>
+<aside class="side">
+  <div class="card"><h2 class="t">Ações humanas</h2>
+    <label class="sl"><span>Queima de combustíveis fósseis <b id="vB">nenhuma</b></span><input type="range" id="B" min="0" max="12" step=".5" value="0"></label>
+    <label class="sl"><span>Desmatamento <b id="vF">nenhum</b></span><input type="range" id="F" min="0" max="10" value="0"></label>
+    <label class="sl"><span>Reflorestamento <b id="vR">nenhum</b></span><input type="range" id="R" min="0" max="10" value="0"></label>
+    <div class="row"><button data-s="0">Antes das indústrias</button><button data-s="1">Como hoje</button><button data-s="2">Futuro com energia limpa</button></div>
+    <div class="row" style="margin-top:8px"><button class="pri" id="play">Pausar</button><button id="rst">Voltar a 1800</button></div>
+  </div>
+  <div class="card"><h2 class="t">Entenda</h2><p class="note" style="margin:0">O carbono circula sem parar. As plantas tiram CO₂ do ar na fotossíntese e guardam o carbono no corpo. Plantas, animais e decompositores devolvem CO₂ ao ar pela respiração. O oceano também troca CO₂ com o ar. O carvão, o petróleo e o gás guardam carbono de seres vivos de milhões de anos atrás; ao queimá-los, esse carbono volta ao ar muito mais rápido do que a natureza consegue retirar. Os valores são simplificados. Toque nas partes da paisagem.</p></div>
+  <div class="card"><details><summary>Ideias para a aula</summary><ol>
+    <li>Sem ações humanas, o CO₂ do ar muda? Por que ele fica em equilíbrio?</li>
+    <li>Use "Como hoje" e avance 100 anos. Para onde foi parte do carbono queimado?</li>
+    <li>Compare só desmatar com só queimar combustíveis. O que pesa mais?</li>
+    <li>O reflorestamento sozinho compensa a queima de hoje? Teste.</li>
+  </ol></details></div>
+</aside>
+</main>
+<script>const $=id=>document.getElementById(id);
+const DPR=Math.min(2,window.devicePixelRatio||1);
+function fit(cv,ratio,minH){const w=cv.getBoundingClientRect().width||cv.parentElement.clientWidth;const h=Math.max(minH||220,Math.min(w*ratio,innerHeight*.62));cv.style.height=h+'px';cv.width=w*DPR;cv.height=h*DPR;const c=cv.getContext('2d');c.setTransform(DPR,0,0,DPR,0,0);return{c,w,h}}
+function niceStep(x){const p=10**Math.floor(Math.log10(Math.max(1e-9,x)));const n=x/p;return (n<1.5?1:n<3?2:n<7?5:10)*p}
+function lineChart(cv,series,o){const r=cv.getBoundingClientRect();if(!r.width)return;cv.width=r.width*DPR;cv.height=r.height*DPR;const c=cv.getContext('2d');c.setTransform(DPR,0,0,DPR,0,0);
+ cv._a=[series,o];if(!cv._b){cv._b=1;cv.style.touchAction='pan-y';cv.addEventListener('pointermove',e=>{cv._hx=e.clientX-cv.getBoundingClientRect().left;lineChart(cv,...cv._a)});cv.addEventListener('pointerleave',()=>{cv._hx=null;lineChart(cv,...cv._a)})}
+ const w=r.width,h=r.height,L=52,R=w<520?Math.min(o.right||110,80):(o.right||110),T=14,B=36,pw=w-L-R,ph=h-T-B;
+ let xmax=o.xmin||10,ymax=o.ymax||1;for(const s of series)for(const p of s.data){if(p[0]>xmax)xmax=p[0];if(!o.ymax&&p[1]*1.12>ymax)ymax=p[1]*1.12}
+ const xmin=Math.max(0,xmax-(o.window||1e9));const X=v=>L+(v-xmin)/(xmax-xmin||1)*pw,Y=v=>T+ph-v/ymax*ph;
+ c.font='600 13px Nunito';c.fillStyle='#1d2a26';c.textAlign='right';
+ const ys=niceStep(ymax/4);for(let v=0;v<=ymax+1e-9;v+=ys){c.strokeStyle='rgba(0,0,0,.07)';c.beginPath();c.moveTo(L,Y(v));c.lineTo(L+pw,Y(v));c.stroke();c.fillText(+v.toFixed(2),L-8,Y(v)+4)}
+ c.textAlign='center';const xs=niceStep((xmax-xmin)/6);for(let v=Math.ceil(xmin/xs)*xs;v<=xmax;v+=xs)c.fillText(Math.round(v),X(v),h-18);
+ c.fillStyle='#5b6a63';c.fillText(o.xlab||'tempo',L+pw/2,h-2);c.save();c.translate(13,T+ph/2);c.rotate(-Math.PI/2);c.fillText(o.ylab||'',0,0);c.restore();
+ const labs=[],vis=[];
+ for(const s of series){const d=s.data.filter(p=>p[0]>=xmin);vis.push(d);if(d.length<2)continue;
+  const path=()=>{c.beginPath();c.moveTo(X(d[0][0]),Y(d[0][1]));for(let i=1;i<d.length;i++){const a=d[i-1],b=d[i],mx=(X(a[0])+X(b[0]))/2;c.quadraticCurveTo(X(a[0]),Y(a[1]),mx,(Y(a[1])+Y(b[1]))/2)}c.lineTo(X(d[d.length-1][0]),Y(d[d.length-1][1]))};
+  path();c.lineTo(X(d[d.length-1][0]),T+ph);c.lineTo(X(d[0][0]),T+ph);c.closePath();const g=c.createLinearGradient(0,T,0,T+ph);g.addColorStop(0,s.color+'40');g.addColorStop(1,s.color+'05');c.fillStyle=g;c.fill();
+  path();c.strokeStyle=s.color;c.lineWidth=s.w||3;c.lineJoin='round';c.lineCap='round';c.stroke();
+  const lp=d[d.length-1];c.fillStyle=s.color;c.beginPath();c.arc(X(lp[0]),Y(lp[1]),4.5,0,7);c.fill();labs.push({y:Y(lp[1]),x:X(lp[0]),s,v:lp[1]})}
+ labs.sort((a,b)=>a.y-b.y);for(let i=1;i<labs.length;i++)if(labs[i].y-labs[i-1].y<17)labs[i].y=labs[i-1].y+17;
+ c.textAlign='left';c.font='800 14px Nunito';for(const l of labs){c.fillStyle=l.s.color;c.fillText(l.s.name+' '+(o.fmt?o.fmt(l.v):Math.round(l.v)),l.x+8,Math.min(T+ph,l.y+5))}
+ const hx=cv._hx;if(hx!=null&&hx>=L&&hx<=L+pw){const xv=xmin+(hx-L)/pw*(xmax-xmin);const rows=[];let px=null;
+  series.forEach((s,k)=>{const d=vis[k];if(!d.length)return;let b=d[0];for(const p of d)if(Math.abs(p[0]-xv)<Math.abs(b[0]-xv))b=p;px=X(b[0]);c.fillStyle=s.color;c.beginPath();c.arc(X(b[0]),Y(b[1]),5,0,7);c.fill();rows.push([s.color,s.name+': '+(o.fmt?o.fmt(b[1]):Math.round(b[1]*10)/10)]);rows.t=b[0]});
+  if(px!=null){c.strokeStyle='rgba(0,0,0,.4)';c.lineWidth=1;c.beginPath();c.moveTo(px,T);c.lineTo(px,T+ph);c.stroke();
+   const lines=[(o.xlab||'tempo')+': '+Math.round(rows.t*10)/10,...rows.map(r=>r[1])];c.font='700 13px Nunito';const bw=Math.max(...lines.map(t=>c.measureText(t).width))+20,bh=lines.length*18+10;let bx=px+12;if(bx+bw>w-4)bx=px-12-bw;
+   c.fillStyle='rgba(20,30,28,.9)';c.beginPath();c.roundRect(bx,T+4,bw,bh,10);c.fill();c.fillStyle='#fff';lines.forEach((t,i)=>c.fillText(t,bx+10,T+22+i*18))}}}
+function tip(sc,x,y,html){const t=sc.querySelector('.tip');if(!html){t.hidden=true;return}t.innerHTML=html;t.hidden=false;const W=sc.clientWidth;t.style.left=Math.min(W-t.offsetWidth-6,Math.max(6,x-t.offsetWidth/2))+'px';t.style.top=Math.max(6,y-t.offsetHeight-14)+'px'}
+$('fs')&&($('fs').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch(e){$('fs').textContent='Tela cheia indisponível'}});
+let _lvT=0,_lvData=null;
+function lvState(o,force){const n=performance.now();if(!force&&n-_lvT<300)return;_lvT=n;try{parent.postMessage({lv:'st',s:o},'*')}catch(e){}}
+function lvData(fn){_lvData=fn}
+addEventListener('message',e=>{const d=e.data;if(!d||d.lvCmd!=='data')return;let tab=null,img=null;try{tab=_lvData?_lvData():null}catch(x){}try{const c=document.getElementById('ch');if(c)img=c.toDataURL('image/png')}catch(x){}try{parent.postMessage({lv:'data',tab,img,title:document.title},'*')}catch(x){}});
+const nf=v=>typeof v==='number'?String(Math.round(v*100)/100).replace('.',','):v;
+
+{
+let A,Pl,S,O,Fo,yr,run=true,hist=[],G,last=performance.now(),acc=0,flows={},parts=[],hits=[];
+function rst(){A=600;Pl=550;S=1500;O=1000;Fo=5000;yr=1800;hist=[];chart()}
+const ppm=()=>A/2.12;
+function year(){const burn=Math.min(+$('B').value,Fo),desm=+$('F').value/100,refl=+$('R').value/10;
+  const photo=120*(Pl/550)*(1+.35*Math.log(A/600))*(1+refl*.25),respP=60*(Pl/550),litter=60*(Pl/550),dec=60*(S/1500),cut=desm*Pl*.15,oc=.08*(A-600*(O/1000));
+  Pl+=photo-respP-litter-cut;S+=litter-dec;A+=respP+dec+cut+burn-photo-oc;O+=oc;Fo-=burn;yr++;
+  flows={photo,resp:respP+dec,burn,cut,oc};}
+function step(dt){acc+=dt*2;while(acc>=1){acc--;year()}
+  const sc=dt*.6;for(const [k,v] of Object.entries(flows)){if(Math.random()<Math.abs(v)*sc*.06)parts.push({k,p:0,rev:v<0})}
+  for(const p of parts)p.p+=dt*.5;parts=parts.filter(p=>p.p<1);if(parts.length>300)parts.splice(0,parts.length-300);
+  if(!hist.length||yr!==hist[hist.length-1][0])hist.push([yr,ppm()]);if(hist.length>3000)hist.shift();chart();
+  $('ppm').textContent=Math.round(ppm())+' ppm';$('pl').textContent=Math.round(Pl/550*100)+'%';$('ano').textContent=yr;
+  lvState({yr,ppm:ppm(),pl:Pl/550*100,burn:+$('B').value,desm:+$('F').value,refl:+$('R').value})}
+function chart(){lineChart($('ch'),[{name:'CO₂',color:'#386641',data:hist}],{xlab:'ano',ylab:'CO₂ no ar (ppm)',right:90,xmin:1850,fmt:v=>Math.round(v)})}
+const PATHS=w=>({photo:[[.2,.12],[.22,.45]],resp:[[.3,.62],[.32,.15]],burn:[[.8,.62],[.72,.15]],cut:[[.18,.55],[.4,.18]],oc:[[.55,.15],[.55,.62]]});
+function draw(){if(!G)return;const{c,w,h}=G,k=Math.min(w,h)/400;c.clearRect(0,0,w,h);hits=[];
+  const co=Math.min(1,(ppm()-280)/500);let g=c.createLinearGradient(0,0,0,h*.5);g.addColorStop(0,`rgb(${120+co*60|0},${170-co*30|0},${220-co*80|0})`);g.addColorStop(1,'#e3eef5');c.fillStyle=g;c.fillRect(0,0,w,h*.55);
+  c.fillStyle='#7cb342';c.fillRect(0,h*.55,w*.45,h*.2);c.fillStyle='#2a6f97';c.fillRect(w*.45,h*.55,w*.25,h*.45);c.fillStyle='#8d99ae';c.fillRect(w*.7,h*.55,w*.3,h*.2);
+  c.fillStyle='#6b4f3a';c.fillRect(0,h*.75,w*.45,h*.25);c.fillStyle='#3d2b1f';c.fillRect(w*.7,h*.75,w*.3,h*.25);
+  // árvores
+  const nT=Math.max(1,Math.round(9*Pl/550));for(let i=0;i<nT;i++){const x=w*(.03+i*.045),y=h*.55;c.fillStyle='#5b3a29';c.fillRect(x-2*k,y-16*k,4*k,16*k);c.fillStyle=i%2?'#386641':'#4f772d';c.beginPath();c.arc(x,y-22*k,10*k,0,7);c.fill()}
+  // animal e fungo
+  c.fillStyle='#bc6c25';c.beginPath();c.ellipse(w*.34,h*.6,10*k,6*k,0,0,7);c.fill();c.fillStyle='#f2e8cf';c.beginPath();c.arc(w*.12,h*.74,5*k,Math.PI,0);c.fill();c.fillRect(w*.12-1.5*k,h*.74,3*k,5*k);
+  // fábrica
+  const bx=w*.78;c.fillStyle='#495057';c.fillRect(bx,h*.45,w*.12,h*.1);c.fillRect(bx+w*.02,h*.33,w*.025,h*.12);c.fillRect(bx+w*.07,h*.36,w*.025,h*.09);
+  const sm=+$('B').value/12;for(let i=0;i<6;i++){const tt=(performance.now()/1000*.4+i/6)%1;c.fillStyle=`rgba(60,60,60,${(1-tt)*.5*sm})`;c.beginPath();c.arc(bx+w*.032+tt*20,h*.33-tt*h*.2,(6+tt*14)*k,0,7);c.fill()}
+  c.fillStyle='#1b1b1b';for(let i=0;i<4;i++){c.beginPath();c.ellipse(w*(.76+i*.06),h*.88,14*k,6*k,0,0,7);c.fill()}
+  // rótulos
+  c.font=`800 ${12*k+4}px Nunito`;c.textAlign='center';c.fillStyle='#1d2a26';
+  const lab=[[.5,.08,'Ar: '+Math.round(A)+' bilhões de t de C','<b>Atmosfera</b><br>Guarda carbono como CO₂. Hoje tem mais de 400 ppm.'],[.2,.68,'Plantas: '+Math.round(Pl),'<b>Plantas</b><br>Tiram CO₂ do ar na fotossíntese e guardam carbono em troncos e folhas.'],[.2,.86,'Solo: '+Math.round(S),'<b>Solo e decompositores</b><br>Fungos e bactérias decompõem restos e devolvem CO₂ ao ar.'],[.575,.8,'Oceano: '+Math.round(O),'<b>Oceano</b><br>Dissolve parte do CO₂ do ar; com isso a água fica mais ácida.'],[.85,.95,'Fósseis: '+Math.round(Fo),'<b>Combustíveis fósseis</b><br>Carvão, petróleo e gás. Carbono guardado há milhões de anos.'],[.84,.3,'Queima','<b>Fábricas, carros e usinas</b><br>Queimam combustíveis fósseis e liberam CO₂.']];
+  for(const [x,y,t,tt] of lab){c.fillStyle='rgba(255,255,255,.85)';const tw=c.measureText(t).width+14;c.beginPath();c.roundRect(x*w-tw/2,y*h-15*k,tw,20*k,8);c.fill();c.fillStyle='#1d2a26';c.fillText(t,x*w,y*h);hits.push({x:x*w,y:y*h,t:tt})}
+  // setas e partículas
+  const Pth=PATHS(w),col={photo:'#2d6a4f',resp:'#6c757d',burn:'#212529',cut:'#9c6644',oc:'#1d4e89'},nm={photo:'fotossíntese',resp:'respiração e decomposição',burn:'queima',cut:'desmatamento',oc:'troca com o oceano'};
+  for(const [kk,[a,b]] of Object.entries(Pth)){const v=flows[kk]||0;if(Math.abs(v)<.2)continue;c.strokeStyle=col[kk];c.globalAlpha=.35;c.lineWidth=Math.min(14,2+Math.abs(v)*.08)*k;c.beginPath();c.moveTo(a[0]*w,a[1]*h);c.lineTo(b[0]*w,b[1]*h);c.stroke();c.globalAlpha=1;
+    const mx=(a[0]+b[0])/2*w,my=(a[1]+b[1])/2*h;c.fillStyle=col[kk];c.font=`700 ${10*k+4}px Nunito`;c.fillText(nm[kk],mx+(kk==='oc'?40*k:0),my);hits.push({x:mx,y:my,t:`<b>${nm[kk]}</b><br>${Math.abs(v).toFixed(1).replace('.',',')} bilhões de toneladas de carbono por ano.`})}
+  for(const p of parts){const [a,b]=Pth[p.k];const q=(flows[p.k]||0)<0?1-p.p:p.p;const x=(a[0]+(b[0]-a[0])*q)*w,y=(a[1]+(b[1]-a[1])*q)*h;c.fillStyle=col[p.k];c.beginPath();c.arc(x,y,3.5*k,0,7);c.fill()}}
+function loop(n){const dt=Math.min(.1,(n-last)/1000);last=n;if(run)step(dt);draw();requestAnimationFrame(loop)}
+function size(){G=fit($('cv'),.6,300);chart()}
+new ResizeObserver(size).observe($('sc'));
+const lbl=()=>{const b=+$('B').value,f=+$('F').value,r=+$('R').value;$('vB').textContent=b?String(b).replace('.',',')+' bilhões t/ano':'nenhuma';$('vF').textContent=f?(f<3?'baixo':f<7?'médio':'alto'):'nenhum';$('vR').textContent=r?(r<4?'pouco':r<8?'médio':'muito'):'nenhum'};
+['B','F','R'].forEach(i=>$(i).oninput=lbl);
+document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const v=[[0,0,0],[10,2,0],[1,0,8]][+b.dataset.s];$('B').value=v[0];$('F').value=v[1];$('R').value=v[2];lbl()});
+$('play').onclick=()=>{run=!run;$('play').textContent=run?'Pausar':'Continuar'};$('rst').onclick=rst;
+$('cv').onclick=e=>{const r=$('cv').getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let b=null,bd=60;for(const q of hits){const d=Math.hypot(q.x-x,q.y-y);if(d<bd){bd=d;b=q}}tip($('sc'),x,y,b?b.t:'')};
+lvData(()=>({cols:['ano','CO2 no ar (ppm)'],rows:hist.map(p=>[p[0],nf(p[1])])}));rst();requestAnimationFrame(loop);
 }
 </script>
 </template>
 
+<script>const LESSONS={
+preas:{obj:'Explicar como a seleção natural muda a frequência das características de uma população ao longo das gerações.',bncc:'EF09CI11 · EM13CNT208',
+ roteiro:[
+  {t:'Aperte Iniciar e deixe passar 3 gerações sem nenhum fator ligado.',q:'O que acontece com o tamanho da população? Por que ela não cresce para sempre?',chk:s=>s&&s.gen>=3,ok:'3 gerações'},
+  {t:'Em Mutações, escolha "Dominante" e adicione a mutação da pelagem creme.',q:'Em quantos filhotes a mutação apareceu? Ela foi causada pelo ambiente?',chk:s=>s&&s.added.c>=0,ok:'mutação ativa'},
+  {t:'Mude o ambiente para Neve e ligue os Gaviões.',q:'Qual cor de pelagem os gaviões caçam mais? Por quê?',chk:s=>s&&s.env==='neve'&&s.f.P,ok:'neve + gaviões'},
+  {t:'Rode até a pelagem creme passar de 50% (veja em Proporções).',q:'Quantas gerações foram necessárias? Os preás "decidiram" mudar de cor?',chk:s=>s&&s.pct.c>50,ok:'creme acima de 50%'},
+  {t:'Volte para o Cerrado com os gaviões ligados.',q:'A característica que era vantagem continua sendo? O que isso mostra sobre "melhor" adaptação?',chk:s=>s&&s.env==='cerrado'&&s.f.P,ok:'cerrado + gaviões'}],
+ prever:[{q:'Na neve, com gaviões, o que acontece com a proporção de preás creme ao longo das gerações?',ops:['Diminui','Fica igual','Aumenta'],ok:2,exp:'Os creme se camuflam na neve, são menos caçados e deixam mais filhotes. A frequência do alelo creme aumenta.'},
+  {q:'Se a mutação creme for recessiva, ela se espalha mais rápido ou mais devagar do que se fosse dominante?',ops:['Mais rápido','Na mesma velocidade','Mais devagar'],ok:2,exp:'O alelo recessivo fica escondido nos heterozigotos (Cc), que são marrons e continuam sendo caçados. Só os cc aparecem e são favorecidos.'}],
+ desafios:[{t:'Faça a pelagem creme passar de 80% da população.',chk:s=>s&&s.pct.c>80},{t:'Com frio intenso ligado, faça os pelos longos passarem de 60%.',chk:s=>s&&s.f.F&&s.pct.f>60},{t:'Chegue à geração 15 com pelagem creme, pelos longos e dentes longos acima de 50% cada.',chk:s=>s&&s.gen>=15&&s.pct.c>50&&s.pct.f>50&&s.pct.t>50}],
+ quiz:[{q:'Na seleção natural, quem deixa mais descendentes?',ops:['Os mais fortes fisicamente','Os mais adaptados ao ambiente daquele momento','Os mais velhos','Os que se esforçam para mudar'],ok:1},
+  {q:'De onde surgem as novas características, como a pelagem creme?',ops:['Da vontade do animal','De mutações ao acaso no material genético','Do uso e desuso dos órgãos','Do frio'],ok:1},
+  {q:'Um preá Cc com a mutação recessiva tem pelagem:',ops:['Creme','Marrom','Metade de cada cor','Branca'],ok:1},
+  {q:'Por que a pelagem creme deixa de ser vantagem no cerrado?',ops:['Porque o alelo some sozinho','Porque lá os creme ficam visíveis e são mais caçados','Porque faz calor','Porque os gaviões preferem marrom'],ok:1},
+  {q:'O que muda ao longo das gerações numa população que evolui?',ops:['A frequência dos alelos','O DNA de cada indivíduo adulto','O número de cromossomos','Nada'],ok:0}],
+ glos:[['Alelo','Cada versão de um gene. C (creme) e c (marrom) são alelos do gene da cor.'],['Mutação','Mudança ao acaso no DNA que pode criar uma nova característica.'],['Seleção natural','Os indivíduos mais adaptados ao ambiente sobrevivem mais e deixam mais filhotes.'],['Fenótipo','A característica que aparece, como a cor da pelagem.'],['Genótipo','O par de alelos do indivíduo, como CC, Cc ou cc.'],['Dominante e recessivo','O dominante se manifesta com uma cópia; o recessivo só aparece em dose dupla.'],['Camuflagem','Cor ou forma que confunde o animal com o ambiente.']]},
+foto:{obj:'Identificar os fatores que limitam a taxa de fotossíntese e relacionar a produção de oxigênio com luz, gás carbônico e temperatura.',bncc:'EM13CNT203 · EF06CI (seres vivos)',
+ roteiro:[{t:'Deixe a luz em 60% e observe as bolhas por 20 segundos.',q:'De onde vêm essas bolhas e de que gás elas são feitas?'},
+  {t:'Coloque a luz em 0%.',q:'O que aconteceu com as bolhas? O que a planta precisa para fazer fotossíntese?',chk:s=>s&&s.L===0,ok:'luz em 0%'},
+  {t:'Coloque a luz em 100% e o gás carbônico em 10%.',q:'A taxa ficou alta? Qual é o fator limitante agora?',chk:s=>s&&s.L===100&&s.C<=15,ok:'luz 100%, CO2 baixo'},
+  {t:'Mude a cor da luz para verde.',q:'Por que a luz verde produz tão poucas bolhas?',chk:s=>s&&s.cor==='verde',ok:'luz verde'},
+  {t:'Aqueça a água até 45 °C.',q:'O que acontece com a fotossíntese em temperatura muito alta? Por quê?',chk:s=>s&&s.T>=45,ok:'45 °C'}],
+ prever:[{q:'Se a luz for de 50% para 100%, as bolhas por minuto vão:',ops:['Dobrar','Aumentar menos que o dobro','Diminuir'],ok:1,exp:'A taxa aumenta, mas outro fator (gás carbônico ou temperatura) passa a limitar. Por isso não dobra.'},{q:'Qual cor de luz produz menos oxigênio?',ops:['Vermelha','Azul','Verde'],ok:2,exp:'A clorofila reflete a luz verde (por isso as folhas são verdes) e quase não a usa.'}],
+ desafios:[{t:'Chegue a 55 bolhas por minuto ou mais.',chk:s=>s&&s.rate>=55},{t:'Faça o gás carbônico ser o fator limitante com a luz acima de 80%.',chk:s=>s&&s.L>80&&s.lim==='gás carbônico'},{t:'Conte 100 bolhas usando luz azul.',chk:s=>s&&s.cor==='azul'&&s.tot>=100}],
+ quiz:[{q:'Qual gás a planta libera na fotossíntese?',ops:['Gás carbônico','Oxigênio','Nitrogênio','Metano'],ok:1},{q:'Onde acontece a fotossíntese na célula vegetal?',ops:['Mitocôndria','Núcleo','Cloroplasto','Vacúolo'],ok:2},{q:'O que é fator limitante?',ops:['O fator em maior quantidade','O fator que está em menor quantidade e segura a taxa','A temperatura ideal','A cor da folha'],ok:1},{q:'Que substância a planta produz e usa como alimento?',ops:['Glicose','Proteína','Sal','Oxigênio'],ok:0},{q:'Por que temperatura muito alta reduz a fotossíntese?',ops:['A luz some','As enzimas perdem a forma e deixam de funcionar','A água congela','O CO2 acaba'],ok:1}],
+ glos:[['Fotossíntese','Processo em que a planta usa luz para transformar gás carbônico e água em glicose, liberando oxigênio.'],['Clorofila','Pigmento verde que absorve a luz, principalmente vermelha e azul.'],['Cloroplasto','Organela onde ocorre a fotossíntese.'],['Fator limitante','O recurso em menor quantidade, que impede a taxa de subir.'],['Enzima','Proteína que acelera reações; funciona melhor numa faixa de temperatura.']]},
+mendel:{obj:'Aplicar a primeira lei de Mendel e o quadro de Punnett para prever proporções de genótipos e fenótipos.',bncc:'EF09CI09',
+ roteiro:[{t:'Deixe os dois pais como Aa e toque em Cruzar 1 cinco vezes.',q:'Os resultados seguiram exatamente o quadro de Punnett? Por quê?',chk:s=>s&&s.n>=5,ok:'5 descendentes'},
+  {t:'Toque em Cruzar 100.',q:'A proporção ficou mais perto de 3 amarelas : 1 verde? O que mudou com mais descendentes?',chk:s=>s&&s.n>=100,ok:'100 ou mais'},
+  {t:'Mude a mãe para AA e o pai para aa e cruze 100.',q:'Por que todos os filhos são amarelos? Qual o genótipo deles?',chk:s=>s&&s.p1===0&&s.p2===2&&s.n>=50,ok:'AA × aa'},
+  {t:'Faça um cruzamento-teste: mãe Aa e pai aa.',q:'Qual proporção apareceu? Como esse cruzamento revela se uma planta é AA ou Aa?',chk:s=>s&&s.p1===1&&s.p2===2&&s.n>=50,ok:'Aa × aa'}],
+ prever:[{q:'Cruzando Aa × Aa, que fração dos filhos terá sementes verdes?',ops:['Nenhuma','1/4','1/2','3/4'],ok:1,exp:'Só os aa são verdes: 1 em cada 4 casas do quadro de Punnett.'},{q:'Cruzando AA × aa, quantos filhos serão verdes?',ops:['Nenhum','1/4','1/2','Todos'],ok:0,exp:'Todos recebem A da mãe e a do pai: são Aa, amarelos.'}],
+ desafios:[{t:'Monte um cruzamento em que 100% dos filhos tenham o fenótipo recessivo, com 20 ou mais filhos.',chk:s=>s&&s.n>=20&&s.pDom===0},{t:'Obtenha exatamente 50% de dominantes com pelo menos 100 filhos (escolha os pais certos).',chk:s=>s&&s.n>=100&&s.p1+s.p2===3&&s.p1!==s.p2},{t:'Faça 200 cruzamentos de Aa × Aa.',chk:s=>s&&s.p1===1&&s.p2===1&&s.n>=200}],
+ quiz:[{q:'Quantos alelos de cada gene uma ervilha passa para cada filho?',ops:['Nenhum','Um','Dois','Quatro'],ok:1},{q:'Uma planta Aa tem semente:',ops:['Verde','Amarela','Metade de cada','Branca'],ok:1},{q:'No cruzamento Aa × Aa, a proporção esperada de fenótipos é:',ops:['1:1','3:1','1:2:1 de fenótipos','Todos iguais'],ok:1},{q:'Por que com poucos filhos o resultado foge do esperado?',ops:['Mendel errou','O acaso pesa mais em amostras pequenas','O quadro de Punnett só vale para ervilhas','Os genes mudam'],ok:1},{q:'Homozigoto é o indivíduo com:',ops:['Dois alelos iguais','Dois alelos diferentes','Um só alelo','Nenhum alelo'],ok:0}],
+ glos:[['Gene','Trecho do DNA que determina uma característica.'],['Alelo','Cada versão de um gene, como A (amarela) e a (verde).'],['Homozigoto','Tem dois alelos iguais: AA ou aa.'],['Heterozigoto','Tem dois alelos diferentes: Aa.'],['Quadro de Punnett','Tabela que cruza os gametas dos pais e mostra as chances de cada genótipo.'],['Gameta','Célula reprodutiva, com um alelo de cada gene.']]},
+cadeia:{obj:'Analisar como as populações de uma cadeia alimentar dependem umas das outras e reagem a mudanças no ambiente.',bncc:'EF07CI08 · EM13CNT203',
+ roteiro:[{t:'Observe o gráfico por 60 dias sem mexer em nada.',q:'O pico dos sapos vem antes ou depois do pico dos gafanhotos? Por quê?',chk:s=>s&&s.t>=60,ok:'60 dias'},
+  {t:'Toque em "Retirar os sapos".',q:'O que acontece com os gafanhotos? E, depois, com o capim?',chk:s=>s&&s.semSapos,ok:'sem sapos'},
+  {t:'Devolva os sapos (+4 sapos) e diminua a chuva para seca.',q:'Qual população sente primeiro a seca? E qual sente por último?',chk:s=>s&&!s.semSapos&&s.rain<20,ok:'seca com sapos'},
+  {t:'Volte a chuva ao normal e provoque uma queimada.',q:'Quantos dias o capim levou para se recuperar? Como a queimada afeta os animais?',chk:s=>s&&s.rain>=45,ok:'chuva normal'}],
+ prever:[{q:'Se os sapos forem retirados, o que acontece primeiro com os gafanhotos?',ops:['Diminuem','Aumentam muito','Não mudam'],ok:1,exp:'Sem predador, os gafanhotos se multiplicam até faltar capim.'},{q:'Em uma seca, quem diminui primeiro?',ops:['Capim','Gafanhotos','Sapos'],ok:0,exp:'O capim é a base: cresce menos com pouca chuva. O efeito passa para os níveis de cima com atraso.'}],
+ desafios:[{t:'Mantenha as três populações vivas por 200 dias.',chk:s=>s&&s.t>=200&&s.H>0&&s.P>0},{t:'Leve os gafanhotos a mais de 300.',chk:s=>s&&s.H>300},{t:'Faça os sapos passarem de 40.',chk:s=>s&&s.P>40}],
+ quiz:[{q:'Na cadeia capim → gafanhoto → sapo, o sapo é:',ops:['Produtor','Consumidor primário','Consumidor secundário','Decompositor'],ok:2},{q:'Por que há muito mais capim do que sapos?',ops:['Porque sapos são lentos','Porque parte da energia se perde em cada nível','Porque o capim é maior','Por acaso'],ok:1},{q:'De onde vem a energia que entra na cadeia?',ops:['Do solo','Do Sol, pela fotossíntese','Da água','Dos sapos'],ok:1},{q:'Sem predadores, uma população de herbívoros tende a:',ops:['Diminuir sempre','Crescer até faltar alimento','Ficar estável','Desaparecer na hora'],ok:1},{q:'Quem devolve os nutrientes ao solo?',ops:['Os decompositores','Os sapos','A chuva','Os gafanhotos'],ok:0}],
+ glos:[['Produtor','Ser vivo que faz fotossíntese e produz o próprio alimento, como o capim.'],['Consumidor','Ser vivo que se alimenta de outros seres vivos.'],['Cadeia alimentar','Sequência de quem come quem, por onde passam energia e matéria.'],['Predador','Animal que caça outro (a presa) para se alimentar.'],['Pirâmide de energia','Mostra que a energia diminui a cada nível da cadeia.']]},
+osmose:{obj:'Explicar a osmose e prever o que acontece com células animais e vegetais em soluções hipotônicas, isotônicas e hipertônicas.',bncc:'EM13CNT202',
+ roteiro:[{t:'Com a hemácia, use o soro fisiológico (0,9%).',q:'O volume da célula mudou? O que significa solução isotônica?',chk:s=>s&&s.tipo==='h'&&Math.abs(s.S-.9)<.05,ok:'hemácia em 0,9%'},
+  {t:'Mude para água destilada.',q:'Para onde vai a água? O que acontece com a hemácia no fim?',chk:s=>s&&s.tipo==='h'&&s.S<.1,ok:'água destilada'},
+  {t:'Toque em "Nova célula" e use água salgada 3%.',q:'O que é a crenação? Por que a água sai da célula?',chk:s=>s&&s.tipo==='h'&&s.S>2,ok:'água salgada'},
+  {t:'Troque para a célula vegetal e use água destilada.',q:'Por que a célula vegetal não estoura?',chk:s=>s&&s.tipo==='v'&&s.S<.1,ok:'vegetal em água'},
+  {t:'Agora coloque a célula vegetal em água salgada 3%.',q:'Como se chama o que aconteceu? Relacione com a alface temperada com sal.',chk:s=>s&&s.tipo==='v'&&s.S>2,ok:'vegetal em sal'}],
+ prever:[{q:'Uma hemácia em água destilada vai:',ops:['Murchar','Ficar igual','Inchar e estourar'],ok:2,exp:'Dentro há mais soluto: a água entra por osmose até a membrana romper (hemólise).'},{q:'Uma célula vegetal em água salgada vai:',ops:['Estourar','Perder água e a membrana se afastar da parede','Ficar igual'],ok:1,exp:'Fora há mais soluto: a água sai e acontece a plasmólise.'}],
+ desafios:[{t:'Provoque a hemólise de uma hemácia.',chk:s=>s&&s.state==='lise'},{t:'Deixe uma célula vegetal plasmolisada.',chk:s=>s&&s.tipo==='v'&&s.state==='plasmolisada'},{t:'Deixe uma célula vegetal túrgida.',chk:s=>s&&s.tipo==='v'&&s.state==='túrgida'}],
+ quiz:[{q:'Na osmose, a água passa:',ops:['Do lado com mais soluto para o com menos','Do lado com menos soluto para o com mais','Só para dentro','Só para fora'],ok:1},{q:'Solução hipertônica é a que tem:',ops:['Mais soluto que a célula','Menos soluto que a célula','A mesma concentração','Só água'],ok:0},{q:'O que protege a célula vegetal de estourar?',ops:['O núcleo','A parede celular','O vacúolo','A clorofila'],ok:1},{q:'Por que o soro para veia tem 0,9% de sal?',ops:['Para dar sabor','Porque é isotônico ao sangue','Para matar bactérias','Por acaso'],ok:1},{q:'A membrana da simulação deixa passar:',ops:['Sal e água','Só o sal','Só a água','Nada'],ok:2}],
+ glos:[['Osmose','Passagem de água por uma membrana, do meio menos concentrado para o mais concentrado.'],['Soluto','Substância dissolvida, como o sal.'],['Hipotônica','Solução com menos soluto do que a célula.'],['Hipertônica','Solução com mais soluto do que a célula.'],['Isotônica','Mesma concentração dentro e fora da célula.'],['Plasmólise','Célula vegetal perde água e a membrana se afasta da parede.'],['Hemólise','Rompimento da hemácia por entrada de água.']]},
+mitose:{obj:'Descrever as fases da mitose e explicar por que as células-filhas são geneticamente iguais à célula-mãe.',bncc:'EM13CNT202 · EF08CI07',
+ roteiro:[{t:'Observe a intérfase até o DNA chegar a 4C.',q:'O que acontece com a quantidade de DNA na intérfase? Por que isso é necessário?'},
+  {t:'Toque em Prófase e depois em Metáfase.',q:'Como os cromossomos estão arrumados na metáfase? O que é o fuso?',chk:s=>s&&s.fase===2,ok:'metáfase'},
+  {t:'Avance para a Anáfase.',q:'O que se separa nessa fase? Para onde vai cada parte?',chk:s=>s&&s.fase===3,ok:'anáfase'},
+  {t:'Deixe o ciclo terminar e mude para 2n = 6.',q:'Quantos cromossomos tem cada célula-filha? É igual à célula-mãe?',chk:s=>s&&s.n2===6,ok:'2n = 6'}],
+ prever:[{q:'Depois da mitose, cada célula-filha com 2n = 4 terá quantos cromossomos?',ops:['2','4','8'],ok:1,exp:'A mitose mantém o número: cada filha recebe uma cópia de cada cromossomo.'},{q:'Em que fase a quantidade de DNA dobra?',ops:['Intérfase','Metáfase','Citocinese'],ok:0,exp:'O DNA é duplicado na fase S da intérfase, antes da divisão.'}],
+ desafios:[{t:'Acompanhe 3 ciclos completos (8 células na cultura).',chk:s=>s&&s.cyc>=3},{t:'Encontre a metáfase com 2n = 6.',chk:s=>s&&s.n2===6&&s.fase===2},{t:'Chegue a 1.024 células na cultura.',chk:s=>s&&s.cyc>=10}],
+ quiz:[{q:'Na metáfase, os cromossomos:',ops:['Se desenrolam','Alinham-se no meio da célula','Vão para os polos','Somem'],ok:1},{q:'As células-filhas da mitose são:',ops:['Diferentes da mãe','Iguais geneticamente à mãe','Gametas','Sem núcleo'],ok:1},{q:'Na anáfase separam-se:',ops:['Os homólogos','As cromátides-irmãs','As células','Os núcleos'],ok:1},{q:'Para que serve a mitose no corpo?',ops:['Produzir gametas','Crescimento e reparo dos tecidos','Respirar','Digerir'],ok:1},{q:'A citocinese é:',ops:['A divisão do citoplasma','A duplicação do DNA','A formação do fuso','A condensação dos cromossomos'],ok:0}],
+ glos:[['Cromossomo','DNA enrolado com proteínas; fica visível na divisão.'],['Cromátides-irmãs','As duas cópias idênticas de um cromossomo duplicado.'],['Centrômero','Ponto que une as cromátides-irmãs e onde o fuso se prende.'],['Fuso','Fibras que puxam os cromossomos para os polos.'],['2n','Número de cromossomos da célula; em humanos, 2n = 46.'],['Citocinese','Divisão do citoplasma que separa as duas células.']]},
+coracao:{obj:'Relacionar a frequência cardíaca, o volume por batida e o débito cardíaco com a atividade física, a idade e o condicionamento.',bncc:'EF05CI07 · EM13CNT207',
+ roteiro:[{t:'Observe a pessoa em repouso por 15 segundos.',q:'Qual a frequência em repouso? Qual o débito cardíaco?'},
+  {t:'Mude para corrida.',q:'O que aconteceu com os batimentos e com o volume por batida? Por que os músculos precisam disso?',chk:s=>s&&s.atv===2&&s.hr>120,ok:'corrida'},
+  {t:'Volte ao repouso e mude o condicionamento para treinada.',q:'Por que a pessoa treinada tem menos batimentos em repouso?',chk:s=>s&&s.atv===0&&s.cond===1,ok:'treinada em repouso'},
+  {t:'Coloque a idade em 70 anos e faça um sprint.',q:'Qual a frequência máxima? Por que ela diminui com a idade?',chk:s=>s&&s.idade>=70&&s.atv===3,ok:'70 anos, sprint'}],
+ prever:[{q:'Ao passar do repouso para a corrida, o débito cardíaco:',ops:['Diminui','Fica igual','Aumenta mais de 2 vezes'],ok:2,exp:'Batimentos e volume por batida sobem juntos, e o débito passa do dobro.'},{q:'Em repouso, quem tem mais batimentos por minuto?',ops:['A pessoa treinada','A pessoa sedentária','As duas igual'],ok:1,exp:'O coração treinado bombeia mais por batida e precisa bater menos.'}],
+ desafios:[{t:'Chegue a um débito cardíaco acima de 20 L/min.',chk:s=>s&&s.dc>20},{t:'Deixe a frequência em repouso abaixo de 60 bpm.',chk:s=>s&&s.atv===0&&s.hr<60},{t:'Leve uma pessoa de 60 anos ou mais a 150 bpm.',chk:s=>s&&s.idade>=60&&s.hr>=150}],
+ quiz:[{q:'Qual lado do coração bombeia sangue para o corpo?',ops:['Direito','Esquerdo','Os dois','Nenhum'],ok:1},{q:'Débito cardíaco é:',ops:['Batimentos × volume por batida','Só os batimentos','A pressão','O oxigênio do sangue'],ok:0},{q:'O sangue que sai do ventrículo direito vai para:',ops:['O corpo','Os pulmões','O cérebro','O fígado'],ok:1},{q:'Por que o coração acelera no exercício?',ops:['Por medo','Os músculos precisam de mais oxigênio','Para esfriar','Por acaso'],ok:1},{q:'A frequência máxima estimada de uma pessoa de 20 anos é:',ops:['150','200','220','180'],ok:1}],
+ glos:[['Átrio','Câmara de cima do coração; recebe o sangue.'],['Ventrículo','Câmara de baixo; bombeia o sangue para fora.'],['Débito cardíaco','Volume de sangue bombeado por minuto.'],['Circulação pulmonar','Coração → pulmões → coração; o sangue ganha oxigênio.'],['Circulação sistêmica','Coração → corpo → coração; leva oxigênio às células.']]},
+estufa:{obj:'Descrever o mecanismo do efeito estufa e relacionar o aumento do gás carbônico com o aquecimento global.',bncc:'EF07CI13 · EM13CNT203',
+ roteiro:[{t:'Deixe em "Antes das indústrias" (280 ppm) e observe os raios.',q:'Qual raio passa pela atmosfera e qual é absorvido pelas moléculas?',chk:s=>s&&s.co2===280,ok:'280 ppm'},
+  {t:'Mude para "Era do gelo" e espere a temperatura parar de mudar.',q:'Qual foi a temperatura? Por que caiu?',chk:s=>s&&s.co2===180,ok:'era do gelo'},
+  {t:'Mude para "Hoje" (420 ppm).',q:'Quantos graus subiu em relação a antes das indústrias? De onde vem o CO₂ extra?',chk:s=>s&&s.co2===420,ok:'hoje'},
+  {t:'Teste as nuvens em 0% e depois em 80%.',q:'As nuvens aquecem ou esfriam o planeta nesta simulação? Por quê?',chk:s=>s&&s.nuv>=.8,ok:'nuvens 80%'}],
+ prever:[{q:'Dobrando o CO₂ de 280 para 560 ppm, a temperatura média vai:',ops:['Ficar igual','Subir cerca de 3 °C','Subir 20 °C'],ok:1,exp:'Os cientistas estimam cerca de 3 °C a cada vez que o CO₂ dobra. Parece pouco, mas muda chuvas, gelo e nível do mar.'},{q:'Sem nenhum efeito estufa, a Terra seria:',ops:['Mais quente','Igual','Muito mais fria, abaixo de zero'],ok:2,exp:'Seria cerca de −18 °C. O efeito estufa natural é essencial à vida; o problema é o excesso.'}],
+ desafios:[{t:'Leve a temperatura média acima de 20 °C.',chk:s=>s&&s.T>20},{t:'Leve a temperatura abaixo de 13 °C.',chk:s=>s&&s.T<13},{t:'Com 800 ppm, use as nuvens para manter a temperatura abaixo de 17 °C.',chk:s=>s&&s.co2>=800&&s.T<17}],
+ quiz:[{q:'Qual radiação o gás carbônico absorve?',ops:['Luz visível','Infravermelho (calor)','Raios X','Ondas de rádio'],ok:1},{q:'O efeito estufa natural é:',ops:['Sempre ruim','Essencial para a vida na Terra','Causado só por fábricas','Inexistente'],ok:1},{q:'O principal motivo do aumento de CO₂ desde 1850 é:',ops:['Vulcões','Queima de combustíveis fósseis e desmatamento','Respiração humana','Oceanos'],ok:1},{q:'Por que a temperatura não sobe na hora em que o CO₂ aumenta?',ops:['O planeta leva tempo para aquecer até o novo equilíbrio','O CO₂ some','O Sol diminui','Por erro do simulador'],ok:0},{q:'Uma ação que reduz o CO₂ é:',ops:['Queimar florestas','Usar energia solar e eólica','Usar mais carvão','Desmatar'],ok:1}],
+ glos:[['Efeito estufa','Retenção de parte do calor da Terra por gases da atmosfera.'],['Infravermelho','Radiação de calor emitida por corpos quentes, como o chão.'],['ppm','Partes por milhão: 420 ppm = 420 moléculas de CO₂ em cada milhão de moléculas de ar.'],['Aquecimento global','Aumento da temperatura média do planeta pelo excesso de gases de efeito estufa.'],['Combustível fóssil','Carvão, petróleo e gás, formados há milhões de anos; liberam CO₂ ao queimar.']]},
+vacina:{obj:'Argumentar sobre a importância da vacinação e explicar a imunidade coletiva.',bncc:'EF07CI10',
+ roteiro:[{t:'Com 0% de vacinados, toque em Começar surto e espere acabar.',q:'Qual foi o pico de infectados? Que porcentagem pegou o vírus?',chk:s=>s&&s.started&&s.t>30&&s.vac===0,ok:'surto sem vacina'},
+  {t:'Coloque 50% de vacinados e recomece o surto.',q:'O que mudou no pico e na duração do surto?',chk:s=>s&&s.started&&s.vac===50,ok:'50% vacinados'},
+  {t:'Coloque 85% de vacinados e recomece.',q:'Os não vacinados também ficaram protegidos? Como se chama isso?',chk:s=>s&&s.started&&s.vac>=85,ok:'85% vacinados'},
+  {t:'Deixe a transmissão alta (como o sarampo) e repita com 85%.',q:'A cobertura vacinal precisa ser maior para doenças mais contagiosas? Por quê?',chk:s=>s&&s.started&&s.tr>=8,ok:'transmissão alta'}],
+ prever:[{q:'Com 80% da cidade vacinada, o pico de infectados será:',ops:['Igual ao sem vacina','Um pouco menor','Muito menor ou quase nenhum'],ok:2,exp:'Com tantas pessoas protegidas, cada infectado encontra poucos suscetíveis e a transmissão para.'},{q:'Quem é protegido pela imunidade coletiva?',ops:['Só os vacinados','Também quem não pode se vacinar','Ninguém'],ok:1,exp:'Bebês e pessoas com imunidade baixa ficam protegidos porque o vírus não circula.'}],
+ desafios:[{t:'Faça um surto terminar com menos de 10% da cidade infectada.',chk:s=>s&&s.started&&s.t>20&&s.ni===0&&s.tot<10},{t:'Com transmissão alta, mantenha o pico abaixo de 15 pessoas.',chk:s=>s&&s.started&&s.tr>=8&&s.t>25&&s.ni===0&&s.peak<15},{t:'Ache a menor vacinação (até 60%) em que menos de 30% pegam o vírus.',chk:s=>s&&s.started&&s.vac<=60&&s.t>20&&s.ni===0&&s.tot<30}],
+ quiz:[{q:'A vacina funciona porque:',ops:['Mata o vírus no ar','Ensina o sistema imune a reconhecer o agente','É um antibiótico','Aumenta a temperatura'],ok:1},{q:'Imunidade coletiva acontece quando:',ops:['Todos ficam doentes','Muitas pessoas estão imunes e o vírus não circula','Só os idosos são vacinados','Não há vacina'],ok:1},{q:'O que são células de memória?',ops:['Neurônios','Células de defesa que lembram o agente e reagem rápido','Hemácias','Células da pele'],ok:1},{q:'Por que algumas pessoas vacinadas ainda adoecem?',ops:['A vacina causa a doença','Nenhuma vacina tem 100% de eficácia','Porque tomaram água','Não adoecem nunca'],ok:1},{q:'Doenças muito contagiosas, como o sarampo, exigem:',ops:['Menor cobertura vacinal','Maior cobertura vacinal','Nenhuma vacina','Só remédio'],ok:1}],
+ glos:[['Vacina','Preparado que estimula o corpo a produzir defesas sem causar a doença.'],['Anticorpo','Proteína que reconhece e neutraliza um agente invasor.'],['Imunidade coletiva','Proteção da comunidade quando muitas pessoas estão imunes.'],['Eficácia','Porcentagem de proteção que a vacina oferece.'],['Surto','Aumento rápido de casos de uma doença num lugar.']]},
+respiracao:{obj:'Explicar como a célula obtém energia pela respiração celular e comparar a respiração aeróbia com a fermentação lática.',bncc:'EF06CI06 · EM13CNT202',
+ roteiro:[{t:'Observe a célula em repouso. Quais moléculas entram na mitocôndria e quais saem?',q:'O que entra e o que sai da mitocôndria?',chk:s=>s&&s.atv===0},
+  {t:'Mude para Caminhada. A energia produzida acompanha o que o músculo pede?',q:'O que aconteceu com o ATP?',chk:s=>s&&s.atv===1},
+  {t:'Escolha Sprint e observe o aviso de fermentação e o ácido lático.',q:'Por que aparece o ácido lático?',chk:s=>s&&s.atv===3&&s.ana>1},
+  {t:'Diminua o oxigênio e veja o que muda, mesmo em uma atividade leve.',q:'Qual a relação entre oxigênio e energia?',chk:s=>s&&s.o2<50},
+  {t:'Volte ao repouso e acompanhe o ácido lático no gráfico.',q:'O que acontece com o ácido lático quando descansamos?',chk:s=>s&&s.atv===0&&s.lac<5}],
+ prever:[{q:'Se faltar oxigênio para o músculo, a célula vai:',ops:['Parar de produzir qualquer energia','Fazer fermentação e produzir pouca energia','Produzir mais energia','Produzir glicose'],ok:1,exp:'Sem oxigênio suficiente a célula muscular faz fermentação lática, que rende só 2 ATP por glicose.'},
+  {q:'Na corrida, comparado ao repouso, a célula vai gastar:',ops:['Menos glicose','A mesma quantidade','Mais glicose e mais oxigênio','Só água'],ok:2,exp:'Mais atividade pede mais ATP, então a célula quebra mais glicose e consome mais oxigênio.'}],
+ desafios:[{t:'Faça o músculo trabalhar em Corrida sem fermentação.',chk:s=>s&&s.atv===2&&s.ana<1&&s.atp>=90},
+  {t:'Leve o ácido lático acima de 60.',chk:s=>s&&s.lac>60},
+  {t:'Depois de cansar, recupere o músculo até o ácido lático ficar abaixo de 10.',chk:s=>s&&s.atv===0&&s.lac<10&&s.lac>0}],
+ quiz:[{q:'Em qual organela acontece a respiração aeróbia?',ops:['Cloroplasto','Mitocôndria','Ribossomo','Núcleo'],ok:1},{q:'Os produtos da respiração aeróbia são:',ops:['Glicose e oxigênio','Gás carbônico, água e energia','Ácido lático e oxigênio','Amido e água'],ok:1},{q:'A fermentação lática produz:',ops:['Mais ATP que a respiração aeróbia','Menos ATP e ácido lático','Oxigênio','Glicose'],ok:1},{q:'Por que respiramos mais rápido ao correr?',ops:['Para eliminar glicose','Para levar mais oxigênio às células','Para esfriar o pulmão','Para produzir ácido lático'],ok:1},{q:'O ATP é:',ops:['Um tipo de açúcar','A molécula que guarda energia para a célula usar','Um gás','Uma enzima da digestão'],ok:1}],
+ glos:[['Respiração celular','Quebra da glicose dentro da célula para liberar energia.'],['Mitocôndria','Organela onde ocorre a respiração aeróbia.'],['ATP','Molécula que armazena energia pronta para uso na célula.'],['Fermentação lática','Quebra da glicose sem oxigênio; rende pouca energia e forma ácido lático.'],['Glicose','Açúcar que serve de combustível para as células.']]},
+enzimas:{obj:'Explicar a função das enzimas na digestão e como pH e temperatura afetam a sua atividade.',bncc:'EF06CI · EM13CNT202',
+ roteiro:[{t:'Com a amilase salivar, pH 7 e 37 °C, observe o amido sendo cortado.',q:'Em que se transforma o amido?',chk:s=>s&&s.e===0&&s.act>70},
+  {t:'Ainda com a amilase, baixe o pH para 2.',q:'O que aconteceu com a atividade da enzima?',chk:s=>s&&s.e===0&&s.ph<=3},
+  {t:'Troque para a pepsina e encontre o pH em que ela trabalha melhor.',q:'Por que a pepsina funciona no estômago?',chk:s=>s&&s.e===1&&s.ph<=3&&s.act>70},
+  {t:'Esfrie o tubo para perto de 5 °C.',q:'O que o frio faz com a enzima?',chk:s=>s&&s.T<=8},
+  {t:'Aqueça o tubo acima de 60 °C e depois volte a 37 °C.',q:'A enzima voltou a funcionar? Por quê?',chk:s=>s&&s.den}],
+ prever:[{q:'Se a pepsina (do estômago) for colocada em pH 7, ela vai:',ops:['Trabalhar mais rápido','Trabalhar bem pouco','Virar amilase','Desnaturar na hora'],ok:1,exp:'A pepsina tem pH ideal ácido, perto de 2. Em pH neutro ela quase não age.'},
+  {q:'Depois de aquecida a 70 °C e esfriada, a enzima:',ops:['Volta ao normal','Continua sem funcionar','Fica mais rápida','Vira gordura'],ok:1,exp:'O calor forte deforma a enzima (desnaturação), e ela não volta à forma original.'}],
+ desafios:[{t:'Digira quase todo o alimento (sobrar menos de 10% inteiro) com a pepsina.',chk:s=>s&&s.e===1&&s.rest<10},
+  {t:'Faça a lipase trabalhar com mais de 90% de atividade.',chk:s=>s&&s.e===2&&s.act>90},
+  {t:'Deixe a amilase com menos de 10% de atividade sem desnaturar.',chk:s=>s&&s.e===0&&!s.den&&s.act<10}],
+ quiz:[{q:'Enzimas digestivas servem para:',ops:['Dar sabor aos alimentos','Quebrar moléculas grandes em menores','Produzir oxigênio','Guardar gordura'],ok:1},{q:'Onde começa a digestão do amido?',ops:['Estômago','Boca','Intestino grosso','Fígado'],ok:1},{q:'A pepsina age melhor em pH:',ops:['Ácido','Neutro','Básico','Qualquer um'],ok:0},{q:'Desnaturação é:',ops:['O aumento da velocidade da enzima','A deformação da enzima pelo calor ou pH extremo','A absorção do alimento','A produção de bile'],ok:1},{q:'A maior parte da absorção dos nutrientes acontece no:',ops:['Estômago','Intestino delgado','Esôfago','Intestino grosso'],ok:1}],
+ glos:[['Enzima','Proteína que acelera uma reação química, como a quebra de alimentos.'],['Substrato','Molécula sobre a qual a enzima age.'],['pH','Escala que indica se o meio é ácido, neutro ou básico.'],['Desnaturação','Perda da forma da enzima, que deixa de funcionar.'],['Amilase, pepsina, lipase','Enzimas que quebram amido, proteínas e gorduras.']]},
+lua:{obj:'Explicar as fases da Lua pela posição relativa de Sol, Terra e Lua, e diferenciar fases de eclipses.',bncc:'EF08CI12 · EF08CI13',
+ roteiro:[{t:'Deixe a Lua girar e observe a metade dela que está sempre iluminada.',q:'Por que a Lua tem sempre metade iluminada?',chk:s=>s&&s.d>3},
+  {t:'Pare na Lua cheia. Onde está a Lua em relação à Terra e ao Sol?',q:'Desenhe a posição de Sol, Terra e Lua.',chk:s=>s&&s.fase==='Lua cheia'},
+  {t:'Pare no Quarto crescente e veja de que lado está a parte iluminada.',q:'De que lado aparece a parte iluminada no hemisfério sul?',chk:s=>s&&s.fase==='Quarto crescente'},
+  {t:'Mude o observador para o hemisfério norte.',q:'O que mudou na aparência da Lua?',chk:s=>s&&s.hem==='n'},
+  {t:'Coloque a órbita no mesmo plano e passe pela Lua cheia e pela Lua nova.',q:'Por que não há eclipse todo mês na realidade?',chk:s=>s&&s.inc===0&&!!s.ecl}],
+ prever:[{q:'O que causa as fases da Lua?',ops:['A sombra da Terra','As nuvens','A posição da Lua em relação à Terra e ao Sol','A Lua acende e apaga'],ok:2,exp:'Metade da Lua está sempre iluminada; conforme ela gira em volta da Terra, vemos partes diferentes dessa metade.'},
+  {q:'Um eclipse lunar só pode acontecer na:',ops:['Lua nova','Lua cheia','Quarto crescente','Qualquer fase'],ok:1,exp:'Na Lua cheia a Terra fica entre o Sol e a Lua; se estiverem bem alinhados, a sombra da Terra cobre a Lua.'}],
+ desafios:[{t:'Encontre um eclipse lunar.',chk:s=>s&&s.ecl==='lunar'},
+  {t:'Encontre um eclipse solar.',chk:s=>s&&s.ecl==='solar'},
+  {t:'Pare a Lua com cerca de 50% iluminada na fase minguante.',chk:s=>s&&s.fase==='Quarto minguante'}],
+ quiz:[{q:'Quanto tempo dura o ciclo das fases da Lua?',ops:['7 dias','Cerca de 29,5 dias','365 dias','24 horas'],ok:1},{q:'Na Lua nova, a Lua está:',ops:['Atrás da Terra','Entre a Terra e o Sol','Longe do Sol','Dentro da sombra da Terra'],ok:1},{q:'A Lua brilha porque:',ops:['Tem luz própria','Reflete a luz do Sol','Pega fogo','Reflete a luz da Terra apenas'],ok:1},{q:'No eclipse solar:',ops:['A Terra fica entre Sol e Lua','A Lua fica entre Sol e Terra e esconde o Sol','O Sol apaga','A Lua fica vermelha'],ok:1},{q:'Não há eclipse todo mês porque:',ops:['A órbita da Lua é inclinada em relação à da Terra','A Lua para de girar','O Sol muda de lugar','Só há eclipse no verão'],ok:0}],
+ glos:[['Fase da Lua','Aparência da parte iluminada da Lua vista da Terra.'],['Órbita','Caminho de um astro em volta de outro.'],['Eclipse lunar','Quando a sombra da Terra cobre a Lua, na Lua cheia.'],['Eclipse solar','Quando a Lua passa na frente do Sol, na Lua nova.'],['Gibosa e côncava','Lua mais que meio iluminada (gibosa) ou menos (côncava).']]},
+carbono:{obj:'Descrever o ciclo do carbono e relacionar queima de combustíveis e desmatamento ao aumento do CO₂ e ao aquecimento global.',bncc:'EF07CI13 · EM13CNT203',
+ roteiro:[{t:'Sem queima e sem desmatamento, deixe passar uns 50 anos.',q:'O CO₂ do ar muda? Por quê?',chk:s=>s&&s.burn===0&&s.desm===0&&s.yr>=1850},
+  {t:'Toque nas setas e descubra os caminhos do carbono (fotossíntese, respiração, decomposição, oceano).',q:'Cite dois caminhos que tiram carbono do ar.',chk:s=>s&&s.yr>1805},
+  {t:'Aumente a queima de combustíveis fósseis.',q:'De onde vem esse carbono e para onde vai?',chk:s=>s&&s.burn>=6},
+  {t:'Ligue o desmatamento e observe a floresta e o gráfico.',q:'Por que desmatar aumenta o CO₂?',chk:s=>s&&s.desm>=4},
+  {t:'Use o botão "Futuro com energia limpa".',q:'O que acontece com o CO₂ depois de algumas décadas?',chk:s=>s&&s.refl>=6&&s.burn<=2}],
+ prever:[{q:'Se derrubarmos e queimarmos uma floresta, o CO₂ do ar vai:',ops:['Diminuir','Aumentar','Ficar igual','Virar oxigênio'],ok:1,exp:'O carbono guardado nas plantas volta ao ar e menos árvores fazem fotossíntese.'},
+  {q:'Reflorestar ajuda a:',ops:['Aumentar o CO₂','Retirar CO₂ do ar pela fotossíntese','Aquecer o planeta','Gastar petróleo'],ok:1,exp:'As árvores em crescimento retiram CO₂ do ar e guardam carbono no tronco e no solo.'}],
+ desafios:[{t:'Faça o CO₂ passar de 450 ppm.',chk:s=>s&&s.ppm>450},
+  {t:'Com alguma queima de combustível, mantenha o CO₂ abaixo de 320 ppm depois do ano 1900.',chk:s=>s&&s.burn>0&&s.yr>1900&&s.ppm<320},
+  {t:'Reduza a floresta para menos de 60% do tamanho original.',chk:s=>s&&s.pl<60}],
+ quiz:[{q:'Qual processo retira CO₂ do ar?',ops:['Queima de gasolina','Fotossíntese','Respiração','Decomposição'],ok:1},{q:'Combustíveis fósseis, como o petróleo, se formaram de:',ops:['Rochas vulcânicas','Restos de seres vivos de milhões de anos atrás','Água do mar','Ar comprimido'],ok:1},{q:'Os decompositores devolvem carbono ao ar por meio da:',ops:['Fotossíntese','Respiração','Evaporação','Fusão'],ok:1},{q:'O oceano participa do ciclo do carbono porque:',ops:['Não participa','Dissolve CO₂ e abriga algas que fazem fotossíntese','Produz petróleo todo dia','Esfria o Sol'],ok:1},{q:'Mais CO₂ no ar contribui para:',ops:['Resfriamento global','Intensificação do efeito estufa','Buraco nas nuvens','Mais oxigênio'],ok:1}],
+ glos:[['Ciclo do carbono','Caminho do carbono entre ar, seres vivos, solo, oceano e rochas.'],['Combustível fóssil','Carvão, petróleo e gás formados de seres vivos antigos.'],['ppm','Partes por milhão: unidade usada para a quantidade de CO₂ no ar.'],['Sumidouro','Lugar que retira e guarda carbono, como florestas e oceanos.'],['Desmatamento','Retirada da vegetação nativa de uma área.']]}
+};
+
+const PANEL=(()=>{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let sim=null,L=null,st=null,opt={},tab='roteiro',rs=0,ans={},rev={},qz=null,dataWait=null,cmp=false;
+const TABS=[['roteiro','Roteiro'],['prever','Prever'],['desafios','Desafios'],['quiz','Quiz'],['glos','Glossário'],['dados','Dados'],['ficha','Ficha']];
+const stars=()=>{try{return JSON.parse(localStorage.getItem('lv_stars')||'{}')}catch(e){return{}}};
+const setStar=(k)=>{try{const o=stars();if(!o[k]){o[k]=Date.now();localStorage.setItem('lv_stars',JSON.stringify(o));return true}}catch(e){}return false};
+function lesson(){if(!sim)return null;return sim.fixo?(typeof LESSONS!=='undefined'?LESSONS[sim.id]:null):(sim.aula||null)}
+function open(s,o){sim=s;opt=o||{};L=lesson();st=null;rs=0;ans={};rev={};qz=null;tab='roteiro';setCmp(false);render()}
+function toggle(force){const p=$('panel');const on=force??p.hidden;p.hidden=!on;$('pmain').classList.toggle('pan',on);$('paula')&&$('paula').classList.toggle('y',on);if(on)render()}
+function setCmp(on){cmp=on;const f2=$('frame2');if(!f2)return;f2.hidden=!on;$('pmain').classList.toggle('cmp',on);$('pcmp')&&($('pcmp').textContent=on?'Fechar comparação':'Comparar');
+  if(on&&opt.docOf)f2.srcdoc=opt.docOf(sim);if(!on)f2.srcdoc=''}
+function state(s){st=s;if(!L||$('panel').hidden)return;
+  if(tab==='roteiro'){const step=L.roteiro&&L.roteiro[rs];if(step&&step.chk){const okNow=safeChk(step.chk);const el=$('rchk');if(el&&el.dataset.ok!==String(okNow)){const t=$('rans');if(t)ans[rs]=t.value;renderBody()}}}
+  if(tab==='desafios'||true)checkChallenges()}
+function safeChk(f){try{return !!f(st)}catch(e){return false}}
+function checkChallenges(){if(!L||!L.desafios||!sim)return;L.desafios.forEach((d,i)=>{if(d.chk&&safeChk(d.chk)){if(setStar(sim.id+':'+i)){toast('⭐ Desafio concluído: '+d.t);if(tab==='desafios')renderBody()}}})}
+function toast(m){const t=document.createElement('div');t.className='lvtoast';t.textContent=m;document.body.appendChild(t);
+  for(let i=0;i<24;i++){const c=document.createElement('i');c.className='conf';c.style.left=(10+Math.random()*80)+'%';c.style.background=['#ffc23c','#f0603c','#2f8f62','#4c8fd6'][i%4];c.style.animationDelay=(Math.random()*.3)+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),1800)}
+  setTimeout(()=>t.remove(),3500)}
+function render(){const p=$('panel');if(!p||p.hidden)return;
+  if(!L){p.innerHTML=`<div class="pin"><h3>Painel da aula</h3>${!sim||sim.fixo?'<p>Este simulador ainda não tem roteiro.</p>':opt.aiPack?`<p>Este simulador foi gerado pela IA. Posso criar o roteiro, as perguntas de previsão, os desafios, o quiz, o glossário e a ficha dele.</p><button class="pbtn pri" id="mkPack">Criar material da aula com IA</button><p class="pmsg" id="packMsg"></p>`:'<p>Abra no Laboratório Vivo para criar o material deste simulador.</p>'}${dadosHtml()}</div>`;
+    const b=$('mkPack');if(b)b.onclick=async()=>{b.disabled=true;$('packMsg').textContent='Escrevendo roteiro, quiz e ficha…';try{sim.aula=await opt.aiPack(sim);L=sim.aula;render()}catch(e){$('packMsg').textContent=e.message||'Não foi possível agora. Tente de novo.';b.disabled=false}};bindDados();return}
+  p.innerHTML=`<div class="ptabs">${TABS.map(([k,n])=>`<button data-t="${k}" class="${tab===k?'on':''}">${n}</button>`).join('')}</div><div class="pin" id="pbody"></div>`;
+  p.querySelector('.ptabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;tab=b.dataset.t;render()};renderBody()}
+function renderBody(){const b=$('pbody');if(!b)return;const f={roteiro,prever,desafios,quiz,glos,dados,ficha}[tab];b.innerHTML=f();bind()}
+function roteiro(){const R=L.roteiro||[];if(rs>=R.length)return`<h3>Roteiro concluído</h3><p>Respostas da turma:</p><ol class="rlist">${R.map((s,i)=>`<li><b>${esc(s.q)}</b><br>${esc(ans[i]||'(respondida em voz alta)')}</li>`).join('')}</ol><button class="pbtn" id="rrest">Recomeçar roteiro</button>`;
+  const s=R[rs],ok=s.chk?safeChk(s.chk):true;
+  return`<div class="rprog">${R.map((_,i)=>`<i class="${i<rs?'d':i===rs?'c':''}"></i>`).join('')}</div><p class="pstep">Passo ${rs+1} de ${R.length}</p><h3>${esc(s.t)}</h3>
+  ${s.chk?`<p class="pchk ${ok?'ok':''}" id="rchk" data-ok="${ok}">${ok?'✓ Feito':'Aguardando no simulador'}${s.ok?': '+esc(s.ok):''}</p>`:''}
+  <div class="pq"><b>Pergunta para a turma</b><p>${esc(s.q)}</p><textarea id="rans" placeholder="Anote a resposta da turma (opcional)">${esc(ans[rs]||'')}</textarea></div>
+  <div class="prow"><button class="pbtn" id="rprev" ${rs?'':'disabled'}>Voltar</button><button class="pbtn pri" id="rnext" ${ok?'':'disabled'}>${ok?'Respondemos, próximo':'Faça o passo primeiro'}</button></div>`}
+function prever(){const P=L.prever||[];return`<p class="pnote">Faça a pergunta antes de rodar o simulador, ouça a turma e depois revele.</p>`+P.map((q,i)=>`<div class="pq"><b>Pergunta ${i+1}</b><p>${esc(q.q)}</p><ol type="a" class="pops">${q.ops.map((o,j)=>`<li class="${rev[i]&&j===q.ok?'ok':''}">${esc(o)}</li>`).join('')}</ol>${rev[i]?`<p class="pexp">✓ ${esc(q.ops[q.ok])}. ${esc(q.exp||'')}</p>`:`<button class="pbtn" data-rev="${i}">Revelar resposta</button>`}</div>`).join('')}
+function desafios(){const S=stars();const D=L.desafios||[];const n=D.filter((d,i)=>S[sim.id+':'+i]).length;
+  return`<p class="pnote">${n} de ${D.length} desafios concluídos. ${D.some(d=>d.chk)?'Eles são conferidos sozinhos enquanto a turma mexe no simulador.':'Marque quando a turma conseguir.'}</p>`+D.map((d,i)=>{const done=S[sim.id+':'+i];return`<div class="pch ${done?'done':''}"><span class="star">${done?'★':'☆'}</span><div>${esc(d.t)}${d.dica?`<small>${esc(d.dica)}</small>`:''}</div>${!d.chk&&!done?`<button class="pbtn" data-mk="${i}">Conseguimos</button>`:''}</div>`}).join('')+(n?`<button class="pbtn" id="dclr">Zerar estrelas</button>`:'')}
+function quiz(){const Q=L.quiz||[];if(!qz)qz={i:0,score:0,pick:null};
+  if(qz.i>=Q.length)return`<h3>Resultado</h3><p class="pbig">${qz.score} de ${Q.length}</p><p>${qz.score===Q.length?'Gabaritou!':qz.score>=Q.length*.6?'Muito bem!':'Vale revisar e tentar de novo.'}</p><button class="pbtn pri" id="qre">Refazer</button>`;
+  const q=Q[qz.i];return`<p class="pstep">Questão ${qz.i+1} de ${Q.length} · acertos: ${qz.score}</p><h3>${esc(q.q)}</h3><div class="qops">${q.ops.map((o,j)=>`<button data-q="${j}" class="${qz.pick==null?'':j===q.ok?'ok':j===qz.pick?'bad':''}" ${qz.pick!=null?'disabled':''}>${String.fromCharCode(97+j)}) ${esc(o)}</button>`).join('')}</div>${qz.pick!=null?`<button class="pbtn pri" id="qnx">${qz.i+1<Q.length?'Próxima':'Ver resultado'}</button>`:''}`}
+function glos(){return`<div class="gchips">${(L.glos||[]).map((g,i)=>`<button data-g="${i}">${esc(g[0])}</button>`).join('')}</div><div id="gdef" class="pq" hidden></div>`}
+function dadosHtml(){return`<div class="pq"><b>Dados do simulador</b><p>Baixe a tabela do gráfico para abrir na planilha, ou a imagem do gráfico para o caderno e relatórios.</p><div class="prow"><button class="pbtn" id="dcsv">Baixar tabela (.csv)</button><button class="pbtn" id="dpng">Baixar gráfico (.png)</button></div><p class="pmsg" id="dmsg"></p></div>`}
+function dados(){return dadosHtml()}
+function ficha(){return`<div class="pq"><b>Ficha de atividade em PDF</b><p>Inclui cabeçalho com nome e turma, objetivo, habilidade da BNCC, as perguntas de previsão, o roteiro com espaço para respostas, o gráfico atual, o quiz e o glossário.</p>
+  <label class="pck"><input type="checkbox" id="fimg" checked> Incluir o gráfico de agora</label><label class="pck"><input type="checkbox" id="fgab"> Incluir gabarito (página do professor)</label>
+  <button class="pbtn pri" id="fpdf">Baixar ficha (PDF)</button><p class="pmsg" id="fmsg"></p></div><div class="pq"><b>Objetivo</b><p>${esc(L.obj||'')}</p><b>BNCC</b><p>${esc(L.bncc||'')}</p></div>`}
+function bind(){const b=$('pbody');if(!b)return;
+  const on=(id,fn)=>{const e=$(id);if(e)e.onclick=fn};
+  on('rnext',()=>{const t=$('rans');if(t)ans[rs]=t.value;rs++;renderBody()});on('rprev',()=>{const t=$('rans');if(t)ans[rs]=t.value;rs--;renderBody()});on('rrest',()=>{rs=0;ans={};renderBody()});
+  b.querySelectorAll('[data-rev]').forEach(x=>x.onclick=()=>{rev[+x.dataset.rev]=1;renderBody()});
+  b.querySelectorAll('[data-mk]').forEach(x=>x.onclick=()=>{setStar(sim.id+':'+x.dataset.mk);toast('⭐ Desafio concluído!');renderBody()});
+  on('dclr',()=>{const o=stars();for(const k in o)if(k.startsWith(sim.id+':'))delete o[k];try{localStorage.setItem('lv_stars',JSON.stringify(o))}catch(e){}renderBody()});
+  b.querySelectorAll('[data-q]').forEach(x=>x.onclick=()=>{qz.pick=+x.dataset.q;if(qz.pick===L.quiz[qz.i].ok)qz.score++;renderBody()});
+  on('qnx',()=>{qz.i++;qz.pick=null;renderBody()});on('qre',()=>{qz=null;renderBody()});
+  b.querySelectorAll('[data-g]').forEach(x=>x.onclick=()=>{const g=L.glos[+x.dataset.g],d=$('gdef');d.hidden=false;d.innerHTML=`<b>${esc(g[0])}</b><p>${esc(g[1])}</p>`});
+  bindDados();on('fpdf',makePdf)}
+function bindDados(){const on=(id,fn)=>{const e=$(id);if(e)e.onclick=fn};
+  on('dcsv',async()=>{const d=await getData();if(!d||!d.tab||!d.tab.rows||!d.tab.rows.length){msg('dmsg','Ainda não há dados. Rode o simulador um pouco.');return}
+    const csv='﻿'+[d.tab.cols,...d.tab.rows].map(r=>r.map(v=>{v=String(v);return /[;"\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}).join(';')).join('\n');
+    await save(fname('.csv'),new Blob([csv],{type:'text/csv'}),'dmsg')});
+  on('dpng',async()=>{const d=await getData();if(!d||!d.img){msg('dmsg','Este simulador não tem gráfico para baixar.');return}const bl=await (await fetch(d.img)).blob();await save(fname('.png'),bl,'dmsg')})}
+function msg(id,t){const e=$(id);if(e)e.textContent=t}
+function fname(ext){return (sim.titulo||'simulador').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/gi,'-').toLowerCase()+ext}
+async function save(name,blob,mid){try{await opt.saveFile(name,blob);msg(mid,'Arquivo pronto: '+name)}catch(e){msg(mid,'Não foi possível baixar aqui.')}}
+function getData(){return new Promise(res=>{const f=$('frame');if(!f||!f.contentWindow)return res(null);dataWait=res;try{f.contentWindow.postMessage({lvCmd:'data'},'*')}catch(e){res(null)}setTimeout(()=>{if(dataWait===res){dataWait=null;res(null)}},2500)})}
+function onMsg(e){const d=e.data;if(!d||!d.lv)return;const f=$('frame');if(!f||e.source!==f.contentWindow)return;
+  if(d.lv==='st')state(d.s);else if(d.lv==='data'&&dataWait){const r=dataWait;dataWait=null;r(d)}}
+addEventListener('message',onMsg);
+function loadPdf(){return new Promise((ok,no)=>{if(window.jspdf)return ok();const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';s.onload=ok;s.onerror=()=>no(new Error('sem internet'));document.head.appendChild(s)})}
+const pdfTxt=s=>String(s??'').replace(/₂/g,'2').replace(/₃/g,'3').replace(/₆/g,'6').replace(/₁/g,'1').replace(/[→]/g,'->').replace(/[★☆✓⭐]/g,'').replace(/[−–]/g,'-').replace(/[“”]/g,'"').replace(/[^\x00-\xFF]/g,'');
+async function makePdf(){msg('fmsg','Montando a ficha…');try{await loadPdf()}catch(e){msg('fmsg','Não consegui carregar o gerador de PDF. Verifique a internet.');return}
+  let img=null;if($('fimg')&&$('fimg').checked){const d=await getData();img=d&&d.img}
+  const {jsPDF}=window.jspdf,doc=new jsPDF({unit:'mm',format:'a4'}),W=210,M=16,CW=W-2*M;let y=0;
+  const col=(sim.cor&&/^#[0-9a-f]{6}$/i.test(sim.cor))?sim.cor:'#0f4a42',rgb=[1,3,5].map(i=>parseInt(col.slice(i,i+2),16));
+  const page=()=>{doc.addPage();y=18};const need=h=>{if(y+h>282)page()};
+  const para=(t,size=11,style='normal',gap=1.5)=>{doc.setFont('helvetica',style);doc.setFontSize(size);const lines=doc.splitTextToSize(pdfTxt(t),CW);for(const l of lines){need(size*.45);doc.text(l,M,y);y+=size*.45}y+=gap};
+  const head=t=>{need(14);y+=3;doc.setFillColor(...rgb);doc.rect(M,y-5,3,7,'F');doc.setFont('helvetica','bold');doc.setFontSize(13);doc.setTextColor(30,40,38);doc.text(pdfTxt(t),M+6,y);y+=7};
+  const linesBox=n=>{doc.setDrawColor(190);for(let i=0;i<n;i++){need(8);y+=7;doc.line(M,y,M+CW,y)}y+=4};
+  doc.setFillColor(...rgb);doc.rect(0,0,W,30,'F');doc.setTextColor(255);doc.setFont('helvetica','bold');doc.setFontSize(20);doc.text(pdfTxt(sim.titulo||'Simulador'),M,15);
+  doc.setFontSize(10);doc.setFont('helvetica','normal');doc.text('Ficha de atividade · Laboratório Vivo',M,23);doc.setTextColor(30,40,38);y=40;
+  doc.setFontSize(11);doc.text('Nome: ________________________________________  Turma: _________  Data: ___/___/____',M,y);y+=10;
+  head('Objetivo');para(L.obj||'');if(L.bncc){para('Habilidade da BNCC: '+L.bncc,10,'italic')}
+  if((L.prever||[]).length){head('Antes de começar: o que você prevê?');L.prever.forEach((q,i)=>{para((i+1)+'. '+q.q,11,'bold',1);q.ops.forEach((o,j)=>para('(   ) '+String.fromCharCode(97+j)+') '+o,11,'normal',.5));para('Explique sua previsão:',10,'italic',0);linesBox(2)})}
+  if((L.roteiro||[]).length){head('Investigação no simulador');L.roteiro.forEach((s,i)=>{para('Passo '+(i+1)+': '+s.t,11,'bold',1);para(s.q,11,'normal',0);linesBox(3)})}
+  if(img){const p=doc.getImageProperties(img),h=CW*p.height/p.width;need(h+12);head('Gráfico da turma');doc.addImage(img,'PNG',M,y,CW,h);y+=h+6}
+  if((L.quiz||[]).length){head('Teste seus conhecimentos');L.quiz.forEach((q,i)=>{para((i+1)+'. '+q.q,11,'bold',1);q.ops.forEach((o,j)=>para('(   ) '+String.fromCharCode(97+j)+') '+o,11,'normal',.3));y+=2})}
+  if((L.glos||[]).length){head('Glossário');L.glos.forEach(g=>para(g[0]+': '+g[1],10,'normal',1))}
+  if($('fgab')&&$('fgab').checked){page();doc.setFont('helvetica','bold');doc.setFontSize(15);doc.text('Gabarito (professor)',M,y);y+=9;
+    (L.prever||[]).forEach((q,i)=>para('Previsão '+(i+1)+': '+String.fromCharCode(97+q.ok)+') '+q.ops[q.ok]+'. '+(q.exp||''),10));
+    (L.quiz||[]).forEach((q,i)=>para('Questão '+(i+1)+': '+String.fromCharCode(97+q.ok)+') '+q.ops[q.ok],10))}
+  const n=doc.getNumberOfPages();for(let i=1;i<=n;i++){doc.setPage(i);doc.setFontSize(9);doc.setTextColor(140);doc.text(pdfTxt(sim.titulo||'')+' · página '+i+' de '+n,M,292)}
+  await save(fname('-ficha.pdf'),doc.output('blob'),'fmsg')}
+return{open,toggle,setCmp,isCmp:()=>cmp,state};
+})();
+</script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -1684,13 +2598,20 @@ const FIXOS=[
  ['mitose','Divisão em Ação','Citologia','Mitose fase a fase: cromossomos, fuso, citocinese e gráfico do DNA.','#c2366b'],
  ['coracao','Coração em Movimento','Corpo humano','Batimentos, débito cardíaco, idade e condicionamento no exercício.','#c0263a'],
  ['estufa','Planeta Estufa','Clima','Luz do Sol, calor e gás carbônico mudando a temperatura do planeta.','#d9480f'],
- ['vacina','Cidade Vacinada','Saúde','Um vírus na cidade: vacinação, eficácia e imunidade coletiva.','#1c7c54']];
+ ['vacina','Cidade Vacinada','Saúde','Um vírus na cidade: vacinação, eficácia e imunidade coletiva.','#1c7c54'],
+ ['respiracao','Usina da Célula','Fisiologia','Respiração celular no exercício: ATP e fermentação lática.','#b5179e'],
+ ['enzimas','Enzimas da Digestão','Fisiologia','Amilase, pepsina e lipase: pH, temperatura e desnaturação.','#2b9348'],
+ ['lua','Lua e Sombras','Astronomia','Fases da Lua nos dois hemisférios e eclipses.','#3d348b'],
+ ['carbono','Carbono em Viagem','Ecologia','Ciclo do carbono: queima, desmatamento e reflorestamento.','#386641']];
 $('grid').innerHTML=FIXOS.map(([id,t,e,r,c])=>`<button class="sim" data-id="${id}"><div class="cover" style="--c:${c}"><span class="tag">${e}</span><h3>${t}</h3></div><p>${r}</p></button>`).join('');
 const FONT='<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">';
-function open(id){const f=FIXOS.find(x=>x[0]===id);$('pt').textContent=f[1];$('fr').srcdoc='<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'+FONT+$('t-'+id).innerHTML+'</html>';$('player').classList.add('on')}
+const docOf=s=>'<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'+FONT+$('t-'+s.id).innerHTML+'</html>';
+async function saveFile(name,blob){const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
+function open(id){const f=FIXOS.find(x=>x[0]===id);const s={id,titulo:f[1],cor:f[4],fixo:true};$('pt').textContent=f[1];$('frame').srcdoc=docOf(s);$('player').classList.add('on');PANEL.open(s,{saveFile,docOf});PANEL.toggle(innerWidth>=1000)}
+$('paula').onclick=()=>PANEL.toggle();$('pcmp').onclick=()=>PANEL.setCmp(!PANEL.isCmp());
 $('grid').onclick=e=>{const b=e.target.closest('[data-id]');if(b)open(b.dataset.id)};
-$('back').onclick=()=>{$('player').classList.remove('on');$('fr').srcdoc=''};
-$('fs').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await $('fr').requestFullscreen()}catch(e){$('fs').textContent='Indisponível'}};
+$('back').onclick=()=>{PANEL.setCmp(false);$('player').classList.remove('on');$('frame').srcdoc=''};
+$('fs').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await $('player').requestFullscreen()}catch(e){$('fs').textContent='Indisponível'}};
 }
 </script>
 </body>
