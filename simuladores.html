@@ -1083,6 +1083,593 @@ rst();requestAnimationFrame(loop);
 }
 </script>
 </template>
+<template id="t-mitose"><title>Divisão em Ação</title>
+<style>:root{color-scheme:light;--bg:#f6f1e4;--card:#fffdf7;--ink:#1d2a26;--mut:#5b6a63;--line:#e2dac6;--soft:#efe8d6;--sun:#ffc23c;--coral:#f0603c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;margin:0;line-height:1.1}
+header{background:var(--hue);color:#fff;padding:12px 16px}
+header .in{max-width:1400px;margin:auto;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+header h1{font-size:clamp(26px,3.4vw,40px)}header p{margin:0;opacity:.88;flex:1 1 220px;font-size:15px}
+header button{background:rgba(255,255,255,.18);color:#fff}
+main{max-width:1400px;margin:auto;padding:14px 16px 40px;display:grid;gap:16px}
+@media(min-width:1050px){main{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr)}}
+.stage,.side{display:grid;gap:14px;align-content:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px}
+.sc{position:relative;border-radius:18px;overflow:hidden;background:#dfeef0}
+.sc canvas{display:block;width:100%}
+#ch{display:block;width:100%;height:240px}
+h2.t{font-size:21px;margin-bottom:10px}
+button{font:inherit;font-weight:800;border:0;border-radius:12px;min-height:44px;padding:8px 14px;cursor:pointer;background:var(--soft);color:var(--ink)}
+button.pri{background:var(--hue);color:#fff}
+button.on{background:var(--hue);color:#fff}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.sl{display:grid;gap:2px;margin-bottom:10px}
+.sl span{display:flex;justify-content:space-between;font-weight:800;font-size:15px}.sl span b{color:var(--hue)}
+input[type=range]{width:100%;height:32px;accent-color:var(--hue)}
+select{font:inherit;font-size:16px;min-height:44px;border-radius:12px;border:0;background:var(--soft);padding:6px 10px;color:var(--ink)}
+.seg{display:inline-flex;flex-wrap:wrap;gap:3px;background:var(--soft);border-radius:12px;padding:3px}
+.seg button{background:transparent;min-height:38px;padding:5px 12px}.seg button.on{background:var(--hue);color:#fff}
+.big{font-family:Fredoka,sans-serif;font-size:clamp(26px,3vw,36px);color:var(--hue);line-height:1}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.stats div{background:var(--soft);border-radius:14px;padding:10px 12px}.stats small{display:block;color:var(--mut);font-weight:800;font-size:13px}
+.tip{position:absolute;background:rgba(255,255,255,.96);border-radius:14px;padding:8px 12px;font-size:14px;line-height:1.35;box-shadow:0 8px 24px rgba(0,0,0,.22);pointer-events:none;max-width:240px;z-index:3}
+.tip b{font-family:Fredoka,sans-serif}
+details summary{cursor:pointer;font-family:Fredoka,sans-serif;font-size:19px;font-weight:600;min-height:32px}
+details ol{padding-left:20px;margin:8px 0 0}details li{margin-bottom:6px}
+.note{color:var(--mut);font-size:15px;margin:6px 0 0}
+:root{--hue:#c2366b}
+.phases{display:flex;gap:6px;flex-wrap:wrap}.phases button{min-height:40px;padding:6px 12px;font-size:15px}</style>
+<header><div class="in"><h1>Divisão em Ação</h1><p>Mitose: acompanhe os cromossomos de uma célula se duplicando e se separando em duas células-filhas idênticas</p><button id="fs">Tela cheia</button></div></header>
+<main>
+<section class="stage">
+  <div class="sc" id="sc" style="background:#fbeef2"><canvas id="cv" aria-label="Célula em divisão com cromossomos coloridos"></canvas><div class="tip" hidden></div></div>
+  <div class="stats"><div><small>Fase agora</small><span class="big" id="fase" style="font-size:26px">Intérfase</span></div><div><small>DNA na célula</small><span class="big" id="dna">2C</span></div><div><small>Células na cultura</small><span class="big" id="ncel">1</span></div></div>
+  <div class="card"><canvas id="ch" aria-label="Gráfico da quantidade de DNA por célula ao longo do tempo"></canvas></div>
+</section>
+<aside class="side">
+  <div class="card"><h2 class="t">Controles</h2>
+    <div class="sl"><span>Cromossomos na célula (2n)</span><div class="seg" id="n2"><button data-v="2">2n = 2</button><button data-v="4" class="on">2n = 4</button><button data-v="6">2n = 6</button></div></div>
+    <div class="sl"><span>Ir para a fase</span><div class="phases" id="ph"></div></div>
+    <div class="row"><button class="pri" id="play">Pausar</button><span class="seg" id="spd"><button data-v=".5">½×</button><button data-v="1" class="on">1×</button><button data-v="2">2×</button></span><button id="lab" class="on">Rótulos</button></div>
+  </div>
+  <div class="card"><h2 class="t">Entenda</h2><p class="note" style="margin:0" id="exp"></p></div>
+  <div class="card"><details><summary>Ideias para a aula</summary><ol>
+    <li>Em que fase a quantidade de DNA dobra? E quando ela volta ao valor inicial?</li>
+    <li>Conte os cromossomos na metáfase e em cada célula-filha. O número muda?</li>
+    <li>Por que as duas células-filhas são geneticamente iguais à célula-mãe?</li>
+    <li>Quantas divisões são necessárias para formar mais de mil células?</li>
+    <li>Onde a mitose acontece no seu corpo agora mesmo?</li>
+  </ol></details></div>
+</aside>
+</main>
+<script>const $=id=>document.getElementById(id);
+const DPR=Math.min(2,window.devicePixelRatio||1);
+function fit(cv,ratio,minH){const w=cv.getBoundingClientRect().width||cv.parentElement.clientWidth;const h=Math.max(minH||220,Math.min(w*ratio,innerHeight*.62));cv.style.height=h+'px';cv.width=w*DPR;cv.height=h*DPR;const c=cv.getContext('2d');c.setTransform(DPR,0,0,DPR,0,0);return{c,w,h}}
+function niceStep(x){const p=10**Math.floor(Math.log10(Math.max(1e-9,x)));const n=x/p;return (n<1.5?1:n<3?2:n<7?5:10)*p}
+function lineChart(cv,series,o){const r=cv.getBoundingClientRect();if(!r.width)return;cv.width=r.width*DPR;cv.height=r.height*DPR;const c=cv.getContext('2d');c.setTransform(DPR,0,0,DPR,0,0);
+ cv._a=[series,o];if(!cv._b){cv._b=1;cv.style.touchAction='pan-y';cv.addEventListener('pointermove',e=>{cv._hx=e.clientX-cv.getBoundingClientRect().left;lineChart(cv,...cv._a)});cv.addEventListener('pointerleave',()=>{cv._hx=null;lineChart(cv,...cv._a)})}
+ const w=r.width,h=r.height,L=52,R=w<520?Math.min(o.right||110,80):(o.right||110),T=14,B=36,pw=w-L-R,ph=h-T-B;
+ let xmax=o.xmin||10,ymax=o.ymax||1;for(const s of series)for(const p of s.data){if(p[0]>xmax)xmax=p[0];if(!o.ymax&&p[1]*1.12>ymax)ymax=p[1]*1.12}
+ const xmin=Math.max(0,xmax-(o.window||1e9));const X=v=>L+(v-xmin)/(xmax-xmin||1)*pw,Y=v=>T+ph-v/ymax*ph;
+ c.font='600 13px Nunito';c.fillStyle='#1d2a26';c.textAlign='right';
+ const ys=niceStep(ymax/4);for(let v=0;v<=ymax+1e-9;v+=ys){c.strokeStyle='rgba(0,0,0,.07)';c.beginPath();c.moveTo(L,Y(v));c.lineTo(L+pw,Y(v));c.stroke();c.fillText(+v.toFixed(2),L-8,Y(v)+4)}
+ c.textAlign='center';const xs=niceStep((xmax-xmin)/6);for(let v=Math.ceil(xmin/xs)*xs;v<=xmax;v+=xs)c.fillText(Math.round(v),X(v),h-18);
+ c.fillStyle='#5b6a63';c.fillText(o.xlab||'tempo',L+pw/2,h-2);c.save();c.translate(13,T+ph/2);c.rotate(-Math.PI/2);c.fillText(o.ylab||'',0,0);c.restore();
+ const labs=[],vis=[];
+ for(const s of series){const d=s.data.filter(p=>p[0]>=xmin);vis.push(d);if(d.length<2)continue;
+  const path=()=>{c.beginPath();c.moveTo(X(d[0][0]),Y(d[0][1]));for(let i=1;i<d.length;i++){const a=d[i-1],b=d[i],mx=(X(a[0])+X(b[0]))/2;c.quadraticCurveTo(X(a[0]),Y(a[1]),mx,(Y(a[1])+Y(b[1]))/2)}c.lineTo(X(d[d.length-1][0]),Y(d[d.length-1][1]))};
+  path();c.lineTo(X(d[d.length-1][0]),T+ph);c.lineTo(X(d[0][0]),T+ph);c.closePath();const g=c.createLinearGradient(0,T,0,T+ph);g.addColorStop(0,s.color+'40');g.addColorStop(1,s.color+'05');c.fillStyle=g;c.fill();
+  path();c.strokeStyle=s.color;c.lineWidth=s.w||3;c.lineJoin='round';c.lineCap='round';c.stroke();
+  const lp=d[d.length-1];c.fillStyle=s.color;c.beginPath();c.arc(X(lp[0]),Y(lp[1]),4.5,0,7);c.fill();labs.push({y:Y(lp[1]),x:X(lp[0]),s,v:lp[1]})}
+ labs.sort((a,b)=>a.y-b.y);for(let i=1;i<labs.length;i++)if(labs[i].y-labs[i-1].y<17)labs[i].y=labs[i-1].y+17;
+ c.textAlign='left';c.font='800 14px Nunito';for(const l of labs){c.fillStyle=l.s.color;c.fillText(l.s.name+' '+(o.fmt?o.fmt(l.v):Math.round(l.v)),l.x+8,Math.min(T+ph,l.y+5))}
+ const hx=cv._hx;if(hx!=null&&hx>=L&&hx<=L+pw){const xv=xmin+(hx-L)/pw*(xmax-xmin);const rows=[];let px=null;
+  series.forEach((s,k)=>{const d=vis[k];if(!d.length)return;let b=d[0];for(const p of d)if(Math.abs(p[0]-xv)<Math.abs(b[0]-xv))b=p;px=X(b[0]);c.fillStyle=s.color;c.beginPath();c.arc(X(b[0]),Y(b[1]),5,0,7);c.fill();rows.push([s.color,s.name+': '+(o.fmt?o.fmt(b[1]):Math.round(b[1]*10)/10)]);rows.t=b[0]});
+  if(px!=null){c.strokeStyle='rgba(0,0,0,.4)';c.lineWidth=1;c.beginPath();c.moveTo(px,T);c.lineTo(px,T+ph);c.stroke();
+   const lines=[(o.xlab||'tempo')+': '+Math.round(rows.t*10)/10,...rows.map(r=>r[1])];c.font='700 13px Nunito';const bw=Math.max(...lines.map(t=>c.measureText(t).width))+20,bh=lines.length*18+10;let bx=px+12;if(bx+bw>w-4)bx=px-12-bw;
+   c.fillStyle='rgba(20,30,28,.9)';c.beginPath();c.roundRect(bx,T+4,bw,bh,10);c.fill();c.fillStyle='#fff';lines.forEach((t,i)=>c.fillText(t,bx+10,T+22+i*18))}}}
+function tip(sc,x,y,html){const t=sc.querySelector('.tip');if(!html){t.hidden=true;return}t.innerHTML=html;t.hidden=false;const W=sc.clientWidth;t.style.left=Math.min(W-t.offsetWidth-6,Math.max(6,x-t.offsetWidth/2))+'px';t.style.top=Math.max(6,y-t.offsetHeight-14)+'px'}
+$('fs')&&($('fs').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch(e){$('fs').textContent='Tela cheia indisponível'}});
+
+{
+const PH=[['Intérfase',0,.34,'A célula cresce e duplica seu DNA (fase S). Os cromossomos ainda estão desenrolados, como fios de cromatina dentro do núcleo.'],
+ ['Prófase',.34,.5,'Os cromossomos se condensam e ficam visíveis em forma de X: cada um tem duas cromátides-irmãs unidas pelo centrômero. O núcleo se desfaz e os centríolos vão para os polos.'],
+ ['Metáfase',.5,.62,'As fibras do fuso prendem os centrômeros, e os cromossomos se alinham no meio da célula, na placa equatorial.'],
+ ['Anáfase',.62,.75,'As cromátides-irmãs se separam e são puxadas para polos opostos. Cada polo recebe uma cópia de cada cromossomo.'],
+ ['Telófase',.75,.87,'Os cromossomos chegam aos polos e se desenrolam. Formam-se dois novos núcleos.'],
+ ['Citocinese',.87,1,'A membrana se estrangula no meio e o citoplasma se divide, formando duas células-filhas iguais à célula-mãe.']];
+const COL=['#e4572e','#2e86ab','#7a9e3a','#9b5de5','#f2a541','#17a398'];
+let n2=4,u=0,run=true,spd=1,lab=true,cyc=0,t=0,hist=[],G,last=performance.now(),chs=[],hits=[];
+const T=14,ease=x=>x<0?0:x>1?1:x*x*(3-2*x),lerp=(a,b,k)=>a+(b-a)*k;
+function mk(){chs=[];const r=Math.random;for(let i=0;i<n2;i++){chs.push({pair:i>>1,col:COL[i>>1],shade:i%2,len:.55+.3*((i>>1)%3)/2,sx:(r()-.5)*.5,sy:(r()-.5)*.5,a:r()*6,ex:((i+.5)/n2-.5)*.0,ey:((i+.5)/n2-.5)})}}
+function phase(){return PH.findIndex(p=>u>=p[1]&&u<p[2])}
+function dnaC(){return u<.1?2:u<.3?2+2*(u-.1)/.2:u<.75?4:u<.87?4:2}
+function step(dt){t+=dt*spd;u+=dt*spd/T;if(u>=1){u=0;cyc++;mk()}
+  if(!hist.length||t-hist[hist.length-1][0]>=.1){const c=(u>=.62?2:dnaC());hist.push([t,u>=.62&&u<.87?4:dnaC()]);if(hist.length>3000)hist.shift();chart()}}
+function chart(){lineChart($('ch'),[{name:'DNA por célula (C)',color:'#c2366b',data:hist}],{ymax:5,xlab:'tempo (s)',ylab:'quantidade de DNA',window:45,right:150,xmin:30,fmt:v=>v.toFixed(1).replace('.',',')+'C'})}
+function chrom(c,x,y,s,col,ang,sis,cond,single,sd){c.save();c.translate(x,y);c.rotate(ang);c.lineCap='round';
+  const L=26*s;c.strokeStyle=col;c.lineWidth=Math.max(2,7*s*cond+1.5);
+  if(single){c.beginPath();c.moveTo(-sd*L*.55,-L*.85);c.quadraticCurveTo(sd*L*.55,0,-sd*L*.55,L*.85);c.stroke()}
+  else{const g=lerp(0,5*s,sis);for(const k of[-1,1]){c.beginPath();c.moveTo(k*g*1.8,-L);c.quadraticCurveTo(k*g*.4,0,k*g*1.8,L);c.stroke()}}
+  c.fillStyle='#3a1f2a';c.beginPath();c.arc(0,0,3.2*s+1,0,7);c.fill();c.restore()}
+function draw(){if(!G)return;const{c,w,h}=G,now=performance.now()/1000;c.clearRect(0,0,w,h);hits=[];
+  const cx=w/2,cy=h/2,R=Math.min(w*.36,h*.42),s=R/150,pi=phase();
+  // células vizinhas desfocadas
+  c.fillStyle='rgba(194,54,107,.07)';for(let i=0;i<7;i++){c.beginPath();c.ellipse((i*173%w),(i*97%h),R*.5,R*.35,i,0,7);c.fill()}
+  // membrana e citocinese
+  const k=ease((u-.87)/.13),pinch=k*R*.92,el=u>=.62?ease((u-.62)/.25)*.25:0;
+  const rx=R*(1.08+el),ry=R*.86;
+  const grad=c.createRadialGradient(cx-R*.3,cy-R*.3,R*.1,cx,cy,R*1.3);grad.addColorStop(0,'#fff7fa');grad.addColorStop(1,'#f6c9d8');
+  c.fillStyle=grad;c.strokeStyle='#c2366b';c.lineWidth=4;c.beginPath();
+  for(let i=0;i<=80;i++){const a=i/80*Math.PI*2,x=Math.cos(a)*rx,y=Math.sin(a)*ry*(1-(pinch/R)*Math.pow(Math.cos(a)**2,.08)*0+0);let yy=y*(1-k*Math.exp(-(x*x)/(R*R*.12)));i?c.lineTo(cx+x,cy+yy):c.moveTo(cx+x,cy+yy)}c.closePath();c.fill();c.stroke();
+  // organelas
+  c.fillStyle='rgba(230,140,60,.5)';for(let i=0;i<6;i++){const a=i*1.1+.4;c.beginPath();c.ellipse(cx+Math.cos(a)*R*.75,cy+Math.sin(a)*R*.6,10*s,5*s,a,0,7);c.fill()}
+  // centríolos e fuso
+  const pole=ease((u-.34)/.14),px=lerp(R*.25,rx*.88,pole);
+  const poles=[[cx-px,cy-(1-pole)*R*.35],[cx+px,cy-(1-pole)*R*.35]];
+  if(u>=.34&&u<.87){for(const [x,y] of poles){c.strokeStyle='rgba(120,60,90,.35)';c.lineWidth=1;for(let j=0;j<10;j++){const a=j/10*Math.PI*2;c.beginPath();c.moveTo(x,y);c.lineTo(x+Math.cos(a)*16*s,y+Math.sin(a)*16*s);c.stroke()}c.fillStyle='#5a2a40';c.fillRect(x-4*s,y-8*s,8*s,16*s)}}
+  // núcleo
+  const nucA=u<.34?1:u<.44?1-(u-.34)/.1:u>=.78?ease((u-.78)/.08):0;
+  const nuclei=u>=.75?[[cx-rx*.6,cy],[cx+rx*.6,cy]]:[[cx,cy]];
+  if(nucA>0)for(const [x,y] of nuclei){const nr=u>=.75?R*.32:R*.5;c.globalAlpha=nucA;c.fillStyle='rgba(194,54,107,.12)';c.strokeStyle='#8e2450';c.lineWidth=2.5;c.setLineDash(u>=.34&&u<.5?[6,6]:[]);c.beginPath();c.arc(x,y,nr,0,7);c.fill();c.stroke();c.setLineDash([]);c.globalAlpha=1;
+    if(u<.3||u>=.82){for(const ch of chs){c.strokeStyle=ch.col;c.globalAlpha=.55;c.lineWidth=1.6;c.beginPath();for(let q=0;q<=20;q++){const a=ch.a+q*.5+now*.15,rr=nr*.75*(q/20);c.lineTo(x+Math.cos(a)*rr+Math.sin(q+ch.a)*5,y+Math.sin(a)*rr*.8)}c.stroke()}c.globalAlpha=1}}
+  // cromossomos condensados
+  if(u>=.3&&u<.86){const cond=ease((u-.3)/.1)*(u>.8?1-ease((u-.8)/.06):1);
+    chs.forEach((ch,i)=>{const yEq=cy+((i+.5)/n2-.5)*R*1.1;const sx=cx+ch.sx*R*.8,sy=cy+ch.sy*R*.8;
+      const m=ease((u-.44)/.1);let x=lerp(sx,cx,m),y=lerp(sy,yEq,m),ang=lerp(ch.a,0,m),sz=s*ch.len*(n2>4?.75:1);
+      if(u<.62){chrom(c,x,y,sz,ch.col,ang,1,cond,false);hits.push({x,y,ch,dup:true});
+        if(u>=.5)for(const [px2,py2] of poles){c.strokeStyle='rgba(90,42,64,.35)';c.lineWidth=1.2;c.beginPath();c.moveTo(px2,py2);c.lineTo(x,y);c.stroke()}}
+      else{const a=ease((u-.62)/.13);for(const [sd,P] of[[-1,poles[0]],[1,poles[1]]]){const tx=lerp(cx+sd*8*s,P[0]+(-sd)*R*.12,a),ty=lerp(y,lerp(y,P[1]+((i+.5)/n2-.5)*R*.5,.6),a);
+        if(u<.75){c.strokeStyle='rgba(90,42,64,.35)';c.lineWidth=1.2;c.beginPath();c.moveTo(P[0],P[1]);c.lineTo(tx,ty);c.stroke()}
+        chrom(c,tx,ty,sz,ch.col,0,0,cond,true,sd);hits.push({x:tx,y:ty,ch,dup:false})}}})}
+  if(lab){c.font=`800 ${Math.max(13,16*s)}px Nunito`;c.fillStyle='#5a2a40';c.textAlign='center';
+    if(u<.34)c.fillText('núcleo',cx,cy-R*.55);if(u>=.5&&u<.62)c.fillText('placa equatorial',cx,cy+R*.78);if(u>=.34&&u<.87)c.fillText('fuso',poles[1][0]-30*s,poles[1][1]-14*s);
+    if(u>=.87)c.fillText('duas células-filhas',cx,cy+R*.98)}
+  const pp=PH[pi<0?0:pi];$('fase').textContent=pp[0];$('dna').textContent=(u>=.62&&u<.87?'4C (2C em cada polo)':Math.round(dnaC()*10)/10+'C').replace('.',',');$('ncel').textContent=(2**cyc).toLocaleString('pt-BR');
+  if($('exp').dataset.p!=pp[0]){$('exp').dataset.p=pp[0];$('exp').textContent=pp[3]}
+  for(const b of $('ph').children)b.classList.toggle('on',+b.dataset.i===pi)}
+function loop(n2_){const dt=Math.min(.1,(n2_-last)/1000);last=n2_;if(run)step(dt);draw();requestAnimationFrame(loop)}
+function size(){G=fit($('cv'),.55,260);chart()}
+new ResizeObserver(size).observe($('sc'));
+$('ph').innerHTML=PH.map((p,i)=>`<button data-i="${i}">${p[0]}</button>`).join('');
+$('ph').onclick=e=>{const b=e.target.closest('button');if(b){u=PH[+b.dataset.i][1]+.005}};
+$('n2').onclick=e=>{const b=e.target.closest('button');if(!b)return;n2=+b.dataset.v;for(const x of $('n2').children)x.classList.toggle('on',x===b);mk()};
+$('spd').onclick=e=>{const b=e.target.closest('button');if(!b)return;spd=+b.dataset.v;for(const x of $('spd').children)x.classList.toggle('on',x===b)};
+$('play').onclick=()=>{run=!run;$('play').textContent=run?'Pausar':'Continuar'};
+$('lab').onclick=()=>{lab=!lab;$('lab').classList.toggle('on',lab)};
+$('cv').onclick=e=>{const r=$('cv').getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;const hh=hits.find(q=>Math.hypot(q.x-x,q.y-y)<22);
+  if(!hh)return tip($('sc'),0,0,'');tip($('sc'),x,y,hh.dup?`<b>Cromossomo duplicado</b><br>Duas cromátides-irmãs idênticas unidas pelo centrômero. Par ${hh.ch.pair+1} de homólogos.`:`<b>Cromátide-irmã</b><br>Agora é um cromossomo simples indo para uma das células-filhas.`)};
+mk();requestAnimationFrame(loop);
+}
+</script>
+</template>
+<template id="t-coracao"><title>Coração em Movimento</title>
+<style>:root{color-scheme:light;--bg:#f6f1e4;--card:#fffdf7;--ink:#1d2a26;--mut:#5b6a63;--line:#e2dac6;--soft:#efe8d6;--sun:#ffc23c;--coral:#f0603c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;margin:0;line-height:1.1}
+header{background:var(--hue);color:#fff;padding:12px 16px}
+header .in{max-width:1400px;margin:auto;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+header h1{font-size:clamp(26px,3.4vw,40px)}header p{margin:0;opacity:.88;flex:1 1 220px;font-size:15px}
+header button{background:rgba(255,255,255,.18);color:#fff}
+main{max-width:1400px;margin:auto;padding:14px 16px 40px;display:grid;gap:16px}
+@media(min-width:1050px){main{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr)}}
+.stage,.side{display:grid;gap:14px;align-content:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px}
+.sc{position:relative;border-radius:18px;overflow:hidden;background:#dfeef0}
+.sc canvas{display:block;width:100%}
+#ch{display:block;width:100%;height:240px}
+h2.t{font-size:21px;margin-bottom:10px}
+button{font:inherit;font-weight:800;border:0;border-radius:12px;min-height:44px;padding:8px 14px;cursor:pointer;background:var(--soft);color:var(--ink)}
+button.pri{background:var(--hue);color:#fff}
+button.on{background:var(--hue);color:#fff}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.sl{display:grid;gap:2px;margin-bottom:10px}
+.sl span{display:flex;justify-content:space-between;font-weight:800;font-size:15px}.sl span b{color:var(--hue)}
+input[type=range]{width:100%;height:32px;accent-color:var(--hue)}
+select{font:inherit;font-size:16px;min-height:44px;border-radius:12px;border:0;background:var(--soft);padding:6px 10px;color:var(--ink)}
+.seg{display:inline-flex;flex-wrap:wrap;gap:3px;background:var(--soft);border-radius:12px;padding:3px}
+.seg button{background:transparent;min-height:38px;padding:5px 12px}.seg button.on{background:var(--hue);color:#fff}
+.big{font-family:Fredoka,sans-serif;font-size:clamp(26px,3vw,36px);color:var(--hue);line-height:1}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.stats div{background:var(--soft);border-radius:14px;padding:10px 12px}.stats small{display:block;color:var(--mut);font-weight:800;font-size:13px}
+.tip{position:absolute;background:rgba(255,255,255,.96);border-radius:14px;padding:8px 12px;font-size:14px;line-height:1.35;box-shadow:0 8px 24px rgba(0,0,0,.22);pointer-events:none;max-width:240px;z-index:3}
+.tip b{font-family:Fredoka,sans-serif}
+details summary{cursor:pointer;font-family:Fredoka,sans-serif;font-size:19px;font-weight:600;min-height:32px}
+details ol{padding-left:20px;margin:8px 0 0}details li{margin-bottom:6px}
+.note{color:var(--mut);font-size:15px;margin:6px 0 0}
+:root{--hue:#c0263a}</style>
+<header><div class="in"><h1>Coração em Movimento</h1><p>Circulação e exercício: veja o coração acelerar, o sangue circular mais rápido e o débito cardíaco subir com a atividade física</p><button id="fs">Tela cheia</button></div></header>
+<main>
+<section class="stage">
+  <div class="sc" id="sc" style="background:#fbf1ec"><canvas id="cv" aria-label="Coração bombeando sangue para os pulmões e para o corpo"></canvas><div class="tip" hidden></div></div>
+  <div class="stats"><div><small>Batimentos por minuto</small><span class="big" id="bpm">70</span></div><div><small>Volume por batida</small><span class="big" id="vs">70 mL</span></div><div><small>Débito cardíaco</small><span class="big" id="dc">4,9 L/min</span></div><div><small>Frequência máxima</small><span class="big" id="fmax">205</span></div></div>
+  <div class="card"><canvas id="ch" aria-label="Gráfico dos batimentos ao longo do tempo"></canvas></div>
+</section>
+<aside class="side">
+  <div class="card"><h2 class="t">Atividade</h2>
+    <div class="seg" id="atv"><button data-v="0" class="on">Repouso</button><button data-v="1">Caminhada</button><button data-v="2">Corrida</button><button data-v="3">Sprint</button></div>
+  </div>
+  <div class="card"><h2 class="t">A pessoa</h2>
+    <label class="sl"><span>Idade <b id="vI">15 anos</b></span><input type="range" id="I" min="8" max="80" value="15"></label>
+    <div class="sl"><span>Condicionamento</span><div class="seg" id="cond"><button data-v="0" class="on">Sedentária</button><button data-v="1">Treinada</button></div></div>
+    <div class="row"><button class="pri" id="play">Pausar</button><button id="rst">Zerar gráfico</button></div>
+  </div>
+  <div class="card"><h2 class="t">Entenda</h2><p class="note" style="margin:0">O lado direito do coração (azul) manda sangue pobre em oxigênio aos pulmões, e o lado esquerdo (vermelho) manda sangue oxigenado para o corpo. No exercício os músculos pedem mais oxigênio, e o coração bate mais vezes e com mais força. Débito cardíaco = batimentos × volume por batida. Quem treina tem o coração mais forte: bombeia mais sangue por batida e por isso bate menos em repouso. Toque nas partes do desenho.</p></div>
+  <div class="card"><details><summary>Ideias para a aula</summary><ol>
+    <li>Passe do repouso para a corrida. Quanto tempo o coração leva para se ajustar?</li>
+    <li>Compare uma pessoa sedentária e uma treinada em repouso. Por que os batimentos são diferentes?</li>
+    <li>Calcule o débito cardíaco com os números da tela e confira.</li>
+    <li>Por que a frequência máxima diminui com a idade?</li>
+    <li>Meça seus batimentos em repouso e depois de 1 minuto de polichinelos. Compare com o simulador.</li>
+  </ol></details></div>
+</aside>
+</main>
+<script>const $=id=>document.getElementById(id);
+const DPR=Math.min(2,window.devicePixelRatio||1);
+function fit(cv,ratio,minH){const w=cv.getBoundingClientRect().width||cv.parentElement.clientWidth;const h=Math.max(minH||220,Math.min(w*ratio,innerHeight*.62));cv.style.height=h+'px';cv.width=w*DPR;cv.height=h*DPR;const c=cv.getContext('2d');c.setTransform(DPR,0,0,DPR,0,0);return{c,w,h}}
+function niceStep(x){const p=10**Math.floor(Math.log10(Math.max(1e-9,x)));const n=x/p;return (n<1.5?1:n<3?2:n<7?5:10)*p}
+function lineChart(cv,series,o){const r=cv.getBoundingClientRect();if(!r.width)return;cv.width=r.width*DPR;cv.height=r.height*DPR;const c=cv.getContext('2d');c.setTransform(DPR,0,0,DPR,0,0);
+ cv._a=[series,o];if(!cv._b){cv._b=1;cv.style.touchAction='pan-y';cv.addEventListener('pointermove',e=>{cv._hx=e.clientX-cv.getBoundingClientRect().left;lineChart(cv,...cv._a)});cv.addEventListener('pointerleave',()=>{cv._hx=null;lineChart(cv,...cv._a)})}
+ const w=r.width,h=r.height,L=52,R=w<520?Math.min(o.right||110,80):(o.right||110),T=14,B=36,pw=w-L-R,ph=h-T-B;
+ let xmax=o.xmin||10,ymax=o.ymax||1;for(const s of series)for(const p of s.data){if(p[0]>xmax)xmax=p[0];if(!o.ymax&&p[1]*1.12>ymax)ymax=p[1]*1.12}
+ const xmin=Math.max(0,xmax-(o.window||1e9));const X=v=>L+(v-xmin)/(xmax-xmin||1)*pw,Y=v=>T+ph-v/ymax*ph;
+ c.font='600 13px Nunito';c.fillStyle='#1d2a26';c.textAlign='right';
+ const ys=niceStep(ymax/4);for(let v=0;v<=ymax+1e-9;v+=ys){c.strokeStyle='rgba(0,0,0,.07)';c.beginPath();c.moveTo(L,Y(v));c.lineTo(L+pw,Y(v));c.stroke();c.fillText(+v.toFixed(2),L-8,Y(v)+4)}
+ c.textAlign='center';const xs=niceStep((xmax-xmin)/6);for(let v=Math.ceil(xmin/xs)*xs;v<=xmax;v+=xs)c.fillText(Math.round(v),X(v),h-18);
+ c.fillStyle='#5b6a63';c.fillText(o.xlab||'tempo',L+pw/2,h-2);c.save();c.translate(13,T+ph/2);c.rotate(-Math.PI/2);c.fillText(o.ylab||'',0,0);c.restore();
+ const labs=[],vis=[];
+ for(const s of series){const d=s.data.filter(p=>p[0]>=xmin);vis.push(d);if(d.length<2)continue;
+  const path=()=>{c.beginPath();c.moveTo(X(d[0][0]),Y(d[0][1]));for(let i=1;i<d.length;i++){const a=d[i-1],b=d[i],mx=(X(a[0])+X(b[0]))/2;c.quadraticCurveTo(X(a[0]),Y(a[1]),mx,(Y(a[1])+Y(b[1]))/2)}c.lineTo(X(d[d.length-1][0]),Y(d[d.length-1][1]))};
+  path();c.lineTo(X(d[d.length-1][0]),T+ph);c.lineTo(X(d[0][0]),T+ph);c.closePath();const g=c.createLinearGradient(0,T,0,T+ph);g.addColorStop(0,s.color+'40');g.addColorStop(1,s.color+'05');c.fillStyle=g;c.fill();
+  path();c.strokeStyle=s.color;c.lineWidth=s.w||3;c.lineJoin='round';c.lineCap='round';c.stroke();
+  const lp=d[d.length-1];c.fillStyle=s.color;c.beginPath();c.arc(X(lp[0]),Y(lp[1]),4.5,0,7);c.fill();labs.push({y:Y(lp[1]),x:X(lp[0]),s,v:lp[1]})}
+ labs.sort((a,b)=>a.y-b.y);for(let i=1;i<labs.length;i++)if(labs[i].y-labs[i-1].y<17)labs[i].y=labs[i-1].y+17;
+ c.textAlign='left';c.font='800 14px Nunito';for(const l of labs){c.fillStyle=l.s.color;c.fillText(l.s.name+' '+(o.fmt?o.fmt(l.v):Math.round(l.v)),l.x+8,Math.min(T+ph,l.y+5))}
+ const hx=cv._hx;if(hx!=null&&hx>=L&&hx<=L+pw){const xv=xmin+(hx-L)/pw*(xmax-xmin);const rows=[];let px=null;
+  series.forEach((s,k)=>{const d=vis[k];if(!d.length)return;let b=d[0];for(const p of d)if(Math.abs(p[0]-xv)<Math.abs(b[0]-xv))b=p;px=X(b[0]);c.fillStyle=s.color;c.beginPath();c.arc(X(b[0]),Y(b[1]),5,0,7);c.fill();rows.push([s.color,s.name+': '+(o.fmt?o.fmt(b[1]):Math.round(b[1]*10)/10)]);rows.t=b[0]});
+  if(px!=null){c.strokeStyle='rgba(0,0,0,.4)';c.lineWidth=1;c.beginPath();c.moveTo(px,T);c.lineTo(px,T+ph);c.stroke();
+   const lines=[(o.xlab||'tempo')+': '+Math.round(rows.t*10)/10,...rows.map(r=>r[1])];c.font='700 13px Nunito';const bw=Math.max(...lines.map(t=>c.measureText(t).width))+20,bh=lines.length*18+10;let bx=px+12;if(bx+bw>w-4)bx=px-12-bw;
+   c.fillStyle='rgba(20,30,28,.9)';c.beginPath();c.roundRect(bx,T+4,bw,bh,10);c.fill();c.fillStyle='#fff';lines.forEach((t,i)=>c.fillText(t,bx+10,T+22+i*18))}}}
+function tip(sc,x,y,html){const t=sc.querySelector('.tip');if(!html){t.hidden=true;return}t.innerHTML=html;t.hidden=false;const W=sc.clientWidth;t.style.left=Math.min(W-t.offsetWidth-6,Math.max(6,x-t.offsetWidth/2))+'px';t.style.top=Math.max(6,y-t.offsetHeight-14)+'px'}
+$('fs')&&($('fs').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch(e){$('fs').textContent='Tela cheia indisponível'}});
+
+{
+const ATV=[['repouso',0],['caminhada',.35],['corrida',.7],['sprint',.95]];
+let atv=0,cond=0,hr=72,run=true,t=0,hist=[],G,last=performance.now(),beat=0,parts=[],ecg=[];
+function fmax(){return 220-+$('I').value}
+function rest(){return cond?56:74}
+function sv(){const a=ATV[atv][1];return (cond?90:68)+a*(cond?30:18)}
+function target(){const a=ATV[atv][1];return rest()+(fmax()-rest())*a*(cond?.95:1)}
+const loopPts=(w,h)=>{const cx=w/2,cy=h*.52;return{cx,cy,lung:[cx,h*.13],body:[cx,h*.9]}};
+function mkParts(){parts=[];for(let i=0;i<70;i++)parts.push({p:Math.random(),side:i%2})}
+function step(dt){t+=dt;const tg=target();hr+=(tg-hr)*Math.min(1,dt/(cond?6:9));beat+=dt*hr/60;
+  const flow=hr*sv()/1000/5;for(const p of parts){p.p=(p.p+dt*flow*.09)%1}
+  ecg.push(ecgV(beat%1));if(ecg.length>240)ecg.shift();
+  if(!hist.length||t-hist[hist.length-1][0]>=.25){hist.push([t,hr]);if(hist.length>3000)hist.shift();chart()}
+  $('bpm').textContent=Math.round(hr);$('vs').textContent=Math.round(sv())+' mL';$('dc').textContent=(hr*sv()/1000).toFixed(1).replace('.',',')+' L/min';$('fmax').textContent=fmax()}
+function ecgV(f){return f<.08?Math.sin(f/.08*Math.PI)*.15:f<.16?0:f<.18?-.15:f<.21?1:f<.24?-.3:f<.4?0:f<.55?Math.sin((f-.4)/.15*Math.PI)*.28:0}
+function chart(){lineChart($('ch'),[{name:'bpm',color:'#c0263a',data:hist}],{ymax:220,xlab:'tempo (s)',ylab:'batimentos por minuto',window:90,right:90,xmin:30})}
+function path(w,h,side,p){const L=loopPts(w,h),{cx,cy}=L;// side 0: circulação pulmonar, 1: sistêmica
+  const r=side?[cx+w*.34,cy+h*.2]:[cx-w*.3,cy-h*.18];const q=p<.5?p*2:(p-.5)*2;
+  const A=side?[cx+28,cy+10]:[cx-22,cy-18],B=side?L.body:L.lung,Cc=side?[cx-28,cy+18]:[cx+22,cy-22];
+  const P0=p<.5?A:B,P2=p<.5?B:Cc,C1=p<.5?[side?cx+w*.38:cx-w*.32,side?cy:cy-h*.05]:[side?cx-w*.38:cx+w*.32,side?cy+h*.1:cy-h*.1];
+  return[(1-q)**2*P0[0]+2*(1-q)*q*C1[0]+q*q*P2[0],(1-q)**2*P0[1]+2*(1-q)*q*C1[1]+q*q*P2[1]]}
+let hits=[];
+function draw(){if(!G)return;const{c,w,h}=G;c.clearRect(0,0,w,h);const L=loopPts(w,h),{cx,cy}=L;const k=Math.min(w,h)/400;hits=[];
+  // vasos
+  for(const side of[0,1])for(const half of[0,1]){c.strokeStyle=(side===0?half===0:half===1)?'rgba(70,110,200,.28)':'rgba(200,40,60,.28)';c.lineWidth=16*k;c.lineCap='round';c.beginPath();for(let i=0;i<=30;i++){const pp=half*.5+i/60;const [x,y]=path(w,h,side,Math.min(.999,pp));i?c.lineTo(x,y):c.moveTo(x,y)}c.stroke()}
+  // pulmões
+  for(const sd of[-1,1]){const g=c.createRadialGradient(L.lung[0]+sd*40*k,L.lung[1],5,L.lung[0]+sd*40*k,L.lung[1],60*k);g.addColorStop(0,'#f7b8c0');g.addColorStop(1,'#d97a8a');c.fillStyle=g;c.beginPath();c.ellipse(L.lung[0]+sd*42*k,L.lung[1]+6*k,32*k,48*k*(1+.04*Math.sin(t*1.5)),sd*.2,0,7);c.fill()}
+  hits.push({x:L.lung[0],y:L.lung[1],t:'<b>Pulmões</b><br>O sangue troca gás carbônico por oxigênio e volta ao coração pelo lado esquerdo.'});
+  // corpo/músculos
+  c.fillStyle='#e8a87c';c.beginPath();c.roundRect(L.body[0]-90*k,L.body[1]-20*k,180*k,36*k,18*k);c.fill();c.fillStyle='#9c4a2a';c.font=`800 ${14*k+4}px Nunito`;c.textAlign='center';c.fillText('músculos e órgãos',L.body[0],L.body[1]+4*k);
+  hits.push({x:L.body[0],y:L.body[1],t:'<b>Corpo</b><br>As células usam o oxigênio para liberar energia. No exercício, os músculos pedem muito mais.'});
+  c.fillStyle='#9c2a3a';c.fillText('pulmões',L.lung[0],L.lung[1]+72*k);
+  // partículas
+  for(const p of parts){const [x,y]=path(w,h,p.side,p.p);const oxy=p.side===1?p.p<.5:p.p>=.5;c.fillStyle=oxy?'#d62839':'#3d5a9e';c.beginPath();c.ellipse(x,y,5*k,3.4*k,0,0,7);c.fill()}
+  // coração
+  const f=beat%1,sq=f<.12?Math.sin(f/.12*Math.PI)*.06:f>.2&&f<.42?Math.sin((f-.2)/.22*Math.PI)*.12:0;
+  c.save();c.translate(cx,cy);c.scale(k*(1-sq),k*(1-sq*.6));
+  c.fillStyle='#4b6fb5';c.beginPath();c.moveTo(0,-40);c.bezierCurveTo(-30,-70,-80,-45,-70,0);c.bezierCurveTo(-62,35,-20,60,0,80);c.closePath();c.fill();
+  c.fillStyle='#c0263a';c.beginPath();c.moveTo(0,-40);c.bezierCurveTo(30,-70,80,-45,70,0);c.bezierCurveTo(62,35,20,60,0,80);c.closePath();c.fill();
+  c.strokeStyle='rgba(255,255,255,.6)';c.lineWidth=2;c.beginPath();c.moveTo(-40,-5);c.lineTo(40,-5);c.moveTo(0,-38);c.lineTo(0,78);c.stroke();
+  c.fillStyle='rgba(255,255,255,.85)';c.font='800 11px Nunito';c.textAlign='center';c.fillText('AD',-36,-20);c.fillText('VD',-30,28);c.fillText('AE',36,-20);c.fillText('VE',30,28);
+  c.restore();
+  hits.push({x:cx-30*k,y:cy-20*k,t:'<b>Átrio direito (AD)</b><br>Recebe o sangue pobre em oxigênio que volta do corpo.'},{x:cx-30*k,y:cy+28*k,t:'<b>Ventrículo direito (VD)</b><br>Bombeia o sangue para os pulmões.'},{x:cx+30*k,y:cy-20*k,t:'<b>Átrio esquerdo (AE)</b><br>Recebe o sangue oxigenado dos pulmões.'},{x:cx+30*k,y:cy+28*k,t:'<b>Ventrículo esquerdo (VE)</b><br>A parede mais grossa: bombeia sangue para o corpo todo.'});
+  // eletrocardiograma
+  const ex=w*.04,ey=h*.08,ew=w*.26,eh=h*.12;c.fillStyle='rgba(20,30,28,.85)';c.beginPath();c.roundRect(ex,ey-eh*.6,ew,eh*1.4,10);c.fill();c.strokeStyle='#5cf28b';c.lineWidth=2;c.beginPath();ecg.forEach((v,i)=>{const x=ex+8+i/240*(ew-16),y=ey+eh*.3-v*eh*.55;i?c.lineTo(x,y):c.moveTo(x,y)});c.stroke();
+  c.fillStyle='#5cf28b';c.font=`800 ${12*k+4}px Nunito`;c.textAlign='left';c.fillText('♥ '+Math.round(hr)+' bpm',ex+10,ey-eh*.6+18*k+2)}
+function loop(n){const dt=Math.min(.1,(n-last)/1000);last=n;if(run)step(dt);draw();requestAnimationFrame(loop)}
+function size(){G=fit($('cv'),.62,280);chart()}
+new ResizeObserver(size).observe($('sc'));
+const seg=(id,fn)=>$(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;fn(+b.dataset.v);for(const x of $(id).children)x.classList.toggle('on',x===b)};
+seg('atv',v=>atv=v);seg('cond',v=>cond=v);
+$('I').oninput=()=>{$('vI').textContent=$('I').value+' anos'};
+$('play').onclick=()=>{run=!run;$('play').textContent=run?'Pausar':'Continuar'};$('rst').onclick=()=>{hist=[];t=0;chart()};
+$('cv').onclick=e=>{const r=$('cv').getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let b=null,bd=60;for(const q of hits){const d=Math.hypot(q.x-x,q.y-y);if(d<bd){bd=d;b=q}}tip($('sc'),x,y,b?b.t:'')};
+mkParts();requestAnimationFrame(loop);
+}
+</script>
+</template>
+<template id="t-estufa"><title>Planeta Estufa</title>
+<style>:root{color-scheme:light;--bg:#f6f1e4;--card:#fffdf7;--ink:#1d2a26;--mut:#5b6a63;--line:#e2dac6;--soft:#efe8d6;--sun:#ffc23c;--coral:#f0603c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;margin:0;line-height:1.1}
+header{background:var(--hue);color:#fff;padding:12px 16px}
+header .in{max-width:1400px;margin:auto;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+header h1{font-size:clamp(26px,3.4vw,40px)}header p{margin:0;opacity:.88;flex:1 1 220px;font-size:15px}
+header button{background:rgba(255,255,255,.18);color:#fff}
+main{max-width:1400px;margin:auto;padding:14px 16px 40px;display:grid;gap:16px}
+@media(min-width:1050px){main{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr)}}
+.stage,.side{display:grid;gap:14px;align-content:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px}
+.sc{position:relative;border-radius:18px;overflow:hidden;background:#dfeef0}
+.sc canvas{display:block;width:100%}
+#ch{display:block;width:100%;height:240px}
+h2.t{font-size:21px;margin-bottom:10px}
+button{font:inherit;font-weight:800;border:0;border-radius:12px;min-height:44px;padding:8px 14px;cursor:pointer;background:var(--soft);color:var(--ink)}
+button.pri{background:var(--hue);color:#fff}
+button.on{background:var(--hue);color:#fff}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.sl{display:grid;gap:2px;margin-bottom:10px}
+.sl span{display:flex;justify-content:space-between;font-weight:800;font-size:15px}.sl span b{color:var(--hue)}
+input[type=range]{width:100%;height:32px;accent-color:var(--hue)}
+select{font:inherit;font-size:16px;min-height:44px;border-radius:12px;border:0;background:var(--soft);padding:6px 10px;color:var(--ink)}
+.seg{display:inline-flex;flex-wrap:wrap;gap:3px;background:var(--soft);border-radius:12px;padding:3px}
+.seg button{background:transparent;min-height:38px;padding:5px 12px}.seg button.on{background:var(--hue);color:#fff}
+.big{font-family:Fredoka,sans-serif;font-size:clamp(26px,3vw,36px);color:var(--hue);line-height:1}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.stats div{background:var(--soft);border-radius:14px;padding:10px 12px}.stats small{display:block;color:var(--mut);font-weight:800;font-size:13px}
+.tip{position:absolute;background:rgba(255,255,255,.96);border-radius:14px;padding:8px 12px;font-size:14px;line-height:1.35;box-shadow:0 8px 24px rgba(0,0,0,.22);pointer-events:none;max-width:240px;z-index:3}
+.tip b{font-family:Fredoka,sans-serif}
+details summary{cursor:pointer;font-family:Fredoka,sans-serif;font-size:19px;font-weight:600;min-height:32px}
+details ol{padding-left:20px;margin:8px 0 0}details li{margin-bottom:6px}
+.note{color:var(--mut);font-size:15px;margin:6px 0 0}
+:root{--hue:#d9480f}</style>
+<header><div class="in"><h1>Planeta Estufa</h1><p>Efeito estufa: a luz do Sol aquece o chão, o chão devolve calor e os gases da atmosfera seguram parte dele</p><button id="fs">Tela cheia</button></div></header>
+<main>
+<section class="stage">
+  <div class="sc" id="sc" style="background:#0d1b2a"><canvas id="cv" aria-label="Atmosfera com raios de sol, calor e moléculas de gás carbônico"></canvas><div class="tip" hidden></div></div>
+  <div class="stats"><div><small>Temperatura média</small><span class="big" id="tmp">14,0 °C</span></div><div><small>Gás carbônico</small><span class="big" id="co2v">280 ppm</span></div><div><small>Calor escapando agora</small><span class="big" id="esc">-</span></div></div>
+  <div class="card"><canvas id="ch" aria-label="Gráfico da temperatura média ao longo do tempo"></canvas></div>
+</section>
+<aside class="side">
+  <div class="card"><h2 class="t">Atmosfera</h2>
+    <label class="sl"><span>Gás carbônico (CO₂) <b id="vC">280 ppm</b></span><input type="range" id="C" min="180" max="1200" step="10" value="280"></label>
+    <div class="row"><button data-c="180">Era do gelo</button><button data-c="280">Antes das indústrias</button><button data-c="420">Hoje</button><button data-c="800">Futuro sem controle</button></div>
+    <label class="sl" style="margin-top:10px"><span>Nuvens <b id="vN">30%</b></span><input type="range" id="N" min="0" max="80" value="30"></label>
+    <div class="row"><button class="pri" id="play">Pausar</button><button id="rst">Zerar gráfico</button></div>
+  </div>
+  <div class="card"><h2 class="t">Entenda</h2><p class="note" style="margin:0">A luz do Sol (amarela) atravessa o ar e aquece o chão. O chão quente emite calor em forma de radiação infravermelha (vermelha). Gases como o gás carbônico e o vapor de água absorvem esse calor e o devolvem em qualquer direção, inclusive de volta para baixo. Sem efeito estufa a Terra teria cerca de −18 °C. Mais gás carbônico segura mais calor e a temperatura sobe até um novo equilíbrio. Toque nas moléculas e nos raios.</p></div>
+  <div class="card"><details><summary>Ideias para a aula</summary><ol>
+    <li>Compare a era do gelo com hoje: quantos graus de diferença?</li>
+    <li>O que acontece com os raios vermelhos quando o CO₂ aumenta?</li>
+    <li>Por que a temperatura não sobe de uma vez quando o CO₂ muda?</li>
+    <li>As nuvens esquentam ou esfriam o planeta? Teste com 0% e 80%.</li>
+    <li>Pesquise de onde vem o CO₂ extra desde 1850 e proponha duas formas de reduzi-lo.</li>
+  </ol></details></div>
+</aside>
+</main>
+<script>const $=id=>document.getElementById(id);
+const DPR=Math.min(2,window.devicePixelRatio||1);
+function fit(cv,ratio,minH){const w=cv.getBoundingClientRect().width||cv.parentElement.clientWidth;const h=Math.max(minH||220,Math.min(w*ratio,innerHeight*.62));cv.style.height=h+'px';cv.width=w*DPR;cv.height=h*DPR;const c=cv.getContext('2d');c.setTransform(DPR,0,0,DPR,0,0);return{c,w,h}}
+function niceStep(x){const p=10**Math.floor(Math.log10(Math.max(1e-9,x)));const n=x/p;return (n<1.5?1:n<3?2:n<7?5:10)*p}
+function lineChart(cv,series,o){const r=cv.getBoundingClientRect();if(!r.width)return;cv.width=r.width*DPR;cv.height=r.height*DPR;const c=cv.getContext('2d');c.setTransform(DPR,0,0,DPR,0,0);
+ cv._a=[series,o];if(!cv._b){cv._b=1;cv.style.touchAction='pan-y';cv.addEventListener('pointermove',e=>{cv._hx=e.clientX-cv.getBoundingClientRect().left;lineChart(cv,...cv._a)});cv.addEventListener('pointerleave',()=>{cv._hx=null;lineChart(cv,...cv._a)})}
+ const w=r.width,h=r.height,L=52,R=w<520?Math.min(o.right||110,80):(o.right||110),T=14,B=36,pw=w-L-R,ph=h-T-B;
+ let xmax=o.xmin||10,ymax=o.ymax||1;for(const s of series)for(const p of s.data){if(p[0]>xmax)xmax=p[0];if(!o.ymax&&p[1]*1.12>ymax)ymax=p[1]*1.12}
+ const xmin=Math.max(0,xmax-(o.window||1e9));const X=v=>L+(v-xmin)/(xmax-xmin||1)*pw,Y=v=>T+ph-v/ymax*ph;
+ c.font='600 13px Nunito';c.fillStyle='#1d2a26';c.textAlign='right';
+ const ys=niceStep(ymax/4);for(let v=0;v<=ymax+1e-9;v+=ys){c.strokeStyle='rgba(0,0,0,.07)';c.beginPath();c.moveTo(L,Y(v));c.lineTo(L+pw,Y(v));c.stroke();c.fillText(+v.toFixed(2),L-8,Y(v)+4)}
+ c.textAlign='center';const xs=niceStep((xmax-xmin)/6);for(let v=Math.ceil(xmin/xs)*xs;v<=xmax;v+=xs)c.fillText(Math.round(v),X(v),h-18);
+ c.fillStyle='#5b6a63';c.fillText(o.xlab||'tempo',L+pw/2,h-2);c.save();c.translate(13,T+ph/2);c.rotate(-Math.PI/2);c.fillText(o.ylab||'',0,0);c.restore();
+ const labs=[],vis=[];
+ for(const s of series){const d=s.data.filter(p=>p[0]>=xmin);vis.push(d);if(d.length<2)continue;
+  const path=()=>{c.beginPath();c.moveTo(X(d[0][0]),Y(d[0][1]));for(let i=1;i<d.length;i++){const a=d[i-1],b=d[i],mx=(X(a[0])+X(b[0]))/2;c.quadraticCurveTo(X(a[0]),Y(a[1]),mx,(Y(a[1])+Y(b[1]))/2)}c.lineTo(X(d[d.length-1][0]),Y(d[d.length-1][1]))};
+  path();c.lineTo(X(d[d.length-1][0]),T+ph);c.lineTo(X(d[0][0]),T+ph);c.closePath();const g=c.createLinearGradient(0,T,0,T+ph);g.addColorStop(0,s.color+'40');g.addColorStop(1,s.color+'05');c.fillStyle=g;c.fill();
+  path();c.strokeStyle=s.color;c.lineWidth=s.w||3;c.lineJoin='round';c.lineCap='round';c.stroke();
+  const lp=d[d.length-1];c.fillStyle=s.color;c.beginPath();c.arc(X(lp[0]),Y(lp[1]),4.5,0,7);c.fill();labs.push({y:Y(lp[1]),x:X(lp[0]),s,v:lp[1]})}
+ labs.sort((a,b)=>a.y-b.y);for(let i=1;i<labs.length;i++)if(labs[i].y-labs[i-1].y<17)labs[i].y=labs[i-1].y+17;
+ c.textAlign='left';c.font='800 14px Nunito';for(const l of labs){c.fillStyle=l.s.color;c.fillText(l.s.name+' '+(o.fmt?o.fmt(l.v):Math.round(l.v)),l.x+8,Math.min(T+ph,l.y+5))}
+ const hx=cv._hx;if(hx!=null&&hx>=L&&hx<=L+pw){const xv=xmin+(hx-L)/pw*(xmax-xmin);const rows=[];let px=null;
+  series.forEach((s,k)=>{const d=vis[k];if(!d.length)return;let b=d[0];for(const p of d)if(Math.abs(p[0]-xv)<Math.abs(b[0]-xv))b=p;px=X(b[0]);c.fillStyle=s.color;c.beginPath();c.arc(X(b[0]),Y(b[1]),5,0,7);c.fill();rows.push([s.color,s.name+': '+(o.fmt?o.fmt(b[1]):Math.round(b[1]*10)/10)]);rows.t=b[0]});
+  if(px!=null){c.strokeStyle='rgba(0,0,0,.4)';c.lineWidth=1;c.beginPath();c.moveTo(px,T);c.lineTo(px,T+ph);c.stroke();
+   const lines=[(o.xlab||'tempo')+': '+Math.round(rows.t*10)/10,...rows.map(r=>r[1])];c.font='700 13px Nunito';const bw=Math.max(...lines.map(t=>c.measureText(t).width))+20,bh=lines.length*18+10;let bx=px+12;if(bx+bw>w-4)bx=px-12-bw;
+   c.fillStyle='rgba(20,30,28,.9)';c.beginPath();c.roundRect(bx,T+4,bw,bh,10);c.fill();c.fillStyle='#fff';lines.forEach((t,i)=>c.fillText(t,bx+10,T+22+i*18))}}}
+function tip(sc,x,y,html){const t=sc.querySelector('.tip');if(!html){t.hidden=true;return}t.innerHTML=html;t.hidden=false;const W=sc.clientWidth;t.style.left=Math.min(W-t.offsetWidth-6,Math.max(6,x-t.offsetWidth/2))+'px';t.style.top=Math.max(6,y-t.offsetHeight-14)+'px'}
+$('fs')&&($('fs').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch(e){$('fs').textContent='Tela cheia indisponível'}});
+
+{
+let T=14,run=true,t=0,hist=[],G,last=performance.now(),ph=[],mol=[],spawn=0,escN=0,escW=[];
+const co2=()=>+$('C').value,nuv=()=>+$('N').value/100;
+function Teq(){return 14+3*Math.log2(co2()/280)-2.2*(nuv()-.3)}
+function mkMol(){const n=Math.round(6+co2()/1200*40);while(mol.length<n)mol.push({x:Math.random(),y:.18+Math.random()*.5,a:Math.random()*6,v:0});mol.length=n}
+function step(dt){t+=dt;T+=(Teq()-T)*Math.min(1,dt/10);mkMol();
+  spawn+=dt*9;while(spawn>=1){spawn--;ph.push({k:'sol',x:.05+Math.random()*.6,y:0,vx:.04,vy:.32})}
+  const ground=.84,pAbs=co2()/1200*.9+.05;
+  for(const p of ph){p.x+=p.vx*dt;p.y+=p.vy*dt;
+    if(p.k==='sol'){if(nuv()>0&&!p.chk&&p.y>.2){p.chk=1;if(Math.random()<nuv()*.45){p.vy=-p.vy;p.vx=-p.vx*.5}}
+      if(p.y>=ground){p.k='ir';p.y=ground;p.vx=(Math.random()-.5)*.25;p.vy=-.26}}
+    else{if(p.vy<0&&p.y<.7&&p.y>.18&&!p.tried){p.tried=1;if(Math.random()<pAbs){const m=mol[Math.floor(Math.random()*mol.length)];if(m){m.v=1;p.x=m.x;p.y=m.y}const a=Math.random()*Math.PI*2;p.vx=Math.cos(a)*.22;p.vy=Math.sin(a)*.26;p.back=1}}
+      if(p.y>=ground){p.y=ground;p.vy=-.26;p.tried=0}
+      if(p.y<.0){p.dead=1;escN++}}}
+  ph=ph.filter(p=>!p.dead&&p.x>-.05&&p.x<1.05&&!(p.k==='sol'&&p.y<0&&p.vy<0));if(ph.length>500)ph.splice(0,ph.length-500);
+  for(const m of mol){m.v=Math.max(0,m.v-dt*2);m.a+=dt}
+  escW.push(escN);escN=0;if(escW.length>120)escW.shift();
+  if(!hist.length||t-hist[hist.length-1][0]>=.25){hist.push([t,T]);if(hist.length>3000)hist.shift();chart()}
+  $('tmp').textContent=T.toFixed(1).replace('.',',')+' °C';$('co2v').textContent=co2()+' ppm';const e=escW.reduce((a,b)=>a+b,0);$('esc').textContent=e<6?'pouco':e<12?'médio':'muito'}
+function chart(){lineChart($('ch'),[{name:'°C',color:'#d9480f',data:hist}],{xlab:'tempo (s)',ylab:'temperatura média (°C)',window:120,right:80,xmin:40,ymax:Math.max(25,Math.ceil(Math.max(...hist.map(p=>p[1]),0)/5)*5+5),fmt:v=>v.toFixed(1).replace('.',',')})}
+let hits=[];
+function draw(){if(!G)return;const{c,w,h}=G;c.clearRect(0,0,w,h);hits=[];
+  let g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,'#0d1b2a');g.addColorStop(.25,'#1b3a5c');g.addColorStop(.8,'#5fa8d3');c.fillStyle=g;c.fillRect(0,0,w,h);
+  for(let i=0;i<40;i++){c.fillStyle='rgba(255,255,255,.6)';c.fillRect((i*137)%w,(i*53)%(h*.15),1.5,1.5)}
+  // sol
+  const sg=c.createRadialGradient(w*.06,h*.02,5,w*.06,h*.02,h*.25);sg.addColorStop(0,'#fff3b0');sg.addColorStop(.3,'#ffd23f');sg.addColorStop(1,'rgba(255,210,63,0)');c.fillStyle=sg;c.beginPath();c.arc(w*.06,h*.02,h*.25,0,7);c.fill();
+  // nuvens
+  c.fillStyle='rgba(255,255,255,.75)';const nn=Math.round(nuv()*10);for(let i=0;i<nn;i++){const x=((i*.19+t*.01)%1.2-.1)*w,y=h*(.24+(i%3)*.04);c.beginPath();c.ellipse(x,y,w*.06,h*.03,0,0,7);c.ellipse(x+w*.03,y-h*.02,w*.04,h*.03,0,0,7);c.fill()}
+  // moléculas
+  for(const m of mol){const x=m.x*w,y=m.y*h,s=Math.min(w,h)/500;c.save();c.translate(x,y);c.rotate(Math.sin(m.a)*.4);
+    if(m.v>0){c.fillStyle=`rgba(255,90,60,${m.v*.5})`;c.beginPath();c.arc(0,0,16*s,0,7);c.fill()}
+    c.fillStyle='#e63946';c.beginPath();c.arc(-9*s,0,4.5*s,0,7);c.arc(9*s,0,4.5*s,0,7);c.fill();c.fillStyle='#333';c.beginPath();c.arc(0,0,5.5*s,0,7);c.fill();c.restore();hits.push({x,y,t:'<b>Molécula de CO₂</b><br>Um carbono e dois oxigênios. Deixa a luz do Sol passar, mas absorve o calor infravermelho e o reemite.'})}
+  // fótons
+  c.lineCap='round';for(const p of ph){const x=p.x*w,y=p.y*h;c.strokeStyle=p.k==='sol'?'#ffd23f':'#ff4d3d';c.lineWidth=2.5;c.beginPath();
+    const L=14,n=Math.hypot(p.vx,p.vy)||1,dx=-p.vx/n*L,dy=-p.vy/n*L;if(p.k==='sol'){c.moveTo(x,y);c.lineTo(x+dx,y+dy)}else{for(let i=0;i<=8;i++){const q=i/8;c.lineTo(x+dx*q+Math.sin(q*12)*3*(-dy/L),y+dy*q+Math.sin(q*12)*3*(dx/L))}}c.stroke();
+    if(hits.length<400)hits.push({x,y,t:p.k==='sol'?'<b>Luz do Sol</b><br>Luz visível: passa pela atmosfera e aquece o chão.':'<b>Calor (infravermelho)</b><br>Emitido pelo chão quente. Pode escapar para o espaço ou ser absorvido pelos gases.'})}
+  // chão
+  const gy=h*.84;const warm=Math.max(0,Math.min(1,(T-8)/14));g=c.createLinearGradient(0,gy,0,h);g.addColorStop(0,`rgb(${90+warm*80},${140-warm*40},${70-warm*30})`);g.addColorStop(1,'#3b2a1a');c.fillStyle=g;c.beginPath();c.moveTo(0,gy);for(let i=0;i<=20;i++)c.lineTo(w*i/20,gy-Math.sin(i*1.3)*4);c.lineTo(w,h);c.lineTo(0,h);c.fill();
+  // termômetro
+  const tx=w*.93,ty=h*.12,th=h*.6,k=Math.max(0,Math.min(1,(T+5)/35));c.fillStyle='#fff';c.beginPath();c.roundRect(tx-8,ty,16,th,8);c.fill();c.fillStyle='#e63946';c.beginPath();c.roundRect(tx-4,ty+th*(1-k),8,th*k,4);c.fill();c.beginPath();c.arc(tx,ty+th+8,13,0,7);c.fill();
+  c.fillStyle='#fff';c.font='800 15px Nunito';c.textAlign='right';c.fillText(T.toFixed(1).replace('.',',')+' °C',tx-14,ty+th*(1-k)+5);
+  c.textAlign='left';c.font='800 13px Nunito';c.fillStyle='rgba(255,255,255,.8)';c.fillText('espaço',10,h*.16);c.fillText('atmosfera',10,h*.5)}
+function loop(n){const dt=Math.min(.1,(n-last)/1000);last=n;if(run)step(dt);draw();requestAnimationFrame(loop)}
+function size(){G=fit($('cv'),.58,280);chart()}
+new ResizeObserver(size).observe($('sc'));
+$('C').oninput=()=>{$('vC').textContent=$('C').value+' ppm'};$('N').oninput=()=>{$('vN').textContent=$('N').value+'%'};
+document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{$('C').value=b.dataset.c;$('C').oninput()});
+$('play').onclick=()=>{run=!run;$('play').textContent=run?'Pausar':'Continuar'};$('rst').onclick=()=>{hist=[];t=0;chart()};
+$('cv').onclick=e=>{const r=$('cv').getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let b=null,bd=24;for(const q of hits){const d=Math.hypot(q.x-x,q.y-y);if(d<bd){bd=d;b=q}}tip($('sc'),x,y,b?b.t:'')};
+requestAnimationFrame(loop);
+}
+</script>
+</template>
+<template id="t-vacina"><title>Cidade Vacinada</title>
+<style>:root{color-scheme:light;--bg:#f6f1e4;--card:#fffdf7;--ink:#1d2a26;--mut:#5b6a63;--line:#e2dac6;--soft:#efe8d6;--sun:#ffc23c;--coral:#f0603c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;margin:0;line-height:1.1}
+header{background:var(--hue);color:#fff;padding:12px 16px}
+header .in{max-width:1400px;margin:auto;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+header h1{font-size:clamp(26px,3.4vw,40px)}header p{margin:0;opacity:.88;flex:1 1 220px;font-size:15px}
+header button{background:rgba(255,255,255,.18);color:#fff}
+main{max-width:1400px;margin:auto;padding:14px 16px 40px;display:grid;gap:16px}
+@media(min-width:1050px){main{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr)}}
+.stage,.side{display:grid;gap:14px;align-content:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px}
+.sc{position:relative;border-radius:18px;overflow:hidden;background:#dfeef0}
+.sc canvas{display:block;width:100%}
+#ch{display:block;width:100%;height:240px}
+h2.t{font-size:21px;margin-bottom:10px}
+button{font:inherit;font-weight:800;border:0;border-radius:12px;min-height:44px;padding:8px 14px;cursor:pointer;background:var(--soft);color:var(--ink)}
+button.pri{background:var(--hue);color:#fff}
+button.on{background:var(--hue);color:#fff}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.sl{display:grid;gap:2px;margin-bottom:10px}
+.sl span{display:flex;justify-content:space-between;font-weight:800;font-size:15px}.sl span b{color:var(--hue)}
+input[type=range]{width:100%;height:32px;accent-color:var(--hue)}
+select{font:inherit;font-size:16px;min-height:44px;border-radius:12px;border:0;background:var(--soft);padding:6px 10px;color:var(--ink)}
+.seg{display:inline-flex;flex-wrap:wrap;gap:3px;background:var(--soft);border-radius:12px;padding:3px}
+.seg button{background:transparent;min-height:38px;padding:5px 12px}.seg button.on{background:var(--hue);color:#fff}
+.big{font-family:Fredoka,sans-serif;font-size:clamp(26px,3vw,36px);color:var(--hue);line-height:1}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.stats div{background:var(--soft);border-radius:14px;padding:10px 12px}.stats small{display:block;color:var(--mut);font-weight:800;font-size:13px}
+.tip{position:absolute;background:rgba(255,255,255,.96);border-radius:14px;padding:8px 12px;font-size:14px;line-height:1.35;box-shadow:0 8px 24px rgba(0,0,0,.22);pointer-events:none;max-width:240px;z-index:3}
+.tip b{font-family:Fredoka,sans-serif}
+details summary{cursor:pointer;font-family:Fredoka,sans-serif;font-size:19px;font-weight:600;min-height:32px}
+details ol{padding-left:20px;margin:8px 0 0}details li{margin-bottom:6px}
+.note{color:var(--mut);font-size:15px;margin:6px 0 0}
+:root{--hue:#1c7c54}
+.leg{display:flex;gap:12px;flex-wrap:wrap;font-weight:700;font-size:15px}.leg i{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:5px;vertical-align:-2px}</style>
+<header><div class="in"><h1>Cidade Vacinada</h1><p>Vacinas e imunidade coletiva: veja um vírus se espalhar pela cidade e descubra quantas pessoas precisam estar vacinadas para frear o surto</p><button id="fs">Tela cheia</button></div></header>
+<main>
+<section class="stage">
+  <div class="sc" id="sc" style="background:#eef4ef"><canvas id="cv" aria-label="Pessoas andando pela cidade, algumas infectadas e outras vacinadas"></canvas><div class="tip" hidden></div></div>
+  <div class="leg"><span><i style="background:#7a8b99"></i>Suscetível</span><span><i style="background:#e63946"></i>Infectada</span><span><i style="background:#2a9d8f"></i>Recuperada</span><span><i style="background:#fff;border:3px solid #1c7c54"></i>Vacinada</span></div>
+  <div class="stats"><div><small>Infectadas agora</small><span class="big" id="ni" style="color:#e63946">0</span></div><div><small>Já pegaram o vírus</small><span class="big" id="nt">0%</span></div><div><small>Pico de infectadas</small><span class="big" id="np">0</span></div><div><small>Dia</small><span class="big" id="nd">0</span></div></div>
+  <div class="card"><canvas id="ch" aria-label="Gráfico de suscetíveis, infectados e recuperados"></canvas></div>
+</section>
+<aside class="side">
+  <div class="card"><h2 class="t">Cidade</h2>
+    <label class="sl"><span>Pessoas vacinadas <b id="vV">0%</b></span><input type="range" id="V" min="0" max="95" step="5" value="0"></label>
+    <label class="sl"><span>Eficácia da vacina <b id="vE">90%</b></span><input type="range" id="E" min="50" max="100" step="5" value="90"></label>
+    <label class="sl"><span>Facilidade de transmissão <b id="vT">média</b></span><input type="range" id="T" min="1" max="10" value="5"></label>
+    <div class="row"><button class="pri" id="go">Começar surto</button><button id="play">Pausar</button><span class="seg" id="spd"><button data-v="1" class="on">1×</button><button data-v="3">3×</button></span></div>
+  </div>
+  <div class="card"><h2 class="t">Entenda</h2><p class="note" style="margin:0">A vacina ensina o sistema imune a reconhecer o vírus antes da doença, produzindo anticorpos e células de memória. Uma pessoa vacinada quase não transmite. Quando muitas pessoas estão protegidas, o vírus não encontra a quem passar e o surto acaba cedo: é a imunidade coletiva, que protege também quem não pode tomar vacina. Toque numa pessoa para ver como ela está.</p></div>
+  <div class="card"><details><summary>Ideias para a aula</summary><ol>
+    <li>Rode com 0% de vacinados e anote o pico. Repita com 40% e 80%.</li>
+    <li>Ache a menor porcentagem de vacinados em que o surto morre logo no começo.</li>
+    <li>Aumente a transmissão. A porcentagem necessária muda? Relacione com o sarampo.</li>
+    <li>Por que, mesmo com vacina de 90% de eficácia, algumas pessoas vacinadas adoecem?</li>
+  </ol></details></div>
+</aside>
+</main>
+<script>const $=id=>document.getElementById(id);
+const DPR=Math.min(2,window.devicePixelRatio||1);
+function fit(cv,ratio,minH){const w=cv.getBoundingClientRect().width||cv.parentElement.clientWidth;const h=Math.max(minH||220,Math.min(w*ratio,innerHeight*.62));cv.style.height=h+'px';cv.width=w*DPR;cv.height=h*DPR;const c=cv.getContext('2d');c.setTransform(DPR,0,0,DPR,0,0);return{c,w,h}}
+function niceStep(x){const p=10**Math.floor(Math.log10(Math.max(1e-9,x)));const n=x/p;return (n<1.5?1:n<3?2:n<7?5:10)*p}
+function lineChart(cv,series,o){const r=cv.getBoundingClientRect();if(!r.width)return;cv.width=r.width*DPR;cv.height=r.height*DPR;const c=cv.getContext('2d');c.setTransform(DPR,0,0,DPR,0,0);
+ cv._a=[series,o];if(!cv._b){cv._b=1;cv.style.touchAction='pan-y';cv.addEventListener('pointermove',e=>{cv._hx=e.clientX-cv.getBoundingClientRect().left;lineChart(cv,...cv._a)});cv.addEventListener('pointerleave',()=>{cv._hx=null;lineChart(cv,...cv._a)})}
+ const w=r.width,h=r.height,L=52,R=w<520?Math.min(o.right||110,80):(o.right||110),T=14,B=36,pw=w-L-R,ph=h-T-B;
+ let xmax=o.xmin||10,ymax=o.ymax||1;for(const s of series)for(const p of s.data){if(p[0]>xmax)xmax=p[0];if(!o.ymax&&p[1]*1.12>ymax)ymax=p[1]*1.12}
+ const xmin=Math.max(0,xmax-(o.window||1e9));const X=v=>L+(v-xmin)/(xmax-xmin||1)*pw,Y=v=>T+ph-v/ymax*ph;
+ c.font='600 13px Nunito';c.fillStyle='#1d2a26';c.textAlign='right';
+ const ys=niceStep(ymax/4);for(let v=0;v<=ymax+1e-9;v+=ys){c.strokeStyle='rgba(0,0,0,.07)';c.beginPath();c.moveTo(L,Y(v));c.lineTo(L+pw,Y(v));c.stroke();c.fillText(+v.toFixed(2),L-8,Y(v)+4)}
+ c.textAlign='center';const xs=niceStep((xmax-xmin)/6);for(let v=Math.ceil(xmin/xs)*xs;v<=xmax;v+=xs)c.fillText(Math.round(v),X(v),h-18);
+ c.fillStyle='#5b6a63';c.fillText(o.xlab||'tempo',L+pw/2,h-2);c.save();c.translate(13,T+ph/2);c.rotate(-Math.PI/2);c.fillText(o.ylab||'',0,0);c.restore();
+ const labs=[],vis=[];
+ for(const s of series){const d=s.data.filter(p=>p[0]>=xmin);vis.push(d);if(d.length<2)continue;
+  const path=()=>{c.beginPath();c.moveTo(X(d[0][0]),Y(d[0][1]));for(let i=1;i<d.length;i++){const a=d[i-1],b=d[i],mx=(X(a[0])+X(b[0]))/2;c.quadraticCurveTo(X(a[0]),Y(a[1]),mx,(Y(a[1])+Y(b[1]))/2)}c.lineTo(X(d[d.length-1][0]),Y(d[d.length-1][1]))};
+  path();c.lineTo(X(d[d.length-1][0]),T+ph);c.lineTo(X(d[0][0]),T+ph);c.closePath();const g=c.createLinearGradient(0,T,0,T+ph);g.addColorStop(0,s.color+'40');g.addColorStop(1,s.color+'05');c.fillStyle=g;c.fill();
+  path();c.strokeStyle=s.color;c.lineWidth=s.w||3;c.lineJoin='round';c.lineCap='round';c.stroke();
+  const lp=d[d.length-1];c.fillStyle=s.color;c.beginPath();c.arc(X(lp[0]),Y(lp[1]),4.5,0,7);c.fill();labs.push({y:Y(lp[1]),x:X(lp[0]),s,v:lp[1]})}
+ labs.sort((a,b)=>a.y-b.y);for(let i=1;i<labs.length;i++)if(labs[i].y-labs[i-1].y<17)labs[i].y=labs[i-1].y+17;
+ c.textAlign='left';c.font='800 14px Nunito';for(const l of labs){c.fillStyle=l.s.color;c.fillText(l.s.name+' '+(o.fmt?o.fmt(l.v):Math.round(l.v)),l.x+8,Math.min(T+ph,l.y+5))}
+ const hx=cv._hx;if(hx!=null&&hx>=L&&hx<=L+pw){const xv=xmin+(hx-L)/pw*(xmax-xmin);const rows=[];let px=null;
+  series.forEach((s,k)=>{const d=vis[k];if(!d.length)return;let b=d[0];for(const p of d)if(Math.abs(p[0]-xv)<Math.abs(b[0]-xv))b=p;px=X(b[0]);c.fillStyle=s.color;c.beginPath();c.arc(X(b[0]),Y(b[1]),5,0,7);c.fill();rows.push([s.color,s.name+': '+(o.fmt?o.fmt(b[1]):Math.round(b[1]*10)/10)]);rows.t=b[0]});
+  if(px!=null){c.strokeStyle='rgba(0,0,0,.4)';c.lineWidth=1;c.beginPath();c.moveTo(px,T);c.lineTo(px,T+ph);c.stroke();
+   const lines=[(o.xlab||'tempo')+': '+Math.round(rows.t*10)/10,...rows.map(r=>r[1])];c.font='700 13px Nunito';const bw=Math.max(...lines.map(t=>c.measureText(t).width))+20,bh=lines.length*18+10;let bx=px+12;if(bx+bw>w-4)bx=px-12-bw;
+   c.fillStyle='rgba(20,30,28,.9)';c.beginPath();c.roundRect(bx,T+4,bw,bh,10);c.fill();c.fillStyle='#fff';lines.forEach((t,i)=>c.fillText(t,bx+10,T+22+i*18))}}}
+function tip(sc,x,y,html){const t=sc.querySelector('.tip');if(!html){t.hidden=true;return}t.innerHTML=html;t.hidden=false;const W=sc.clientWidth;t.style.left=Math.min(W-t.offsetWidth-6,Math.max(6,x-t.offsetWidth/2))+'px';t.style.top=Math.max(6,y-t.offsetHeight-14)+'px'}
+$('fs')&&($('fs').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch(e){$('fs').textContent='Tela cheia indisponível'}});
+
+{
+const N=320,DUR=12;let P=[],t=0,hist=[],run=true,spd=1,G,last=performance.now(),peak=0,started=false,sel=null;
+function setup(){P=[];t=0;hist=[];peak=0;started=false;const v=+$('V').value/100;
+  for(let i=0;i<N;i++){const a=Math.random()*7;P.push({x:Math.random(),y:Math.random(),vx:Math.cos(a)*.03,vy:Math.sin(a)*.03,s:'S',vac:Math.random()<v,inf:0})}chart();stats()}
+function start(){setup();started=true;let k=0;for(const p of P){if(!p.vac&&k<3){p.s='I';p.inf=0;k++}}}
+function step(dt){t+=dt;const r=.022,beta=+$('T').value*.11,ef=+$('E').value/100;
+  const grid=new Map(),key=(x,y)=>Math.floor(x/r)+','+Math.floor(y/r);
+  for(const p of P){p.x+=p.vx*dt;p.y+=p.vy*dt;if(p.x<0||p.x>1)p.vx*=-1;if(p.y<0||p.y>1)p.vy*=-1;p.x=Math.min(1,Math.max(0,p.x));p.y=Math.min(1,Math.max(0,p.y));
+    if(Math.random()<dt*.3){const a=Math.random()*7;p.vx=Math.cos(a)*.03;p.vy=Math.sin(a)*.03}
+    const k=key(p.x,p.y);(grid.get(k)||grid.set(k,[]).get(k)).push(p)}
+  for(const p of P){if(p.s!=='I')continue;p.inf+=dt;if(p.inf>DUR){p.s='R';continue}
+    const gx=Math.floor(p.x/r),gy=Math.floor(p.y/r);for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++){const L=grid.get((gx+i)+','+(gy+j));if(!L)continue;
+      for(const q of L){if(q.s!=='S'||Math.hypot(q.x-p.x,q.y-p.y)>r)continue;let pr=beta*dt;if(q.vac)pr*=1-ef;if(Math.random()<pr){q.s='I';q.inf=0}}}}
+  const ni=P.filter(p=>p.s==='I').length;peak=Math.max(peak,ni);
+  if(!hist.length||t-hist[hist.length-1].t>=.25){const s=P.filter(p=>p.s==='S').length,rr=P.filter(p=>p.s==='R').length;hist.push({t,s,i:ni,r:rr});chart()}
+  stats()}
+function stats(){const ni=P.filter(p=>p.s==='I').length,tot=P.filter(p=>p.s!=='S').length;$('ni').textContent=ni;$('nt').textContent=Math.round(tot/N*100)+'%';$('np').textContent=peak;$('nd').textContent=Math.floor(t)}
+function chart(){const d=k=>hist.map(p=>[p.t,p[k]/N*100]);lineChart($('ch'),[{name:'suscetíveis',color:'#7a8b99',data:d('s'),w:2.5},{name:'infectadas',color:'#e63946',data:d('i')},{name:'recuperadas',color:'#2a9d8f',data:d('r'),w:2.5}],{ymax:100,xlab:'dias',ylab:'% da população',right:130,xmin:60,fmt:v=>Math.round(v)+'%'})}
+function draw(){if(!G)return;const{c,w,h}=G;c.clearRect(0,0,w,h);
+  c.fillStyle='#dfe9e1';c.fillRect(0,0,w,h);c.strokeStyle='#ffffff';c.lineWidth=Math.max(8,w*.02);
+  for(const f of[.33,.66]){c.beginPath();c.moveTo(w*f,0);c.lineTo(w*f,h);c.moveTo(0,h*f);c.lineTo(w,h*f);c.stroke()}
+  c.fillStyle='#c9d8cc';for(let i=0;i<9;i++){const bx=(i%3)*w/3+w*.05,by=Math.floor(i/3)*h/3+h*.06;c.beginPath();c.roundRect(bx,by,w*.08,h*.08,6);c.fill()}
+  const rr=Math.max(3.5,Math.min(w,h)/95);
+  for(const p of P){const x=6+p.x*(w-12),y=6+p.y*(h-12);c.fillStyle=p.s==='S'?'#7a8b99':p.s==='I'?'#e63946':'#2a9d8f';
+    if(p.s==='I'){c.fillStyle='rgba(230,57,70,.18)';c.beginPath();c.arc(x,y,rr*3,0,7);c.fill();c.fillStyle='#e63946'}
+    c.beginPath();c.arc(x,y,rr,0,7);c.fill();if(p.vac){c.strokeStyle='#1c7c54';c.lineWidth=2.2;c.stroke()}
+    if(p===sel){c.strokeStyle='#ffc23c';c.lineWidth=3;c.beginPath();c.arc(x,y,rr+6,0,7);c.stroke();tip($('sc'),x,y-rr,`<b>${p.s==='S'?'Suscetível':p.s==='I'?'Infectada':'Recuperada'}</b>${p.vac?' · vacinada':''}<br>${p.s==='I'?'Pode transmitir por mais '+Math.max(0,Math.ceil(DUR-p.inf))+' dias.':p.s==='R'?'Já tem anticorpos contra o vírus.':p.vac?'O sistema imune já conhece o vírus.':'Ainda pode pegar o vírus.'}`)}}
+  if(!started){c.fillStyle='rgba(20,40,30,.75)';c.beginPath();c.roundRect(w/2-150,h/2-28,300,56,14);c.fill();c.fillStyle='#fff';c.font='800 17px Nunito';c.textAlign='center';c.fillText('Escolha a vacinação e toque em',w/2,h/2-4);c.fillText('"Começar surto"',w/2,h/2+18)}}
+function loop(n){const dt=Math.min(.1,(n-last)/1000);last=n;if(run&&started)for(let i=0;i<spd;i++)step(dt);draw();requestAnimationFrame(loop)}
+function size(){G=fit($('cv'),.6,280);chart()}
+new ResizeObserver(size).observe($('sc'));
+$('V').oninput=()=>{$('vV').textContent=$('V').value+'%';if(!started)setup()};$('E').oninput=()=>{$('vE').textContent=$('E').value+'%'};
+$('T').oninput=()=>{const v=+$('T').value;$('vT').textContent=v<4?'baixa':v<7?'média':'alta (como o sarampo)'};
+$('go').onclick=()=>{start();$('go').textContent='Recomeçar surto'};
+$('play').onclick=()=>{run=!run;$('play').textContent=run?'Pausar':'Continuar'};
+$('spd').onclick=e=>{const b=e.target.closest('button');if(!b)return;spd=+b.dataset.v;for(const x of $('spd').children)x.classList.toggle('on',x===b)};
+$('cv').onclick=e=>{const r=$('cv').getBoundingClientRect(),{w,h}=G,x=e.clientX-r.left,y=e.clientY-r.top;let b=null,bd=16;for(const p of P){const d=Math.hypot(6+p.x*(w-12)-x,6+p.y*(h-12)-y);if(d<bd){bd=d;b=p}}sel=b;if(!b)tip($('sc'),0,0,'')};
+setup();requestAnimationFrame(loop);
+}
+</script>
+</template>
 
 <script>
 {
@@ -1093,7 +1680,11 @@ const FIXOS=[
  ['foto','Folha ao Sol','Fotossíntese','Luz, gás carbônico, temperatura e cor da luz mudando as bolhas de oxigênio.','#2f8f45'],
  ['mendel','Jardim de Mendel','Genética','Cruzamentos de ervilhas, quadro de Punnett e proporção observada contra a esperada.','#7a3fb0'],
  ['cadeia','Campo em Equilíbrio','Ecologia','Capim, gafanhotos e sapos: ciclos de população, seca, queimada e predadores.','#b8620f'],
- ['osmose','Célula na Solução','Citologia','Hemácia e célula vegetal em soluções diferentes: hemólise, turgor e plasmólise.','#1f6fb2']];
+ ['osmose','Célula na Solução','Citologia','Hemácia e célula vegetal em soluções diferentes: hemólise, turgor e plasmólise.','#1f6fb2'],
+ ['mitose','Divisão em Ação','Citologia','Mitose fase a fase: cromossomos, fuso, citocinese e gráfico do DNA.','#c2366b'],
+ ['coracao','Coração em Movimento','Corpo humano','Batimentos, débito cardíaco, idade e condicionamento no exercício.','#c0263a'],
+ ['estufa','Planeta Estufa','Clima','Luz do Sol, calor e gás carbônico mudando a temperatura do planeta.','#d9480f'],
+ ['vacina','Cidade Vacinada','Saúde','Um vírus na cidade: vacinação, eficácia e imunidade coletiva.','#1c7c54']];
 $('grid').innerHTML=FIXOS.map(([id,t,e,r,c])=>`<button class="sim" data-id="${id}"><div class="cover" style="--c:${c}"><span class="tag">${e}</span><h3>${t}</h3></div><p>${r}</p></button>`).join('');
 const FONT='<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">';
 function open(id){const f=FIXOS.find(x=>x[0]===id);$('pt').textContent=f[1];$('fr').srcdoc='<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'+FONT+$('t-'+id).innerHTML+'</html>';$('player').classList.add('on')}
