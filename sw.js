@@ -1,7 +1,7 @@
 // Service worker do BC Biologia e Ciências 2027 e do Vistos no Caderno
 // Páginas do app: rede primeiro (sempre pega a versão nova), cache quando estiver sem internet.
 // Bibliotecas (CDN) e fontes: cache primeiro, para funcionar em sala sem internet.
-const CACHE = 'bc-app-v26';
+const CACHE = 'bc-app-v27';
 const LIBS = 'bc-libs-v1';
 const CORE = ['./', './index.html', './vistos-no-caderno.html', './simuladores.html', './widget.html', './manifest-hoje.json', './manifest.json', './icon-192.png', './icon-512.png'];
 const LIB_URLS = [
@@ -12,7 +12,8 @@ const LIB_URLS = [
   'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js',
   'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js',
   'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js',
-  'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'
+  'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js',
+  'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js'
 ];
 const LIB_HOSTS = ['cdn.jsdelivr.net', 'cdnjs.cloudflare.com', 'fonts.googleapis.com', 'fonts.gstatic.com'];
 

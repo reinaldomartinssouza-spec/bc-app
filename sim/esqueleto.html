@@ -1,0 +1,424 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet"><script>(function(){var q=new URLSearchParams(location.search),a=q.get('ate')||'',k=q.get('k')||'',id='esqueleto';
+function key(d){var h=2166136261,s=id+'|'+d+'|bc-lab-2027';for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0}return h.toString(36)}
+var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(a),msg=null;
+if(!m||key(a)!==k)msg='Este link está incompleto ou foi alterado. Peça o link de novo ao professor.';
+else if(new Date()>new Date(+m[1],+m[2]-1,+m[3],23,59,59))msg='Este link expirou em '+m[3]+'/'+m[2]+'/'+m[1]+'. Peça um novo link ao professor.';
+if(msg){document.write('<div style="font:18px/1.5 Nunito,system-ui,sans-serif;max-width:520px;margin:15vh auto;padding:24px;text-align:center;color:#1d2a26"><div style="font-size:48px">⏳</div><h1 style="font-family:Fredoka,sans-serif;font-size:28px;margin:8px 0">Link indisponível</h1><p>'+msg+'</p></div><plaintext style="display:none">')}})()</script><title>Esqueleto Humano 3D</title>
+<style>:root{color-scheme:light;--bg:#f6f1e4;--card:#fffdf7;--ink:#1d2a26;--mut:#5b6a63;--line:#e2dac6;--soft:#efe8d6;--sun:#ffc23c;--coral:#f0603c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;margin:0;line-height:1.1}
+header{background:var(--hue);color:#fff;padding:12px 16px}
+header .in{max-width:1400px;margin:auto;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+header h1{font-size:clamp(26px,3.4vw,40px)}header p{margin:0;opacity:.88;flex:1 1 220px;font-size:15px}
+header button{background:rgba(255,255,255,.18);color:#fff}
+main{max-width:1400px;margin:auto;padding:14px 16px 40px;display:grid;gap:16px}
+@media(min-width:1050px){main{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr)}}
+.stage,.side{display:grid;gap:14px;align-content:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px}
+.sc{position:relative;border-radius:18px;overflow:hidden;background:#dfeef0}
+.sc canvas{display:block;width:100%}
+#ch{display:block;width:100%;height:240px}
+h2.t{font-size:21px;margin-bottom:10px}
+button{font:inherit;font-weight:800;border:0;border-radius:12px;min-height:44px;padding:8px 14px;cursor:pointer;background:var(--soft);color:var(--ink)}
+button.pri{background:var(--hue);color:#fff}
+button.on{background:var(--hue);color:#fff}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.sl{display:grid;gap:2px;margin-bottom:10px}
+.sl span{display:flex;justify-content:space-between;font-weight:800;font-size:15px}.sl span b{color:var(--hue)}
+input[type=range]{width:100%;height:32px;accent-color:var(--hue)}
+select{font:inherit;font-size:16px;min-height:44px;border-radius:12px;border:0;background:var(--soft);padding:6px 10px;color:var(--ink)}
+.seg{display:inline-flex;flex-wrap:wrap;gap:3px;background:var(--soft);border-radius:12px;padding:3px}
+.seg button{background:transparent;min-height:38px;padding:5px 12px}.seg button.on{background:var(--hue);color:#fff}
+.big{font-family:Fredoka,sans-serif;font-size:clamp(26px,3vw,36px);color:var(--hue);line-height:1}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.stats div{background:var(--soft);border-radius:14px;padding:10px 12px}.stats small{display:block;color:var(--mut);font-weight:800;font-size:13px}
+.tip{position:absolute;background:rgba(255,255,255,.96);border-radius:14px;padding:8px 12px;font-size:14px;line-height:1.35;box-shadow:0 8px 24px rgba(0,0,0,.22);pointer-events:none;max-width:240px;z-index:3}
+.tip b{font-family:Fredoka,sans-serif}
+details summary{cursor:pointer;font-family:Fredoka,sans-serif;font-size:19px;font-weight:600;min-height:32px}
+details ol{padding-left:20px;margin:8px 0 0}details li{margin-bottom:6px}
+.note{color:var(--mut);font-size:15px;margin:6px 0 0}
+:root{--hue:#8a5a14}
+.pick{font-family:Fredoka,sans-serif;font-size:26px;color:var(--hue);line-height:1.1}
+.leg{display:flex;gap:14px;flex-wrap:wrap;font-weight:800;font-size:15px}.leg i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:6px;vertical-align:-2px}</style>
+<header><div class="in"><h1>Esqueleto Humano 3D</h1><p>Gire o esqueleto, toque nos ossos para ver os nomes e descubra o esqueleto axial e o apendicular</p><button id="fs">Tela cheia</button></div></header>
+<main>
+<section class="stage">
+  <div class="sc" id="sc" style="background:#1d1a16"><canvas id="cv" aria-label="Esqueleto humano"></canvas><div class="tip" hidden></div></div>
+  <div class="stats"><div><small>Osso escolhido</small><span class="pick" id="sel">Toque em um osso</span></div><div><small>Ossos que você já tocou</small><span class="big" id="vis">0</span></div><div><small>Encontre o osso</small><span class="big" id="pts">0 de 0</span></div></div>
+</section>
+<aside class="side">
+  <div class="card"><h2 class="t">Divisões do esqueleto</h2>
+    <div class="seg" id="div"><button data-v="todos" class="on">Todo</button><button data-v="axial">Axial</button><button data-v="apendicular">Apendicular</button></div>
+    <div class="leg" style="margin-top:10px"><span><i style="background:#e0a63a"></i>Axial: crânio, coluna, costelas e esterno</span><span><i style="background:#3aa3a0"></i>Apendicular: cinturas e membros</span></div>
+  </div>
+  <div class="card"><h2 class="t">Ver de perto</h2>
+    <div class="seg" id="reg"><button data-v="todo" class="on">Corpo todo</button><button data-v="cabeca">Cabeça</button><button data-v="tronco">Tronco</button><button data-v="superior">Braço e mão</button><button data-v="inferior">Perna e pé</button></div>
+    <div class="row" style="margin-top:10px"><button id="lab" class="on">Nomes na tela</button><button id="cor">Cores das divisões</button></div>
+  </div>
+  <div class="card"><h2 class="t">Encontre o osso</h2>
+    <p class="note" style="margin:0 0 8px">Aparece o nome de um osso. Toque nele no modelo.</p>
+    <div class="row"><button class="pri" id="qz">Começar</button><span id="qq" style="font-weight:800"></span></div>
+  </div>
+  <div class="card"><h2 class="t">Entenda</h2><p class="note" style="margin:0">O esqueleto de um adulto tem 206 ossos. Ele sustenta o corpo, protege órgãos (o crânio protege o encéfalo, as costelas protegem coração e pulmões), permite o movimento junto com os músculos e produz células do sangue na medula óssea vermelha. O <b>esqueleto axial</b> forma o eixo do corpo: crânio, coluna vertebral, costelas e esterno (80 ossos). O <b>esqueleto apendicular</b> são os membros e as cinturas que os prendem ao eixo: cintura escapular (clavículas e escápulas), cintura pélvica (ossos do quadril), braços e pernas (126 ossos).</p></div>
+  <div class="card"><details><summary>Ideias para a aula</summary><ol>
+    <li>Compare o braço e a perna: que ossos se correspondem (úmero e fêmur, rádio/ulna e tíbia/fíbula)?</li>
+    <li>Por que o crânio é formado por ossos soldados e a mandíbula é solta?</li>
+    <li>Conte as costelas verdadeiras, falsas e flutuantes. O que as diferencia?</li>
+    <li>Onde estão os maiores e os menores ossos que você encontrou?</li>
+    <li>Toque nos ossos do seu próprio corpo enquanto encontra no modelo.</li>
+  </ol></details></div>
+</aside>
+</main>
+<script>const $=id=>document.getElementById(id);
+const DPR=Math.min(2,window.devicePixelRatio||1);
+function fit(cv,ratio,minH){const w=cv.getBoundingClientRect().width||cv.parentElement.clientWidth;const h=Math.max(minH||220,Math.min(w*ratio,innerHeight*.62));cv.style.height=h+'px';cv.width=w*DPR;cv.height=h*DPR;const c=cv.getContext('2d');c.setTransform(DPR,0,0,DPR,0,0);return{c,w,h}}
+function niceStep(x){const p=10**Math.floor(Math.log10(Math.max(1e-9,x)));const n=x/p;return (n<1.5?1:n<3?2:n<7?5:10)*p}
+function lineChart(cv,series,o){const r=cv.getBoundingClientRect();if(!r.width)return;cv.width=r.width*DPR;cv.height=r.height*DPR;const c=cv.getContext('2d');c.setTransform(DPR,0,0,DPR,0,0);
+ cv._a=[series,o];if(!cv._b){cv._b=1;cv.style.touchAction='pan-y';cv.addEventListener('pointermove',e=>{cv._hx=e.clientX-cv.getBoundingClientRect().left;lineChart(cv,...cv._a)});cv.addEventListener('pointerleave',()=>{cv._hx=null;lineChart(cv,...cv._a)})}
+ const w=r.width,h=r.height,L=52,R=w<520?Math.min(o.right||110,80):(o.right||110),T=14,B=36,pw=w-L-R,ph=h-T-B;
+ let xmax=o.xmin||10,ymax=o.ymax||1;for(const s of series)for(const p of s.data){if(p[0]>xmax)xmax=p[0];if(!o.ymax&&p[1]*1.12>ymax)ymax=p[1]*1.12}
+ const xmin=Math.max(0,xmax-(o.window||1e9));const X=v=>L+(v-xmin)/(xmax-xmin||1)*pw,Y=v=>T+ph-v/ymax*ph;
+ c.font='600 13px Nunito';c.fillStyle='#1d2a26';c.textAlign='right';
+ const ys=niceStep(ymax/4);for(let v=0;v<=ymax+1e-9;v+=ys){c.strokeStyle='rgba(0,0,0,.07)';c.beginPath();c.moveTo(L,Y(v));c.lineTo(L+pw,Y(v));c.stroke();c.fillText(+v.toFixed(2),L-8,Y(v)+4)}
+ c.textAlign='center';const xs=niceStep((xmax-xmin)/6);for(let v=Math.ceil(xmin/xs)*xs;v<=xmax;v+=xs)c.fillText(Math.round(v),X(v),h-18);
+ c.fillStyle='#5b6a63';c.fillText(o.xlab||'tempo',L+pw/2,h-2);c.save();c.translate(13,T+ph/2);c.rotate(-Math.PI/2);c.fillText(o.ylab||'',0,0);c.restore();
+ const labs=[],vis=[];
+ for(const s of series){const d=s.data.filter(p=>p[0]>=xmin);vis.push(d);if(d.length<2)continue;
+  const path=()=>{c.beginPath();c.moveTo(X(d[0][0]),Y(d[0][1]));for(let i=1;i<d.length;i++){const a=d[i-1],b=d[i],mx=(X(a[0])+X(b[0]))/2;c.quadraticCurveTo(X(a[0]),Y(a[1]),mx,(Y(a[1])+Y(b[1]))/2)}c.lineTo(X(d[d.length-1][0]),Y(d[d.length-1][1]))};
+  path();c.lineTo(X(d[d.length-1][0]),T+ph);c.lineTo(X(d[0][0]),T+ph);c.closePath();const g=c.createLinearGradient(0,T,0,T+ph);g.addColorStop(0,s.color+'40');g.addColorStop(1,s.color+'05');c.fillStyle=g;c.fill();
+  path();c.strokeStyle=s.color;c.lineWidth=s.w||3;c.lineJoin='round';c.lineCap='round';c.stroke();
+  const lp=d[d.length-1];c.fillStyle=s.color;c.beginPath();c.arc(X(lp[0]),Y(lp[1]),4.5,0,7);c.fill();labs.push({y:Y(lp[1]),x:X(lp[0]),s,v:lp[1]})}
+ labs.sort((a,b)=>a.y-b.y);for(let i=1;i<labs.length;i++)if(labs[i].y-labs[i-1].y<17)labs[i].y=labs[i-1].y+17;
+ c.textAlign='left';c.font='800 14px Nunito';for(const l of labs){c.fillStyle=l.s.color;c.fillText(l.s.name+' '+(o.fmt?o.fmt(l.v):Math.round(l.v)),l.x+8,Math.min(T+ph,l.y+5))}
+ const hx=cv._hx;if(hx!=null&&hx>=L&&hx<=L+pw){const xv=xmin+(hx-L)/pw*(xmax-xmin);const rows=[];let px=null;
+  series.forEach((s,k)=>{const d=vis[k];if(!d.length)return;let b=d[0];for(const p of d)if(Math.abs(p[0]-xv)<Math.abs(b[0]-xv))b=p;px=X(b[0]);c.fillStyle=s.color;c.beginPath();c.arc(X(b[0]),Y(b[1]),5,0,7);c.fill();rows.push([s.color,s.name+': '+(o.fmt?o.fmt(b[1]):Math.round(b[1]*10)/10)]);rows.t=b[0]});
+  if(px!=null){c.strokeStyle='rgba(0,0,0,.4)';c.lineWidth=1;c.beginPath();c.moveTo(px,T);c.lineTo(px,T+ph);c.stroke();
+   const lines=[(o.xlab||'tempo')+': '+Math.round(rows.t*10)/10,...rows.map(r=>r[1])];c.font='700 13px Nunito';const bw=Math.max(...lines.map(t=>c.measureText(t).width))+20,bh=lines.length*18+10;let bx=px+12;if(bx+bw>w-4)bx=px-12-bw;
+   c.fillStyle='rgba(20,30,28,.9)';c.beginPath();c.roundRect(bx,T+4,bw,bh,10);c.fill();c.fillStyle='#fff';lines.forEach((t,i)=>c.fillText(t,bx+10,T+22+i*18))}}}
+function tip(sc,x,y,html){const t=sc.querySelector('.tip');if(!html){t.hidden=true;return}t.innerHTML=html;t.hidden=false;const W=sc.clientWidth;t.style.left=Math.min(W-t.offsetWidth-6,Math.max(6,x-t.offsetWidth/2))+'px';t.style.top=Math.max(6,y-t.offsetHeight-14)+'px'}
+$('fs')&&($('fs').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch(e){$('fs').textContent='Tela cheia indisponível'}});
+let _lvT=0,_lvData=null;
+function lvState(o,force){const n=performance.now();if(!force&&n-_lvT<300)return;_lvT=n;try{parent.postMessage({lv:'st',s:o},'*')}catch(e){}}
+function lvData(fn){_lvData=fn}
+addEventListener('message',e=>{const d=e.data;if(!d||d.lvCmd!=='data')return;let tab=null,img=null;try{tab=_lvData?_lvData():null}catch(x){}try{const c=document.getElementById('ch');if(c)img=c.toDataURL('image/png')}catch(x){}try{parent.postMessage({lv:'data',tab,img,title:document.title},'*')}catch(x){}});
+const nf=v=>typeof v==='number'?String(Math.round(v*100)/100).replace('.',','):v;
+
+/* ===== Vídeo (todos os simuladores) e 3D realista (Three.js do CDN; sem internet fica no 2D) ===== */
+const LV3D_SRC='https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js';
+const LVX={mode:'2d',gl:null,hud:null,rec:null,home:null};
+(function(){const sc=document.getElementById('sc');if(!sc)return;
+ const st=document.createElement('style');st.textContent=`
+.v3bar{position:absolute;right:8px;top:8px;z-index:4;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;max-width:70%}
+.v3bar button{min-height:40px;padding:6px 12px;background:rgba(255,255,255,.93);color:#1d2a26;box-shadow:0 2px 10px rgba(0,0,0,.2);font-size:15px}
+.v3bar button.rec{background:#c62828;color:#fff}
+.v3c{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+.v3c:active{cursor:grabbing}
+.v3hud{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.v3hint{position:absolute;left:10px;bottom:10px;z-index:2;font:700 13px Nunito,sans-serif;color:#fff;background:rgba(0,0,0,.5);padding:5px 10px;border-radius:10px;pointer-events:none;transition:opacity 1s}
+.v3zoom{position:absolute;right:8px;bottom:10px;z-index:4;display:grid;gap:6px}
+.v3zoom button{min-height:40px;width:44px;padding:0;font-size:22px;background:rgba(255,255,255,.93);box-shadow:0 2px 10px rgba(0,0,0,.2)}
+.v3msg{position:absolute;left:50%;top:10px;transform:translateX(-50%);z-index:5;background:rgba(20,30,28,.92);color:#fff;font:700 14px Nunito,sans-serif;padding:8px 14px;border-radius:12px;max-width:80%;text-align:center}
+.sc.is3d #cv{min-height:min(68vh,540px)}
+@media(max-width:560px){.v3bar{right:6px;top:6px;gap:4px}.v3bar button{min-height:36px;padding:4px 9px;font-size:13px}.v3zoom button{min-height:36px;width:40px}}
+.v3load{position:absolute;left:10px;top:10px;z-index:4;background:rgba(255,255,255,.93);font:700 13px Nunito,sans-serif;padding:6px 10px;border-radius:10px}`;
+ document.head.appendChild(st);
+ const bar=document.createElement('div');bar.className='v3bar';
+ bar.innerHTML='<button id="v3t" hidden>Ver em 2D</button><button id="v3h" hidden>Centralizar</button><button id="vrec" title="Grava a animação como vídeo">● Gravar vídeo</button>';
+ sc.appendChild(bar);
+ document.getElementById('vrec').onclick=()=>LVX.rec?recStop():recStart();
+})();
+function lvMsg(t,ms){const sc=$('sc');let m=sc.querySelector('.v3msg');if(!t){m&&m.remove();return}if(!m){m=document.createElement('div');m.className='v3msg';sc.appendChild(m)}m.textContent=t;clearTimeout(m._t);if(ms)m._t=setTimeout(()=>m.remove(),ms)}
+function recStart(){if(!window.MediaRecorder||!HTMLCanvasElement.prototype.captureStream){lvMsg('Este navegador não grava vídeo. Use o Chrome ou o Edge.',4000);return}
+ const sc=$('sc'),W=sc.clientWidth,H=sc.clientHeight,k=Math.min(2,1280/W,1280/H)||1;
+ const rc=document.createElement('canvas');rc.width=Math.round(W*k/2)*2;rc.height=Math.round(H*k/2)*2;const x=rc.getContext('2d');
+ const mime=['video/mp4;codecs=avc1.42E01E','video/mp4','video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'].find(m=>{try{return MediaRecorder.isTypeSupported(m)}catch(e){return false}});
+ let mr;try{mr=new MediaRecorder(rc.captureStream(30),mime?{mimeType:mime,videoBitsPerSecond:6e6}:{})}catch(e){lvMsg('Não foi possível gravar aqui.',4000);return}
+ const ch=[],bg=getComputedStyle(sc).backgroundColor,t0=performance.now();mr.ondataavailable=e=>e.data.size&&ch.push(e.data);
+ mr.onstop=()=>{const type=mr.mimeType||mime||'video/webm';lvSaveVideo(new Blob(ch,{type}),type.includes('mp4')?'mp4':'webm')};
+ const R={mr,raf:0};LVX.rec=R;const b=$('vrec');b.classList.add('rec');
+ const fr=()=>{R.raf=requestAnimationFrame(fr);x.fillStyle=bg;x.fillRect(0,0,rc.width,rc.height);
+  const src=LVX.mode==='3d'?[LVX.gl,LVX.hud]:[$('cv')];for(const c of src)if(c&&c.width)x.drawImage(c,0,0,rc.width,rc.height);
+  x.font=`800 ${Math.round(14*k)}px Nunito,sans-serif`;x.fillStyle='rgba(0,0,0,.45)';const tt=document.title;x.fillRect(0,rc.height-26*k,x.measureText(tt).width+20*k,26*k);x.fillStyle='#fff';x.fillText(tt,10*k,rc.height-8*k);
+  const s=(performance.now()-t0)/1000;b.textContent='■ Parar '+Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');if(s>120)recStop()};
+ fr();mr.start(500)}
+function recStop(){const R=LVX.rec;if(!R)return;LVX.rec=null;cancelAnimationFrame(R.raf);try{R.mr.stop()}catch(e){}const b=$('vrec');b.classList.remove('rec');b.textContent='● Gravar vídeo'}
+let _vidWait=null;
+function lvSaveVideo(blob,ext){const d=new Date(),p=n=>String(n).padStart(2,'0');
+ const name=(document.title||'simulador').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^\w]+/g,'-').toLowerCase()+'-'+d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+'-'+p(d.getHours())+p(d.getMinutes())+'.'+ext;
+ const local=()=>{try{const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),8000);lvMsg('Vídeo pronto: '+name,5000)}catch(e){lvMsg('Não foi possível salvar o vídeo aqui.',5000)}};
+ if(parent===window)return local();
+ lvMsg('Salvando o vídeo…');try{parent.postMessage({lv:'video',blob,name},'*')}catch(e){return local()}
+ clearTimeout(_vidWait);_vidWait=setTimeout(local,5000)}
+addEventListener('message',e=>{const d=e.data;if(!d||d.lvCmd!=='saved')return;clearTimeout(_vidWait);lvMsg(d.ok?'Vídeo salvo: '+d.name:'Não foi possível salvar o vídeo aqui.',5000)});
+
+/* ---- utilidades 3D ---- */
+function lvNoise(size,scale,oct,sx,sy){// textura de ruído (cinza) para relevo e rugosidade
+ const c=document.createElement('canvas');c.width=c.height=size;const x=c.getContext('2d'),im=x.createImageData(size,size);
+ const G=256,g=new Float32Array(G*G);for(let i=0;i<g.length;i++)g[i]=Math.random();
+ const v=(px,py)=>{const x0=Math.floor(px),y0=Math.floor(py),fx=px-x0,fy=py-y0,s=t=>t*t*(3-2*t),a=(i,j)=>g[((j&255)*G)+(i&255)];
+  return a(x0,y0)*(1-s(fx))*(1-s(fy))+a(x0+1,y0)*s(fx)*(1-s(fy))+a(x0,y0+1)*(1-s(fx))*s(fy)+a(x0+1,y0+1)*s(fx)*s(fy)};
+ for(let j=0;j<size;j++)for(let i=0;i<size;i++){let n=0,amp=.5,f=scale/size;for(let o=0;o<oct;o++){n+=amp*v(i*f*(sx||1)*(1<<o),j*f*(sy||1)*(1<<o));amp*=.5}
+  const q=(j*size+i)*4;im.data[q]=im.data[q+1]=im.data[q+2]=Math.max(0,Math.min(255,n*255));im.data[q+3]=255}
+ x.putImageData(im,0,0);return c}
+async function lv3d(o){const sc=$('sc');if(!sc)return null;
+ const ld=document.createElement('div');ld.className='v3load';ld.textContent='Carregando 3D…';sc.appendChild(ld);
+ let T;try{T=await import(LV3D_SRC)}catch(e){ld.textContent='Sem internet: mostrando em 2D';setTimeout(()=>ld.remove(),4000);return null}
+ const gl=document.createElement('canvas');gl.className='v3c';gl.setAttribute('role','img');gl.setAttribute('aria-label',($('cv').getAttribute('aria-label')||'Simulação')+', em 3D. Arraste para girar e use dois dedos para ampliar.');
+ let R;try{R=new T.WebGLRenderer({canvas:gl,antialias:true,preserveDrawingBuffer:true,powerPreference:'high-performance'})}catch(e){ld.textContent='3D indisponível neste aparelho';setTimeout(()=>ld.remove(),4000);return null}
+ ld.remove();const tipEl=sc.querySelector('.tip');sc.insertBefore(gl,tipEl);const hud=document.createElement('canvas');hud.className='v3hud';sc.insertBefore(hud,tipEl);
+ R.setPixelRatio(Math.min(2,devicePixelRatio||1));R.outputColorSpace=T.SRGBColorSpace;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=o.exposure||1;
+ const S=new T.Scene();S.background=new T.Color(o.bg||'#14232b');if(o.fog)S.fog=new T.FogExp2(o.bg,o.fog);
+ if(!o.noEnv){const e=new T.Scene(),bx=new T.BoxGeometry(1,1,1);const room=new T.Mesh(new T.BoxGeometry(12,12,12),new T.MeshBasicMaterial({color:o.envColor||'#5a6670',side:T.BackSide}));e.add(room);
+  const L=(p,s,i,c)=>{const m=new T.Mesh(bx,new T.MeshBasicMaterial({color:new T.Color(c||'#fff').multiplyScalar(i)}));m.position.set(...p);m.scale.set(...s);e.add(m)};
+  L([0,5.8,0],[7,.1,7],4);L([-5.8,1,1],[.1,4,6],2.4,'#ffe6cc');L([5.8,0,-1],[.1,3,4],1.6,'#cfe6ff');L([0,-1,5.8],[5,3,.1],1,'#ffffff');
+  const pm=new T.PMREMGenerator(R);S.environment=pm.fromScene(e,.03).texture;pm.dispose()}
+ S.add(new T.HemisphereLight(o.sky||'#eaf4ff',o.ground||'#40302c',o.hemi??.7));
+ const key=new T.DirectionalLight('#fff6ea',o.key??2.4);key.position.set(3,5,4);S.add(key);
+ const rim=new T.DirectionalLight('#a9d4ff',o.rim??1.3);rim.position.set(-4,2,-5);S.add(rim);
+ const cam=new T.PerspectiveCamera(o.fov||38,1,.05,300);
+ const V={th:o.th??.35,ph:o.ph??1.3,d:o.d??6,tg:new T.Vector3(...(o.tg||[0,0,0]))},H0={th:V.th,ph:V.ph,d:V.d,tg:V.tg.clone()};
+ const tex=(c,rep)=>{const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;if(rep)t.repeat.set(rep,rep);return t};
+ const C={T,S,cam,R,V,hud,tex,noise:(...a)=>tex(lvNoise(...a)),now:0,picks:[]};
+ const api=o.build(C)||{};
+ let W=1,Hh=1,DF=1,moved=false;const hx=hud.getContext('2d');
+ function size(){W=sc.clientWidth;Hh=sc.clientHeight;if(!W||!Hh)return;R.setSize(W,Hh,false);cam.aspect=W/Hh;cam.updateProjectionMatrix();DF=Math.max(1,1.3/(W/Hh))**.8;if(!moved)V.d=H0.d*DF;const dp=Math.min(2,devicePixelRatio||1);hud.width=W*dp;hud.height=Hh*dp;hx.setTransform(dp,0,0,dp,0,0)}
+ const ro3=new ResizeObserver(size);ro3.observe(sc);
+ const pv=new T.Vector3();
+ function proj(p){pv.copy(p).project(cam);return[(pv.x+1)/2*W,(1-pv.y)/2*Hh,pv.z<1]}
+ function label(x,y,t,ax,ay){hx.font='800 14px Nunito,sans-serif';const w=hx.measureText(t).width+16;let lx=ax??x,ly=ay??y-28;lx=Math.max(w/2+4,Math.min(W-w/2-4,lx));ly=Math.max(14,Math.min(Hh-14,ly));
+  hx.strokeStyle='rgba(255,255,255,.85)';hx.lineWidth=1.5;hx.beginPath();hx.moveTo(x,y);hx.lineTo(lx,ly);hx.stroke();hx.fillStyle='#fff';hx.beginPath();hx.arc(x,y,3,0,7);hx.fill();
+  hx.fillStyle='rgba(15,22,26,.82)';hx.beginPath();hx.roundRect(lx-w/2,ly-12,w,24,12);hx.fill();hx.fillStyle='#fff';hx.textAlign='center';hx.fillText(t,lx,ly+5)}
+ let last=performance.now(),idle=0;
+ function frame(n){requestAnimationFrame(frame);const dt=Math.min(.1,(n-last)/1000);last=n;if(LVX.mode!=='3d'||!W)return;C.now+=dt;idle+=dt;
+  if(o.spin&&idle>4&&!drag)V.th+=dt*o.spin;
+  if(api.update)api.update(dt,C.now);
+  V.ph=Math.max(.15,Math.min(Math.PI-.15,V.ph));V.d=Math.max(o.minD||1.5,Math.min(o.maxD||40,V.d));
+  cam.position.set(V.tg.x+V.d*Math.sin(V.ph)*Math.sin(V.th),V.tg.y+V.d*Math.cos(V.ph),V.tg.z+V.d*Math.sin(V.ph)*Math.cos(V.th));cam.lookAt(V.tg);
+  R.render(S,cam);hx.clearRect(0,0,W,Hh);
+  if(api.labels){const col={L:[],R:[]};for(const l of api.labels()){const[x,y,ok]=proj(l.p);if(!ok)continue;if(l.side){const sd=l.side==='auto'?(x<proj(V.tg)[0]?'L':'R'):l.side;col[sd].push([x,y,l.t])}else label(x,y,l.t,l.dx!=null?x+l.dx:null,l.dy!=null?y+l.dy:null)}
+   for(const sd of['L','R']){const a=col[sd].sort((p,q)=>p[1]-q[1]);let yy=-1e9;const gap=27;a.forEach(q=>{q[3]=Math.max(q[1],yy+gap);yy=q[3]});const over=yy-(Hh-16);if(over>0){a.forEach(q=>q[3]-=over);for(let i=1;i<a.length;i++)a[i][3]=Math.max(a[i][3],a[i-1][3]+gap)}
+    hx.font='800 14px Nunito,sans-serif';for(const q of a){const w=hx.measureText(q[2]).width+16;label(q[0],q[1],q[2],sd==='L'?Math.max(w/2+6,Math.min(q[0]-40,W*.2)):Math.min(W-w/2-6,Math.max(q[0]+40,W*.8)),q[3])}}}
+  if(api.hud)api.hud(hx,W,Hh)}
+ // controles: arrastar gira, pinça/roda amplia, toque mostra informação
+ const pts=new Map();let drag=false,down=null,pd=0;
+ gl.addEventListener('pointerdown',e=>{moved=true;gl.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);idle=0;if(pts.size===1)down=[e.clientX,e.clientY,performance.now()];drag=true;if(pts.size===2){const[a,b]=[...pts.values()];pd=Math.hypot(a[0]-b[0],a[1]-b[1])}});
+ gl.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;const p=pts.get(e.pointerId);const dx=e.clientX-p[0],dy=e.clientY-p[1];pts.set(e.pointerId,[e.clientX,e.clientY]);idle=0;
+  if(pts.size===1){V.th-=dx*.008;V.ph-=dy*.008}else if(pts.size===2){const[a,b]=[...pts.values()];const d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pd)V.d*=pd/d;pd=d;down=null}});
+ const up=e=>{pts.delete(e.pointerId);if(!pts.size)drag=false;if(down&&e.type==='pointerup'&&Math.hypot(e.clientX-down[0],e.clientY-down[1])<7&&performance.now()-down[2]<600)pick(e);down=null;pd=0};
+ gl.addEventListener('pointerup',up);gl.addEventListener('pointercancel',up);
+ gl.addEventListener('wheel',e=>{e.preventDefault();moved=true;idle=0;V.d*=Math.exp(e.deltaY*.0012)},{passive:false});
+ const rc=new T.Raycaster(),m2=new T.Vector2();
+ function pick(e){const r=gl.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;m2.set(x/r.width*2-1,-(y/r.height)*2+1);rc.setFromCamera(m2,cam);
+  const hit=rc.intersectObjects(C.picks,true).find(h=>{let q=h.object;while(q&&!q.userData.tip)q=q.parent;return q&&q.visible&&(h.tipOf=q)});
+  if(!hit)return tip(sc,0,0,'');const t=hit.tipOf.userData.tip;tip(sc,x,y,typeof t==='function'?t(hit):t)}
+ const zm=document.createElement('div');zm.className='v3zoom';zm.innerHTML='<button aria-label="Aproximar">+</button><button aria-label="Afastar">−</button>';sc.appendChild(zm);
+ zm.children[0].onclick=()=>{V.d*=.82;idle=0;moved=true};zm.children[1].onclick=()=>{V.d/=.82;idle=0;moved=true};
+ const hint=document.createElement('div');hint.className='v3hint';hint.textContent='Arraste para girar · pinça ou + − para ampliar · toque nas partes';sc.appendChild(hint);setTimeout(()=>hint.style.opacity=0,7000);setTimeout(()=>hint.remove(),8500);
+ LVX.gl=gl;LVX.hud=hud;
+ function setMode(m){LVX.mode=m;const on=m==='3d';gl.style.display=hud.style.display=zm.style.display=on?'':'none';$('cv').style.visibility=on?'hidden':'';sc.classList.toggle('is3d',on);$('v3t').textContent=on?'Ver em 2D':'Ver em 3D';$('v3h').hidden=!on;tip(sc,0,0,'')}
+ $('v3t').hidden=false;$('v3t').onclick=()=>setMode(LVX.mode==='3d'?'2d':'3d');
+ $('v3h').onclick=()=>{Object.assign(V,{th:H0.th,ph:H0.ph,d:H0.d*DF});V.tg.copy(H0.tg)};
+ setMode('3d');size();requestAnimationFrame(frame);return C}
+
+/* ===== Corpo humano em 3D (ossos, pulmões, órgãos), feito com formas geradas por código ===== */
+function LVB(C){const{T}=C;const V3=(x,y,z)=>new T.Vector3(x,y,z),up=V3(0,1,0);
+ const boneBump=C.noise(256,30,4),boneTex=C.noise(256,8,3);
+ const boneMat=()=>new T.MeshPhysicalMaterial({color:'#e9dcc0',roughness:.55,clearcoat:.25,clearcoatRoughness:.5,sheen:.4,sheenColor:new T.Color('#fff4dd'),bumpMap:boneBump,bumpScale:.8,roughnessMap:boneTex});
+ const cartMat=()=>new T.MeshPhysicalMaterial({color:'#c9dde3',roughness:.3,clearcoat:.8,transparent:true,opacity:.9});
+ // osso longo entre dois pontos: diáfise fina, epífises largas e arredondadas
+ function longBone(a,b,r0,r1,r2,m){const L=a.distanceTo(b),pts=[],e1=r1,e2=r2??r1;
+  for(let i=0;i<=8;i++){const t=i/8*Math.PI/2;pts.push(new T.Vector2(e1*Math.sin(t)+.0001,-e1*.7*Math.cos(t)))}
+  for(let i=1;i<20;i++){const t=i/20,r=r0+(e1-r0)*Math.exp(-(((t)/.13)**2))+(e2-r0)*Math.exp(-(((1-t)/.13)**2));pts.push(new T.Vector2(r,t*L))}
+  for(let i=0;i<=8;i++){const t=i/8*Math.PI/2;pts.push(new T.Vector2(e2*Math.cos(t)+.0001,L+e2*.7*Math.sin(t)))}
+  const g=new T.LatheGeometry(pts,20);const me=new T.Mesh(g,m||boneMat());me.position.copy(a);me.quaternion.setFromUnitVectors(up,b.clone().sub(a).normalize());return me}
+ function ball(p,r,sx,sy,sz,m){const me=new T.Mesh(new T.SphereGeometry(r,24,18),m||boneMat());me.position.copy(p);me.scale.set(sx||1,sy||1,sz||1);return me}
+ function tube(pts,r,m,seg){return new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts),seg||40,r,10),m||boneMat())}
+ // ---- esqueleto ----
+ function skeleton(){const G=new T.Group(),parts=[];
+  const add=(mesh,nome,div,reg,info,lab)=>{mesh.userData.bone={nome,div,reg,info,lab:lab||mesh.position.clone()};mesh.userData.tip=()=>`<b>${nome}</b><br>Esqueleto ${div}. ${info}`;G.add(mesh);parts.push(mesh);return mesh};
+  const grp=(meshes)=>{const g=new T.Group();meshes.forEach(m=>g.add(m));return g};
+  // crânio
+  const cg=new T.SphereGeometry(.095,48,36),cp=cg.attributes.position;for(let i=0;i<cp.count;i++){let x=cp.getX(i),y=cp.getY(i),z=cp.getZ(i);z*=1.18;y*=1.02;if(y<-.03)y=-.03+(y+.03)*.4;x*=1-.12*Math.max(0,-y/.095);cp.setXYZ(i,x,y,z)}cg.computeVertexNormals();
+  const cran=new T.Mesh(cg,boneMat());cran.position.set(0,1.63,-.01);
+  const face=new T.Mesh(new T.SphereGeometry(.07,40,30),boneMat());face.scale.set(.95,1.05,.75);face.position.set(0,1.575,.055);
+  const dark=new T.MeshStandardMaterial({color:'#2a1d14',roughness:.9});
+  const eyes=[-1,1].map(s=>{const e=new T.Mesh(new T.SphereGeometry(.021,20,16),dark);e.position.set(s*.032,1.6,.098);e.scale.set(1,.9,.6);return e});
+  const nose=new T.Mesh(new T.ConeGeometry(.013,.03,3),dark);nose.position.set(0,1.565,.108);nose.rotation.x=.2;
+  const zyg=[-1,1].map(s=>tube([V3(s*.05,1.575,.07),V3(s*.075,1.57,.035),V3(s*.08,1.575,0)],.006));
+  const skull=add(grp([cran,face,...eyes,nose,...zyg]),'Crânio','axial','cabeca','Protege o encéfalo. É formado por 8 ossos soldados (frontal, 2 parietais, 2 temporais, occipital, esfenoide e etmoide) e 14 ossos da face.',V3(0,1.72,0));
+  const teeth=[];const tm=new T.MeshPhysicalMaterial({color:'#f6f1e4',roughness:.25,clearcoat:1});
+  for(let i=0;i<14;i++){const a=(i/13-.5)*2.4;for(const yy of[1.533,1.52]){const t=new T.Mesh(new T.BoxGeometry(.007,.01,.006),tm);t.position.set(Math.sin(a)*.04,yy,.075+Math.cos(a)*.03-.03);t.rotation.y=a;teeth.push(t)}}
+  add(grp([tube([V3(-.055,1.58,-.005),V3(-.058,1.52,.01),V3(-.04,1.495,.06),V3(0,1.49,.088),V3(.04,1.495,.06),V3(.058,1.52,.01),V3(.055,1.58,-.005)],.009),...teeth.filter((t,i)=>i%2)]),'Mandíbula','axial','cabeca','Único osso móvel do crânio: permite mastigar e falar.',V3(0,1.49,.085));
+  add(grp(teeth.filter((t,i)=>!(i%2))),'Maxila','axial','cabeca','Forma a parte de cima da boca e segura os dentes superiores.',V3(.03,1.54,.09));
+  // coluna vertebral
+  const spineZ=y=>-.065+.015*Math.sin((y-.9)/.62*Math.PI*1.6)-.01;
+  const vert=(y,r,kind)=>{const g=new T.Group(),m=boneMat();const body=new T.Mesh(new T.CylinderGeometry(r,r*1.05,r*.75,18),m);body.position.set(0,y,spineZ(y));const sp=new T.Mesh(new T.BoxGeometry(r*.35,r*.35,r*1.7),m);sp.position.set(0,y-r*.25,spineZ(y)-r*1.6);sp.rotation.x=kind==='t'?.5:.15;
+   const tr=new T.Mesh(new T.BoxGeometry(r*3.4,r*.3,r*.4),m);tr.position.set(0,y,spineZ(y)-r*.9);const arch=new T.Mesh(new T.TorusGeometry(r*.6,r*.18,8,16,Math.PI),m);arch.rotation.x=Math.PI/2;arch.rotation.z=Math.PI;arch.position.set(0,y,spineZ(y)-r*.6);g.add(body,sp,tr,arch);return g};
+  const cerv=[],tor=[],lomb=[];for(let i=0;i<7;i++)cerv.push(vert(1.5-i*.014,.011,'c'));for(let i=0;i<12;i++)tor.push(vert(1.4-i*.024,.014+i*.0008,'t'));for(let i=0;i<5;i++)lomb.push(vert(1.105-i*.03,.022,'l'));
+  add(grp(cerv),'Vértebras cervicais (7)','axial','tronco','Ficam no pescoço. A 1ª (atlas) sustenta o crânio e a 2ª (áxis) permite girar a cabeça.',V3(0,1.46,-.06));
+  add(grp(tor),'Vértebras torácicas (12)','axial','tronco','Cada uma se articula com um par de costelas.',V3(0,1.25,-.1));
+  add(grp(lomb),'Vértebras lombares (5)','axial','tronco','As maiores vértebras: sustentam o peso do tronco.',V3(0,1.03,-.08));
+  const sg=new T.ConeGeometry(.05,.11,4,1);const sac=new T.Mesh(sg,boneMat());sac.rotation.set(Math.PI+.35,Math.PI/4,0);sac.scale.set(1,1,.45);sac.position.set(0,.905,-.07);add(sac,'Sacro','axial','tronco','5 vértebras soldadas que unem a coluna à pelve.');
+  add(tube([V3(0,.85,-.045),V3(0,.83,-.03),V3(0,.82,-.015)],.007),'Cóccix','axial','tronco','4 vértebras pequenas soldadas no final da coluna, resto da cauda dos nossos ancestrais.',V3(0,.83,-.03));
+  // costelas, cartilagens e esterno
+  const ribs=[];const cart=cartMat();const stT=1.38,stB=1.17;
+  for(let i=0;i<12;i++){const y=1.385-i*.024,a=.065+Math.min(i,6)*.014-(i>7?(i-7)*.006:0),b=.14+Math.min(i,6)*.003,drop=.04+i*.006,ff=i<10?1:.55;
+   for(const s of[-1,1]){const pts=[];for(let k=0;k<=14;k++){const t=k/14*Math.PI*ff;pts.push(V3(s*(.018+a*Math.sin(t)),y-drop*(1-Math.cos(t))/2-(t>2.2?.0:0),spineZ(y)-.005+(b+.02)*(1-Math.cos(t))/2-.0))}
+    const rib=tube(pts,.0055,null,30);rib.userData.ribIdx=i;rib.userData.side=s;ribs.push(rib);
+    if(i<10){const e=pts[pts.length-1];const sy=i<7?stT-.025-i*.028:stB+.01;const cc=tube([e,V3(s*(.03+Math.max(0,i-6)*.012),(e.y+sy)/2,e.z+.012),V3(s*.012,sy,.1)],.0045,cart,12);rib.add(cc);cc.position.sub(V3(0,0,0))}}}
+  const ribG=grp(ribs);G.add(ribG);ribs.forEach(r=>{const i=r.userData.ribIdx;const kind=i<7?'verdadeiras (pares 1 a 7)':i<10?'falsas (pares 8 a 10)':'flutuantes (pares 11 e 12)';r.userData.bone={nome:'Costela '+(i+1)+(r.userData.side<0?' direita':' esquerda'),div:'axial',reg:'tronco',info:'Costela '+kind+'. São 12 pares que protegem o coração e os pulmões.',lab:V3(.15,1.25,.05),costela:true};r.userData.tip=()=>`<b>Costela ${i+1}</b><br>Esqueleto axial. Costelas ${kind}. São 12 pares que protegem o coração e os pulmões.`;parts.push(r)});
+  const st=new T.Mesh(new T.BoxGeometry(.026,.2,.012),boneMat());st.position.set(0,(stT+stB)/2,.1);st.rotation.x=-.18;add(st,'Esterno','axial','tronco','Osso chato no meio do peito onde se prendem as costelas verdadeiras.');
+  // cintura escapular e membros superiores
+  for(const s of[-1,1]){const lado=s<0?' direito':' esquerdo',lada=s<0?' direita':' esquerda';
+   add(tube([V3(s*.02,1.385,.09),V3(s*.08,1.4,.07),V3(s*.13,1.405,.03),V3(s*.175,1.43,-.01)],.0065),'Clavícula'+lada,'apendicular','superior','Liga o esterno à escápula. Faz parte da cintura escapular.',V3(s*.1,1.4,.07));
+   const scg=new T.BufferGeometry();const sv=[V3(s*.08,1.4,-.11),V3(s*.18,1.41,-.08),V3(s*.1,1.2,-.115)],scap=new T.Mesh(new T.ShapeGeometry(new T.Shape([new T.Vector2(0,0),new T.Vector2(.1,.01),new T.Vector2(.02,-.21)])),boneMat());scap.material.side=T.DoubleSide;scap.position.copy(sv[0]);scap.scale.x=s;scap.rotation.y=s*.35;scap.rotation.x=.1;
+   add(grp([scap,tube([V3(s*.09,1.37,-.115),V3(s*.15,1.39,-.1),V3(s*.18,1.42,-.04)],.006)]),'Escápula'+lada,'apendicular','superior','Osso triangular das costas (omoplata). Faz parte da cintura escapular.',V3(s*.13,1.32,-.12));
+   const sh=V3(s*.19,1.4,-.01),el=V3(s*.225,1.115,-.03),wr=V3(s*.25,.86,.03);
+   const hum=grp([longBone(V3(s*.195,1.39,-.01),el,.011,.018,.02),ball(V3(s*.19,1.405,-.01),.023)]);add(hum,'Úmero'+lado,'apendicular','superior','O osso do braço, entre o ombro e o cotovelo.',V3(s*.21,1.26,-.02));
+   add(longBone(V3(s*.235,1.1,.0),V3(s*.262,.865,.035),.007,.011,.016),'Rádio'+lado,'apendicular','superior','Osso do antebraço do lado do polegar. Gira para virar a palma da mão.',V3(s*.25,.98,.02));
+   add(longBone(V3(s*.215,1.12,-.04),V3(s*.232,.865,.0),.007,.015,.009),'Ulna'+lado,'apendicular','superior','Osso do antebraço do lado do dedo mínimo. Forma a ponta do cotovelo.',V3(s*.22,1.0,-.03));
+   const carp=[];for(let i=0;i<8;i++)carp.push(ball(V3(s*(.235+(i%4)*.009),.845-Math.floor(i/4)*.012,.02+(i%2)*.004),.006,1.1,1,1));add(grp(carp),'Carpos'+lada.replace('a ',' '),'apendicular','superior','8 ossinhos do punho.',V3(s*.25,.84,.02));
+   const mc=[],ph=[];for(let f=0;f<5;f++){const th=f===0,x0=s*(.232+f*.009),z0=.025-f*.002;const a=V3(x0+(th?-s*.008:0),.825,z0+(th?.012:0)),b=V3(x0+(th?-s*.02:0),.775+(th?.015:0),z0+(th?.03:0));mc.push(longBone(a,b,.0025,.004,.0045));
+    let p=b;const n=th?2:3;for(let k=0;k<n;k++){const len=[.028,.02,.015][k]*(th?1.1:1)*(f===4?.8:1);const q=p.clone().add(V3(th?-s*.006:0,-len,th?.008:.002));ph.push(longBone(p.clone().add(V3(0,-.002,0)),q,.002,.0035,.003));p=q}}
+   add(grp(mc),'Metacarpos'+lada.replace('a ',' '),'apendicular','superior','5 ossos da palma da mão.',V3(s*.25,.8,.03));add(grp(ph),'Falanges da mão'+lada,'apendicular','superior','14 ossos dos dedos: 3 em cada dedo e 2 no polegar.',V3(s*.26,.74,.03));
+   // cintura pélvica e membros inferiores
+   const il=new T.Mesh(new T.SphereGeometry(.09,32,20,0,Math.PI*.8,Math.PI*.25,Math.PI*.45),boneMat());il.material.side=T.DoubleSide;il.position.set(s*.05,.96,-.01);il.rotation.set(0,s<0?Math.PI*.95:-Math.PI*.15,s*.35);il.scale.set(1,1.1,.7);
+   const ring=new T.Mesh(new T.TorusGeometry(.02,.007,10,24),boneMat());ring.position.set(s*.055,.86,.035);ring.rotation.set(.3,s*.9,0);
+   const acet=new T.Mesh(new T.TorusGeometry(.024,.007,10,20),boneMat());acet.position.set(s*.09,.9,0);acet.rotation.y=s*Math.PI/2;
+   add(grp([il,ring,acet,tube([V3(s*.025,.86,.07),V3(s*.008,.855,.075)],.008)]),'Osso do quadril'+lado,'apendicular','inferior','Formado por 3 ossos soldados: ílio, ísquio e púbis. Os dois ossos do quadril e o sacro formam a pelve (cintura pélvica).',V3(s*.12,.99,0));
+   const hip=V3(s*.09,.9,0),kn=V3(s*.085,.5,.005),an=V3(s*.085,.08,-.005);
+   add(grp([longBone(V3(s*.115,.885,-.005),kn,.013,.022,.03),ball(hip,.024),tube([hip,V3(s*.115,.885,-.005)],.012),ball(V3(s*.135,.89,-.01),.017)]),'Fêmur'+lado,'apendicular','inferior','O maior e mais forte osso do corpo: vai do quadril ao joelho.',V3(s*.11,.7,0));
+   add(ball(V3(s*.085,.505,.045),.02,1,1.2,.5),'Patela'+lada,'apendicular','inferior','Pequeno osso na frente do joelho (antiga rótula).');
+   add(longBone(V3(s*.083,.48,.0),an,.012,.028,.018),'Tíbia'+lada,'apendicular','inferior','O osso da canela, que sustenta o peso do corpo.',V3(s*.085,.3,.02));
+   add(longBone(V3(s*.12,.47,-.015),V3(s*.112,.075,-.01),.006,.01,.011),'Fíbula'+lada,'apendicular','inferior','Osso fino ao lado da tíbia (antiga perônio).',V3(s*.12,.3,-.015));
+   const ts=[ball(V3(s*.085,.058,-.005),.018,1,.8,1.1),ball(V3(s*.085,.035,-.04),.02,.9,1,1.4)];for(let i=0;i<5;i++)ts.push(ball(V3(s*(.07+i*.008),.035,.025),.01));
+   add(grp(ts),'Tarsos'+lado.replace('o ',' '),'apendicular','inferior','7 ossos do tornozelo e do calcanhar, como o tálus e o calcâneo.',V3(s*.09,.04,-.03));
+   const mt=[],pf=[];for(let f=0;f<5;f++){const x=s*(.07+f*.011-(f===0?.004:0)),a=V3(x,.03,.04),b=V3(x+s*f*.002,.012,.105-f*.006);mt.push(longBone(a,b,.003,.005,.0055));let p=b;for(let k=0;k<(f===0?2:3);k++){const q=p.clone().add(V3(0,-.003,.018-k*.004));pf.push(longBone(p,q,.0025,.004,.0035));p=q}}
+   add(grp(mt),'Metatarsos'+lado.replace('o ',' '),'apendicular','inferior','5 ossos da sola do pé.',V3(s*.09,.025,.08));add(grp(pf),'Falanges do pé'+lado,'apendicular','inferior','14 ossos dos dedos do pé.',V3(s*.09,.01,.13))}
+  return{G,parts,ribs,skull}}
+ // ---- pulmões ----
+ function lungs(){const sponge=C.noise(256,46,4);const M=[];
+  for(const s of[-1,1]){const g=new T.SphereGeometry(1,64,48),p=g.attributes.position;for(let i=0;i<p.count;i++){let x=p.getX(i),y=p.getY(i),z=p.getZ(i);const top=y>0?1-y*.72:1;x*=.068*top;z*=.072*top;y*=.125;if(x*s<0)x*=.4;if(y<-.09)y=-.09-(y+.09)*.25;
+    const notch=Math.exp(-((y+.01+x*s*.5)**2)/.00008)*.08;x*=1-notch;z*=1-notch;if(s<0&&x>-.03&&y<.0&&z>0)x*=.7;p.setXYZ(i,x,y,z)}g.computeVertexNormals();
+   const m=new T.Mesh(g,new T.MeshPhysicalMaterial({color:'#e7909c',roughness:.62,sheen:1,sheenColor:new T.Color('#ffd4da'),bumpMap:sponge,bumpScale:2.5,clearcoat:.3}));m.position.set(s*.075,1.27,0);m.userData.lado=s;M.push(m)}return M}
+ function airways(){const m=new T.MeshPhysicalMaterial({color:'#ecd8c4',roughness:.45,clearcoat:.4,bumpMap:C.noise(64,2,2,1,24),bumpScale:3});const G=new T.Group();
+  const tr=tube([V3(0,1.49,.03),V3(0,1.42,.01),V3(0,1.34,-.005)],.009,m,20);G.add(tr);
+  const lar=new T.Mesh(new T.CylinderGeometry(.016,.012,.04,16),m);lar.position.set(0,1.5,.035);G.add(lar);
+  const br=[];for(const s of[-1,1]){br.push(tube([V3(0,1.34,-.005),V3(s*.03,1.315,0),V3(s*.06,1.29,0)],.0065,m,16));for(let k=0;k<5;k++){const a=V3(s*.06,1.29,0),b=V3(s*(.07+k*.008),1.29+(k-2)*.035,(k%2?-1:1)*.02);br.push(tube([a,a.clone().lerp(b,.5).add(V3(0,0,.005)),b],.0035,m,10))}}
+  br.forEach(b=>G.add(b));return{G,tr,lar,br,m}}
+
+ // tubo com raio variável ao longo de uma curva
+ function sweep(pts,rf,m,seg,rad){const cv=new T.CatmullRomCurve3(pts),n=seg||64,k=rad||14,fr=cv.computeFrenetFrames(n,false),pos=[],idx=[];
+  for(let i=0;i<=n;i++){const u=i/n,p=cv.getPointAt(u),r=rf(u);for(let j=0;j<=k;j++){const a=j/k*Math.PI*2,N=fr.normals[i],Bn=fr.binormals[i];pos.push(p.x+r*(Math.cos(a)*N.x+Math.sin(a)*Bn.x),p.y+r*(Math.cos(a)*N.y+Math.sin(a)*Bn.y),p.z+r*(Math.cos(a)*N.z+Math.sin(a)*Bn.z))}}
+  for(let i=0;i<n;i++)for(let j=0;j<k;j++){const a=i*(k+1)+j,b=a+k+1;idx.push(a,b,a+1,b,b+1,a+1)}
+  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();return new T.Mesh(g,m)}
+ function blob(p,sx,sy,sz,m,fn){const g=new T.SphereGeometry(1,40,30),q=g.attributes.position;for(let i=0;i<q.count;i++){let v=V3(q.getX(i),q.getY(i),q.getZ(i));if(fn)v=fn(v);q.setXYZ(i,v.x*sx,v.y*sy,v.z*sz)}g.computeVertexNormals();const me=new T.Mesh(g,m);me.position.copy(p);return me}
+ const orgMat=(c,o)=>new T.MeshPhysicalMaterial(Object.assign({color:c,roughness:.42,clearcoat:.6,clearcoatRoughness:.3,sheen:.4,sheenColor:new T.Color('#ffffff'),bumpMap:C.noise(128,12,3),bumpScale:1},o||{}));
+ // ---- órgãos dos sistemas ----
+ function organs(){const G=new T.Group(),list=[];
+  const add=(mesh,nome,sis,info,lab)=>{mesh.userData.org={nome,sis:[].concat(sis),info,lab:lab||null};mesh.userData.tip=()=>`<b>${nome}</b><br>${info}`;G.add(mesh);list.push(mesh);return mesh};
+  const grp=a=>{const g=new T.Group();a.forEach(m=>g.add(m));return g};
+  // digestório
+  add(blob(V3(0,1.532,.055),.022,.008,.03,orgMat('#d9737c')),'Boca e língua','digestorio','A digestão começa aqui: os dentes cortam e trituram, e a saliva começa a digerir o amido.');
+  add(grp([-1,1].map(s=>blob(V3(s*.045,1.52,.02),.012,.016,.012,orgMat('#e2c27a')))),'Glândulas salivares','digestorio','Produzem a saliva, que tem a enzima amilase.',V3(.045,1.52,.02));
+  add(sweep([V3(0,1.5,.0),V3(0,1.42,-.03),V3(.005,1.3,-.035),V3(.01,1.18,-.03),V3(.03,1.1,-.005)],u=>.008,orgMat('#d98a88')),'Esôfago','digestorio','Tubo que leva o alimento da faringe ao estômago com movimentos peristálticos.',V3(0,1.3,-.035));
+  add(sweep([V3(.03,1.1,-.005),V3(.075,1.1,.01),V3(.1,1.065,.03),V3(.085,1.02,.045),V3(.04,1.005,.05),V3(.0,1.015,.04)],u=>.012+.03*Math.sin(Math.min(1,u*1.3)*Math.PI)*(1-u*.4),orgMat('#e48b8a'),60,18),'Estômago','digestorio','Bolsa muscular que mistura o alimento com o suco gástrico, ácido e com a enzima pepsina.',V3(.08,1.06,.04));
+  add(blob(V3(-.055,1.085,.03),.11,.055,.08,orgMat('#7d2b25',{clearcoat:.9}),v=>{if(v.y<0)v.y*=.5;v.y*=1-.35*(v.x+1)/2;return v}),'Fígado','digestorio','O maior órgão interno: produz a bile, guarda glicose e limpa substâncias tóxicas do sangue.',V3(-.08,1.1,.04));
+  add(blob(V3(-.045,1.045,.07),.012,.018,.012,orgMat('#3e8a3a')),'Vesícula biliar','digestorio','Guarda a bile, que ajuda a digerir as gorduras.');
+  add(sweep([V3(-.02,1.02,-.005),V3(.03,1.03,-.01),V3(.08,1.04,-.015)],u=>.014*(1-u*.4),orgMat('#e6c16f')),'Pâncreas',['digestorio','endocrino'],'Produz o suco pancreático (digestão) e os hormônios insulina e glucagon, que controlam o açúcar no sangue.',V3(.05,1.035,-.01));
+  {const pts=[];for(let i=0;i<=140;i++){const t=i/140,row=Math.floor(t*7),f=t*7-row,x=(row%2?1:-1)*(Math.cos(f*Math.PI)*.055),y=.985-row*.017+Math.sin(f*Math.PI*6)*.004;pts.push(V3(x,y,.035+Math.sin(t*40)*.012))}
+   add(sweep(pts,u=>.0095,orgMat('#e9a09a'),600,10),'Intestino delgado','digestorio','Tubo de uns 6 metros onde termina a digestão e os nutrientes são absorvidos para o sangue.',V3(.0,.94,.05))}
+  add(sweep([V3(-.075,.89,.03),V3(-.085,.95,.03),V3(-.08,1.0,.035),V3(0,1.005,.055),V3(.08,1.0,.035),V3(.085,.94,.03),V3(.07,.88,.025),V3(.03,.86,.02),V3(.0,.85,-.02),V3(0,.81,-.03)],u=>.018*(1+.12*Math.sin(u*120)),orgMat('#c98b7f'),300,14),'Intestino grosso','digestorio','Absorve água e forma as fezes, que saem pelo reto e pelo ânus.',V3(-.085,.96,.03));
+  // respiratório
+  const AW=airways();add(AW.G,'Traqueia e brônquios','respiratorio','A traqueia leva o ar aos brônquios, que se ramificam dentro dos pulmões.',V3(0,1.42,.01));
+  const LG=lungs();add(grp(LG),'Pulmões','respiratorio','Trocam gases: o oxigênio passa do ar dos alvéolos para o sangue e o gás carbônico faz o caminho contrário.',V3(-.09,1.3,.02));
+  add(sweep([V3(0,1.575,.1),V3(0,1.585,.06),V3(0,1.56,.015),V3(0,1.52,.02)],u=>.008,orgMat('#e0a49c')),'Fossas nasais e faringe','respiratorio','Filtram, aquecem e umedecem o ar.',V3(0,1.58,.08));
+  {const dg=new T.SphereGeometry(.15,48,16,0,Math.PI*2,0,Math.PI*.42);const d=new T.Mesh(dg,orgMat('#a8453a',{side:T.DoubleSide}));d.scale.set(1,.5,.85);d.position.set(0,1.075,0);add(d,'Diafragma','respiratorio','Músculo que separa o tórax do abdome. Ao se contrair, faz o ar entrar.',V3(.12,1.12,0))}
+  // circulatório
+  add(blob(V3(.015,1.265,.04),.045,.055,.04,orgMat('#9a1f26',{clearcoat:.9}),v=>{if(v.y<0){v.x*=1+v.y*.5;v.z*=1+v.y*.5}return v}),'Coração','circulatorio','Músculo que bombeia o sangue pelo corpo todo, cerca de 100 mil vezes por dia.');
+  const ar=orgMat('#c0202c',{clearcoat:1}),ve=orgMat('#3a56b0',{clearcoat:1});const vs=[],vv=[];
+  vs.push(sweep([V3(.01,1.3,.04),V3(.0,1.36,.03),V3(.03,1.38,0),V3(.035,1.33,-.04),V3(.02,1.15,-.045),V3(.0,.95,-.04),V3(0,.9,-.03)],u=>.011,ar));
+  for(const s of[-1,1]){vs.push(sweep([V3(s*.01,1.375,.01),V3(s*.02,1.45,.01),V3(s*.03,1.55,.0)],u=>.005,ar),sweep([V3(s*.02,1.37,0),V3(s*.12,1.39,-.01),V3(s*.21,1.3,-.02),V3(s*.24,1.1,-.01),V3(s*.25,.87,.03)],u=>.005,ar),sweep([V3(0,.9,-.03),V3(s*.06,.86,0),V3(s*.09,.7,.01),V3(s*.085,.5,-.01),V3(s*.085,.15,-.01)],u=>.007,ar));
+   vv.push(sweep([V3(s*.035,1.55,.01),V3(s*.03,1.45,.015),V3(-.01,1.36,.04)],u=>.006,ve),sweep([V3(s*.1,.15,.0),V3(s*.1,.5,.0),V3(s*.105,.7,.02),V3(s*.07,.86,.01),V3(-.015,.92,-.01)],u=>.008,ve),sweep([V3(s*.26,.87,.0),V3(s*.25,1.1,-.035),V3(s*.2,1.32,-.035),V3(s*.1,1.39,0),V3(-.01,1.36,.04)],u=>.005,ve))}
+  vv.push(sweep([V3(-.015,.92,-.01),V3(-.02,1.1,-.02),V3(-.02,1.24,.02)],u=>.012,ve));
+  add(grp(vs),'Artérias','circulatorio','Levam o sangue do coração para os órgãos. A maior é a aorta.',V3(.24,1.1,-.01));add(grp(vv),'Veias','circulatorio','Trazem o sangue dos órgãos de volta ao coração. As maiores são as veias cavas.',V3(-.1,.6,0));
+  // nervoso
+  const br=blob(V3(0,1.655,-.005),.075,.06,.088,orgMat('#e8b4b0',{bumpMap:C.noise(256,40,3),bumpScale:6,roughness:.55}),v=>{v.x*=1-.08*Math.exp(-(v.x*v.x)/.004)*(v.y>0?1:0);if(v.y<-.3)v.y=-.3+(v.y+.3)*.4;return v});
+  add(br,'Encéfalo (cérebro)','nervoso','Comanda o corpo: pensamento, memória, sentidos e movimentos voluntários.');
+  add(blob(V3(0,1.595,-.06),.045,.025,.03,orgMat('#d89a96',{bumpMap:C.noise(128,4,2,1,30),bumpScale:5})),'Cerebelo','nervoso','Coordena os movimentos e o equilíbrio.');
+  add(sweep([V3(0,1.58,-.03),V3(0,1.45,-.075),V3(0,1.2,-.1),V3(0,1.0,-.08)],u=>.006*(1-u*.4),orgMat('#f1dca0')),'Medula espinal','nervoso','Cordão de nervos dentro da coluna: leva mensagens entre o encéfalo e o corpo e comanda os reflexos.',V3(0,1.3,-.1));
+  {const nm=orgMat('#f0d27a'),ns=[];for(const s of[-1,1]){ns.push(sweep([V3(0,1.44,-.07),V3(s*.1,1.4,-.03),V3(s*.2,1.3,-.03),V3(s*.235,1.1,-.02),V3(s*.255,.9,.02)],u=>.0025,nm),sweep([V3(0,1.0,-.08),V3(s*.05,.9,-.05),V3(s*.09,.7,-.03),V3(s*.09,.48,-.03),V3(s*.1,.1,-.02)],u=>.0035,nm));for(let i=0;i<10;i++){const y=1.38-i*.025;ns.push(sweep([V3(0,y,-.08),V3(s*.06,y-.01,-.06),V3(s*.11,y-.025,0)],u=>.0015,nm,12,6))}}add(grp(ns),'Nervos','nervoso','Levam mensagens do encéfalo e da medula para os músculos e trazem informações dos sentidos.',V3(.09,.7,-.03))}
+  // urinário
+  for(const s of[-1,1])add(blob(V3(s*.058,1.03-(s<0?.012:0),-.055),.022,.04,.018,orgMat('#8c2f2f'),v=>{if(v.x*s<-.3)v.x=-.3*s+(v.x+.3*s)*.3;return v}),'Rim '+(s<0?'direito':'esquerdo'),'urinario','Filtra o sangue e forma a urina, tirando restos e excesso de água e sais.');
+  add(grp([-1,1].map(s=>sweep([V3(s*.05,1.0,-.05),V3(s*.045,.92,-.03),V3(s*.025,.86,.02)],u=>.003,orgMat('#e5c9a6')))),'Ureteres','urinario','Dois tubos que levam a urina dos rins até a bexiga.',V3(.045,.93,-.03));
+  add(blob(V3(0,.855,.04),.03,.026,.026,orgMat('#e6b38a')),'Bexiga urinária','urinario','Bolsa que guarda a urina até a hora de urinar.');
+  add(sweep([V3(0,.83,.045),V3(0,.8,.05)],u=>.003,orgMat('#e5c9a6')),'Uretra','urinario','Canal que leva a urina da bexiga para fora do corpo.');
+  // endócrino
+  add(blob(V3(0,1.62,.01),.006,.005,.006,orgMat('#c86ad0')),'Hipófise','endocrino','Pequena glândula na base do encéfalo que comanda outras glândulas e produz o hormônio do crescimento.');
+  add(grp([-1,1].map(s=>blob(V3(s*.013,1.455,.045),.009,.018,.007,orgMat('#b9505e')))),'Tireoide','endocrino','Produz hormônios que controlam a velocidade do metabolismo.',V3(.013,1.455,.045));
+  add(grp([-1,1].map(s=>blob(V3(s*.055,1.075,-.055),.016,.01,.01,orgMat('#e8a03a')))),'Glândulas suprarrenais','endocrino','Ficam sobre os rins e produzem a adrenalina, o hormônio das situações de susto e perigo.',V3(.055,1.08,-.055));
+  add(blob(V3(0,1.36,.06),.02,.03,.01,orgMat('#e5b7a0')),'Timo','endocrino','Ativo na infância: ajuda a formar as defesas do corpo.');
+  // reprodutor
+  const fem=[],mas=[];
+  fem.push(add(blob(V3(0,.9,.02),.025,.032,.02,orgMat('#d97a86'),v=>{if(v.y<0){v.x*=1+v.y*.6;v.z*=1+v.y*.6}return v}),'Útero',['reprodutor'],'Onde o bebê se desenvolve durante a gravidez.'));
+  fem.push(add(grp([-1,1].map(s=>blob(V3(s*.06,.9,.02),.012,.008,.008,orgMat('#e8b07a')))),'Ovários',['reprodutor','endocrino'],'Produzem os ovócitos e os hormônios estrogênio e progesterona.',V3(.06,.9,.02)));
+  fem.push(add(grp([-1,1].map(s=>sweep([V3(s*.02,.92,.02),V3(s*.045,.93,.025),V3(s*.065,.91,.02)],u=>.003+u*.002,orgMat('#e09aa0')))),'Tubas uterinas',['reprodutor'],'Levam o ovócito do ovário ao útero. É nelas que ocorre a fecundação.',V3(-.045,.93,.025)));
+  fem.push(add(sweep([V3(0,.87,.02),V3(0,.83,.03),V3(0,.8,.035)],u=>.007,orgMat('#e3a3a8')),'Vagina',['reprodutor'],'Canal que liga o útero ao exterior do corpo.'));
+  mas.push(add(grp([-1,1].map(s=>blob(V3(s*.018,.775,.055),.011,.016,.011,orgMat('#e8c0a8')))),'Testículos',['reprodutor','endocrino'],'Produzem os espermatozoides e o hormônio testosterona.',V3(.018,.775,.055)));
+  mas.push(add(grp([-1,1].map(s=>sweep([V3(s*.018,.79,.05),V3(s*.035,.84,.04),V3(s*.03,.88,.0),V3(s*.008,.85,-.005)],u=>.0025,orgMat('#e5d0b0')))),'Ductos deferentes',['reprodutor'],'Levam os espermatozoides dos testículos até a uretra.',V3(.035,.86,.03)));
+  mas.push(add(blob(V3(0,.835,.015),.014,.012,.012,orgMat('#d9a07a')),'Próstata',['reprodutor'],'Glândula que produz parte do líquido do sêmen.'));
+  mas.push(add(sweep([V3(0,.82,.05),V3(0,.805,.07),V3(0,.78,.08)],u=>.009,orgMat('#d9a08c')),'Pênis',['reprodutor'],'Órgão por onde saem a urina e o sêmen.'));
+  return{G,list,fem,mas}}
+ // pele do corpo (transparente)
+ function skin(){const m=new T.MeshPhysicalMaterial({color:'#f0c2a0',roughness:.55,transparent:true,opacity:.13,depthWrite:false,side:T.DoubleSide,clearcoat:.2});const G=new T.Group();
+  const tor=new T.LatheGeometry([[.0,.78],[.1,.8],[.155,.86],[.16,.95],[.135,1.05],[.14,1.15],[.16,1.3],[.185,1.41],[.12,1.45],[.05,1.47],[.045,1.52],[.0,1.52]].map(a=>new T.Vector2(a[0],a[1])),48);const t=new T.Mesh(tor,m);t.scale.z=.62;G.add(t);
+  const h=new T.Mesh(new T.SphereGeometry(.1,32,24),m);h.scale.set(.82,1.12,1.0);h.position.set(0,1.62,.01);G.add(h);
+  const limb=(a,b,r1,r2)=>{const L=a.distanceTo(b);const g=new T.CylinderGeometry(r2,r1,L,24,1,true);const me=new T.Mesh(g,m);me.position.copy(a).lerp(b,.5);me.quaternion.setFromUnitVectors(up,b.clone().sub(a).normalize());G.add(me);const e=new T.Mesh(new T.SphereGeometry(r2,16,12),m);e.position.copy(b);G.add(e)};
+  for(const s of[-1,1]){limb(V3(s*.19,1.41,-.01),V3(s*.225,1.11,-.02),.045,.035);limb(V3(s*.225,1.11,-.02),V3(s*.25,.86,.02),.035,.025);limb(V3(s*.25,.86,.02),V3(s*.262,.7,.025),.026,.012);limb(V3(s*.09,.9,0),V3(s*.085,.5,0),.075,.045);limb(V3(s*.085,.5,0),V3(s*.085,.08,-.01),.045,.03);limb(V3(s*.085,.05,-.03),V3(s*.09,.03,.14),.035,.025)}
+  return G}
+ return{boneMat,cartMat,longBone,ball,tube,sweep,blob,orgMat,skeleton,lungs,airways,organs,skin,V3}}
+
+{
+let div='todos',reg='todo',lab=true,cor=false,quiz=null,seen=new Set(),sel=null,ok=0,tot=0;
+// sem 3D: aviso simples no lugar
+function size(){const G=fit($('cv'),.75,320);const{c,w,h}=G;c.fillStyle='#e9dcc0';c.font='800 18px Nunito';c.textAlign='center';c.fillText('O modelo 3D precisa de internet na primeira vez.',w/2,h/2);c.font='600 15px Nunito';c.fillText('Conecte-se e abra de novo.',w/2,h/2+26)}
+new ResizeObserver(size).observe($('sc'));
+const st=()=>lvState({div,reg,vistos:seen.size,ok,tot,sel:sel&&sel.nome},true);
+function upd(){$('vis').textContent=seen.size;$('pts').textContent=ok+' de '+tot;st()}
+const seg=(id,fn)=>$(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;fn(b.dataset.v);for(const x of $(id).children)x.classList.toggle('on',x===b)};
+let SK=null,setView=null;
+seg('div',v=>{div=v;if(v!=='todos'&&!cor){cor=true;$('cor').classList.add('on')}paint();st()});
+seg('reg',v=>{reg=v;setView&&setView(v);st()});
+$('lab').onclick=()=>{lab=!lab;$('lab').classList.toggle('on',lab)};
+$('cor').onclick=()=>{cor=!cor;$('cor').classList.toggle('on',cor);paint()};
+function nameOf(b){return b.nome.replace(/ (direit|esquerd)[oa]$/,'')}
+function newQ(){const pool=[...new Set(SK.parts.map(p=>nameOf(p.userData.bone).replace(/^Costela \d+$/,'Costela')))];quiz=pool[Math.floor(Math.random()*pool.length)];$('qq').textContent='Toque: '+quiz;$('qz').textContent='Pular'}
+$('qz').onclick=()=>{if(!SK)return;if(quiz){tot++;upd()}newQ()};
+function paint(){if(!SK)return;for(const p of SK.parts){const b=p.userData.bone;const show=div==='todos'||b.div===div;p.traverse(o=>{if(!o.isMesh)return;const m=o.material;if(m.userData.cart)return;if(m.transparent===show)m.needsUpdate=true;m.transparent=!show;m.opacity=show?1:.08;m.depthWrite=show;
+  m.color.set(cor?(b.div==='axial'?'#e6b04e':'#5bb3ae'):'#e9dcc0');m.emissive.set(p===selM?'#7a4a00':'#000')})}}
+let selM=null;
+lvData(()=>({cols:['osso','divisão','região','sobre'],rows:SK?SK.parts.filter(p=>!p.userData.bone.costela||p.userData.side>0).map(p=>{const b=p.userData.bone;return[b.nome,b.div,{cabeca:'cabeça',tronco:'tronco',superior:'membro superior',inferior:'membro inferior'}[b.reg],b.info]}):[]}));
+upd();
+lv3d({bg:'#1d1a16',fog:.06,envColor:'#6b6155',d:3.4,ph:1.45,th:.35,tg:[0,.9,0],minD:.25,maxD:6,fov:36,spin:.12,build(C){const{T,S}=C;const B=LVB(C);
+ S.add(new T.Mesh(new T.SphereGeometry(30,24,12),new T.MeshBasicMaterial({color:'#2a241d',side:T.BackSide,fog:false})));
+ const fl=new T.Mesh(new T.CircleGeometry(1.2,64),new T.MeshStandardMaterial({color:'#000',roughness:1,transparent:true,opacity:.35}));fl.rotation.x=-Math.PI/2;S.add(fl);
+ SK=B.skeleton();S.add(SK.G);C.picks.push(...SK.parts);
+ SK.parts.forEach(p=>p.traverse(o=>{if(o.isMesh&&o.material.opacity<1&&!o.material.bumpMap){o.material.userData.cart=true}}));
+ for(const p of SK.parts){p.userData.tip0=p.userData.tip;p.userData.tip=h=>{const b=p.userData.bone;selM=p;sel=b;seen.add(nameOf(b));$('sel').textContent=b.nome;
+   let extra='';if(quiz){const okk=nameOf(b).replace(/^Costela \d+$/,'Costela')===quiz;tot++;if(okk)ok++;extra=`<br><b style="color:${okk?'#1b8a3a':'#c62828'}">${okk?'Acertou!':'Não é este. Procure: '+quiz}</b>`;if(okk)setTimeout(newQ,900)}
+   upd();paint();return p.userData.tip0()+extra}}
+ const views={todo:[0,.9,0,3.4,1.45],cabeca:[0,1.6,0,.65,1.45],tronco:[0,1.2,0,1.25,1.4],superior:[-.22,1.1,0,1.1,1.45],inferior:[.08,.42,0,1.6,1.4]};
+ let goal=null;setView=v=>{const a=views[v];goal={tg:new T.Vector3(a[0],a[1],a[2]),d:a[3],ph:a[4]}};
+ paint();
+ return{update(dt){if(goal){const k=Math.min(1,dt*4);C.V.tg.lerp(goal.tg,k);C.V.d+=(goal.d-C.V.d)*k;C.V.ph+=(goal.ph-C.V.ph)*k;if(Math.abs(goal.d-C.V.d)<.01)goal=null}},
+  labels(){if(!lab)return[];const L=[],seenN=new Set();const camP=C.cam.position;
+   for(const p of SK.parts){const b=p.userData.bone;if(reg!=='todo'&&b.reg!==reg)continue;if(div!=='todos'&&b.div!==div)continue;const n=nameOf(b).replace(/^Costela \d+$/,'Costelas');if(seenN.has(n))continue;
+    const pos=b.lab.clone();if(b.costela)pos.set(.14,1.25,.06);if(/(direit|esquerd)/.test(b.nome)&&!b.costela){const s=pos.x<0?-1:1;if(Math.sign(camP.x-C.V.tg.x)!==s&&Math.abs(camP.x-C.V.tg.x)>.3)continue}
+    seenN.add(n);if(reg==='todo'&&C.hud.clientWidth<560&&!/^(Crânio|Costelas|Úmero|Fêmur|Tíbia|Osso do quadril|Vértebras lombares|Rádio)/.test(n))continue;if(reg==='todo'&&!/Crânio|Costelas|Úmero|Fêmur|Tíbia|lombares|quadril|Clavícula|Rádio|Ulna|Esterno|Fíbula|Patela|Mandíbula|cervicais|Falanges da mão|Falanges do pé/.test(n))continue;
+    L.push({p:pos,t:n.replace(' (7)','').replace(' (12)','').replace(' (5)',''),side:'auto'})}
+   return L}}}});
+}
+</script>
+</html>

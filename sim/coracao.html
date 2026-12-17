@@ -1,0 +1,339 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet"><script>(function(){var q=new URLSearchParams(location.search),a=q.get('ate')||'',k=q.get('k')||'',id='coracao';
+function key(d){var h=2166136261,s=id+'|'+d+'|bc-lab-2027';for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0}return h.toString(36)}
+var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(a),msg=null;
+if(!m||key(a)!==k)msg='Este link está incompleto ou foi alterado. Peça o link de novo ao professor.';
+else if(new Date()>new Date(+m[1],+m[2]-1,+m[3],23,59,59))msg='Este link expirou em '+m[3]+'/'+m[2]+'/'+m[1]+'. Peça um novo link ao professor.';
+if(msg){document.write('<div style="font:18px/1.5 Nunito,system-ui,sans-serif;max-width:520px;margin:15vh auto;padding:24px;text-align:center;color:#1d2a26"><div style="font-size:48px">⏳</div><h1 style="font-family:Fredoka,sans-serif;font-size:28px;margin:8px 0">Link indisponível</h1><p>'+msg+'</p></div><plaintext style="display:none">')}})()</script><title>Coração em Movimento</title>
+<style>:root{color-scheme:light;--bg:#f6f1e4;--card:#fffdf7;--ink:#1d2a26;--mut:#5b6a63;--line:#e2dac6;--soft:#efe8d6;--sun:#ffc23c;--coral:#f0603c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;margin:0;line-height:1.1}
+header{background:var(--hue);color:#fff;padding:12px 16px}
+header .in{max-width:1400px;margin:auto;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+header h1{font-size:clamp(26px,3.4vw,40px)}header p{margin:0;opacity:.88;flex:1 1 220px;font-size:15px}
+header button{background:rgba(255,255,255,.18);color:#fff}
+main{max-width:1400px;margin:auto;padding:14px 16px 40px;display:grid;gap:16px}
+@media(min-width:1050px){main{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr)}}
+.stage,.side{display:grid;gap:14px;align-content:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px}
+.sc{position:relative;border-radius:18px;overflow:hidden;background:#dfeef0}
+.sc canvas{display:block;width:100%}
+#ch{display:block;width:100%;height:240px}
+h2.t{font-size:21px;margin-bottom:10px}
+button{font:inherit;font-weight:800;border:0;border-radius:12px;min-height:44px;padding:8px 14px;cursor:pointer;background:var(--soft);color:var(--ink)}
+button.pri{background:var(--hue);color:#fff}
+button.on{background:var(--hue);color:#fff}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.sl{display:grid;gap:2px;margin-bottom:10px}
+.sl span{display:flex;justify-content:space-between;font-weight:800;font-size:15px}.sl span b{color:var(--hue)}
+input[type=range]{width:100%;height:32px;accent-color:var(--hue)}
+select{font:inherit;font-size:16px;min-height:44px;border-radius:12px;border:0;background:var(--soft);padding:6px 10px;color:var(--ink)}
+.seg{display:inline-flex;flex-wrap:wrap;gap:3px;background:var(--soft);border-radius:12px;padding:3px}
+.seg button{background:transparent;min-height:38px;padding:5px 12px}.seg button.on{background:var(--hue);color:#fff}
+.big{font-family:Fredoka,sans-serif;font-size:clamp(26px,3vw,36px);color:var(--hue);line-height:1}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.stats div{background:var(--soft);border-radius:14px;padding:10px 12px}.stats small{display:block;color:var(--mut);font-weight:800;font-size:13px}
+.tip{position:absolute;background:rgba(255,255,255,.96);border-radius:14px;padding:8px 12px;font-size:14px;line-height:1.35;box-shadow:0 8px 24px rgba(0,0,0,.22);pointer-events:none;max-width:240px;z-index:3}
+.tip b{font-family:Fredoka,sans-serif}
+details summary{cursor:pointer;font-family:Fredoka,sans-serif;font-size:19px;font-weight:600;min-height:32px}
+details ol{padding-left:20px;margin:8px 0 0}details li{margin-bottom:6px}
+.note{color:var(--mut);font-size:15px;margin:6px 0 0}
+:root{--hue:#c0263a}</style>
+<header><div class="in"><h1>Coração em Movimento</h1><p>Circulação e exercício: veja o coração acelerar, o sangue circular mais rápido e o débito cardíaco subir com a atividade física</p><button id="fs">Tela cheia</button></div></header>
+<main>
+<section class="stage">
+  <div class="sc" id="sc" style="background:#fbf1ec"><canvas id="cv" aria-label="Coração bombeando sangue para os pulmões e para o corpo"></canvas><div class="tip" hidden></div></div>
+  <div class="stats"><div><small>Batimentos por minuto</small><span class="big" id="bpm">70</span></div><div><small>Volume por batida</small><span class="big" id="vs">70 mL</span></div><div><small>Débito cardíaco</small><span class="big" id="dc">4,9 L/min</span></div><div><small>Frequência máxima</small><span class="big" id="fmax">205</span></div></div>
+  <div class="card"><canvas id="ch" aria-label="Gráfico dos batimentos ao longo do tempo"></canvas></div>
+</section>
+<aside class="side">
+  <div class="card"><h2 class="t">Atividade</h2>
+    <div class="seg" id="atv"><button data-v="0" class="on">Repouso</button><button data-v="1">Caminhada</button><button data-v="2">Corrida</button><button data-v="3">Sprint</button></div>
+  </div>
+  <div class="card"><h2 class="t">A pessoa</h2>
+    <label class="sl"><span>Idade <b id="vI">15 anos</b></span><input type="range" id="I" min="8" max="80" value="15"></label>
+    <div class="sl"><span>Condicionamento</span><div class="seg" id="cond"><button data-v="0" class="on">Sedentária</button><button data-v="1">Treinada</button></div></div>
+    <div class="row"><button class="pri" id="play">Pausar</button><button id="rst">Zerar gráfico</button></div>
+  </div>
+  <div class="card"><h2 class="t">Entenda</h2><p class="note" style="margin:0">O lado direito do coração (azul) manda sangue pobre em oxigênio aos pulmões, e o lado esquerdo (vermelho) manda sangue oxigenado para o corpo. No exercício os músculos pedem mais oxigênio, e o coração bate mais vezes e com mais força. Débito cardíaco = batimentos × volume por batida. Quem treina tem o coração mais forte: bombeia mais sangue por batida e por isso bate menos em repouso. Toque nas partes do desenho.</p></div>
+  <div class="card"><details><summary>Ideias para a aula</summary><ol>
+    <li>Passe do repouso para a corrida. Quanto tempo o coração leva para se ajustar?</li>
+    <li>Compare uma pessoa sedentária e uma treinada em repouso. Por que os batimentos são diferentes?</li>
+    <li>Calcule o débito cardíaco com os números da tela e confira.</li>
+    <li>Por que a frequência máxima diminui com a idade?</li>
+    <li>Meça seus batimentos em repouso e depois de 1 minuto de polichinelos. Compare com o simulador.</li>
+  </ol></details></div>
+</aside>
+</main>
+<script>const $=id=>document.getElementById(id);
+const DPR=Math.min(2,window.devicePixelRatio||1);
+function fit(cv,ratio,minH){const w=cv.getBoundingClientRect().width||cv.parentElement.clientWidth;const h=Math.max(minH||220,Math.min(w*ratio,innerHeight*.62));cv.style.height=h+'px';cv.width=w*DPR;cv.height=h*DPR;const c=cv.getContext('2d');c.setTransform(DPR,0,0,DPR,0,0);return{c,w,h}}
+function niceStep(x){const p=10**Math.floor(Math.log10(Math.max(1e-9,x)));const n=x/p;return (n<1.5?1:n<3?2:n<7?5:10)*p}
+function lineChart(cv,series,o){const r=cv.getBoundingClientRect();if(!r.width)return;cv.width=r.width*DPR;cv.height=r.height*DPR;const c=cv.getContext('2d');c.setTransform(DPR,0,0,DPR,0,0);
+ cv._a=[series,o];if(!cv._b){cv._b=1;cv.style.touchAction='pan-y';cv.addEventListener('pointermove',e=>{cv._hx=e.clientX-cv.getBoundingClientRect().left;lineChart(cv,...cv._a)});cv.addEventListener('pointerleave',()=>{cv._hx=null;lineChart(cv,...cv._a)})}
+ const w=r.width,h=r.height,L=52,R=w<520?Math.min(o.right||110,80):(o.right||110),T=14,B=36,pw=w-L-R,ph=h-T-B;
+ let xmax=o.xmin||10,ymax=o.ymax||1;for(const s of series)for(const p of s.data){if(p[0]>xmax)xmax=p[0];if(!o.ymax&&p[1]*1.12>ymax)ymax=p[1]*1.12}
+ const xmin=Math.max(0,xmax-(o.window||1e9));const X=v=>L+(v-xmin)/(xmax-xmin||1)*pw,Y=v=>T+ph-v/ymax*ph;
+ c.font='600 13px Nunito';c.fillStyle='#1d2a26';c.textAlign='right';
+ const ys=niceStep(ymax/4);for(let v=0;v<=ymax+1e-9;v+=ys){c.strokeStyle='rgba(0,0,0,.07)';c.beginPath();c.moveTo(L,Y(v));c.lineTo(L+pw,Y(v));c.stroke();c.fillText(+v.toFixed(2),L-8,Y(v)+4)}
+ c.textAlign='center';const xs=niceStep((xmax-xmin)/6);for(let v=Math.ceil(xmin/xs)*xs;v<=xmax;v+=xs)c.fillText(Math.round(v),X(v),h-18);
+ c.fillStyle='#5b6a63';c.fillText(o.xlab||'tempo',L+pw/2,h-2);c.save();c.translate(13,T+ph/2);c.rotate(-Math.PI/2);c.fillText(o.ylab||'',0,0);c.restore();
+ const labs=[],vis=[];
+ for(const s of series){const d=s.data.filter(p=>p[0]>=xmin);vis.push(d);if(d.length<2)continue;
+  const path=()=>{c.beginPath();c.moveTo(X(d[0][0]),Y(d[0][1]));for(let i=1;i<d.length;i++){const a=d[i-1],b=d[i],mx=(X(a[0])+X(b[0]))/2;c.quadraticCurveTo(X(a[0]),Y(a[1]),mx,(Y(a[1])+Y(b[1]))/2)}c.lineTo(X(d[d.length-1][0]),Y(d[d.length-1][1]))};
+  path();c.lineTo(X(d[d.length-1][0]),T+ph);c.lineTo(X(d[0][0]),T+ph);c.closePath();const g=c.createLinearGradient(0,T,0,T+ph);g.addColorStop(0,s.color+'40');g.addColorStop(1,s.color+'05');c.fillStyle=g;c.fill();
+  path();c.strokeStyle=s.color;c.lineWidth=s.w||3;c.lineJoin='round';c.lineCap='round';c.stroke();
+  const lp=d[d.length-1];c.fillStyle=s.color;c.beginPath();c.arc(X(lp[0]),Y(lp[1]),4.5,0,7);c.fill();labs.push({y:Y(lp[1]),x:X(lp[0]),s,v:lp[1]})}
+ labs.sort((a,b)=>a.y-b.y);for(let i=1;i<labs.length;i++)if(labs[i].y-labs[i-1].y<17)labs[i].y=labs[i-1].y+17;
+ c.textAlign='left';c.font='800 14px Nunito';for(const l of labs){c.fillStyle=l.s.color;c.fillText(l.s.name+' '+(o.fmt?o.fmt(l.v):Math.round(l.v)),l.x+8,Math.min(T+ph,l.y+5))}
+ const hx=cv._hx;if(hx!=null&&hx>=L&&hx<=L+pw){const xv=xmin+(hx-L)/pw*(xmax-xmin);const rows=[];let px=null;
+  series.forEach((s,k)=>{const d=vis[k];if(!d.length)return;let b=d[0];for(const p of d)if(Math.abs(p[0]-xv)<Math.abs(b[0]-xv))b=p;px=X(b[0]);c.fillStyle=s.color;c.beginPath();c.arc(X(b[0]),Y(b[1]),5,0,7);c.fill();rows.push([s.color,s.name+': '+(o.fmt?o.fmt(b[1]):Math.round(b[1]*10)/10)]);rows.t=b[0]});
+  if(px!=null){c.strokeStyle='rgba(0,0,0,.4)';c.lineWidth=1;c.beginPath();c.moveTo(px,T);c.lineTo(px,T+ph);c.stroke();
+   const lines=[(o.xlab||'tempo')+': '+Math.round(rows.t*10)/10,...rows.map(r=>r[1])];c.font='700 13px Nunito';const bw=Math.max(...lines.map(t=>c.measureText(t).width))+20,bh=lines.length*18+10;let bx=px+12;if(bx+bw>w-4)bx=px-12-bw;
+   c.fillStyle='rgba(20,30,28,.9)';c.beginPath();c.roundRect(bx,T+4,bw,bh,10);c.fill();c.fillStyle='#fff';lines.forEach((t,i)=>c.fillText(t,bx+10,T+22+i*18))}}}
+function tip(sc,x,y,html){const t=sc.querySelector('.tip');if(!html){t.hidden=true;return}t.innerHTML=html;t.hidden=false;const W=sc.clientWidth;t.style.left=Math.min(W-t.offsetWidth-6,Math.max(6,x-t.offsetWidth/2))+'px';t.style.top=Math.max(6,y-t.offsetHeight-14)+'px'}
+$('fs')&&($('fs').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch(e){$('fs').textContent='Tela cheia indisponível'}});
+let _lvT=0,_lvData=null;
+function lvState(o,force){const n=performance.now();if(!force&&n-_lvT<300)return;_lvT=n;try{parent.postMessage({lv:'st',s:o},'*')}catch(e){}}
+function lvData(fn){_lvData=fn}
+addEventListener('message',e=>{const d=e.data;if(!d||d.lvCmd!=='data')return;let tab=null,img=null;try{tab=_lvData?_lvData():null}catch(x){}try{const c=document.getElementById('ch');if(c)img=c.toDataURL('image/png')}catch(x){}try{parent.postMessage({lv:'data',tab,img,title:document.title},'*')}catch(x){}});
+const nf=v=>typeof v==='number'?String(Math.round(v*100)/100).replace('.',','):v;
+
+/* ===== Vídeo (todos os simuladores) e 3D realista (Three.js do CDN; sem internet fica no 2D) ===== */
+const LV3D_SRC='https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js';
+const LVX={mode:'2d',gl:null,hud:null,rec:null,home:null};
+(function(){const sc=document.getElementById('sc');if(!sc)return;
+ const st=document.createElement('style');st.textContent=`
+.v3bar{position:absolute;right:8px;top:8px;z-index:4;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;max-width:70%}
+.v3bar button{min-height:40px;padding:6px 12px;background:rgba(255,255,255,.93);color:#1d2a26;box-shadow:0 2px 10px rgba(0,0,0,.2);font-size:15px}
+.v3bar button.rec{background:#c62828;color:#fff}
+.v3c{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+.v3c:active{cursor:grabbing}
+.v3hud{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.v3hint{position:absolute;left:10px;bottom:10px;z-index:2;font:700 13px Nunito,sans-serif;color:#fff;background:rgba(0,0,0,.5);padding:5px 10px;border-radius:10px;pointer-events:none;transition:opacity 1s}
+.v3zoom{position:absolute;right:8px;bottom:10px;z-index:4;display:grid;gap:6px}
+.v3zoom button{min-height:40px;width:44px;padding:0;font-size:22px;background:rgba(255,255,255,.93);box-shadow:0 2px 10px rgba(0,0,0,.2)}
+.v3msg{position:absolute;left:50%;top:10px;transform:translateX(-50%);z-index:5;background:rgba(20,30,28,.92);color:#fff;font:700 14px Nunito,sans-serif;padding:8px 14px;border-radius:12px;max-width:80%;text-align:center}
+.sc.is3d #cv{min-height:min(68vh,540px)}
+@media(max-width:560px){.v3bar{right:6px;top:6px;gap:4px}.v3bar button{min-height:36px;padding:4px 9px;font-size:13px}.v3zoom button{min-height:36px;width:40px}}
+.v3load{position:absolute;left:10px;top:10px;z-index:4;background:rgba(255,255,255,.93);font:700 13px Nunito,sans-serif;padding:6px 10px;border-radius:10px}`;
+ document.head.appendChild(st);
+ const bar=document.createElement('div');bar.className='v3bar';
+ bar.innerHTML='<button id="v3t" hidden>Ver em 2D</button><button id="v3h" hidden>Centralizar</button><button id="vrec" title="Grava a animação como vídeo">● Gravar vídeo</button>';
+ sc.appendChild(bar);
+ document.getElementById('vrec').onclick=()=>LVX.rec?recStop():recStart();
+})();
+function lvMsg(t,ms){const sc=$('sc');let m=sc.querySelector('.v3msg');if(!t){m&&m.remove();return}if(!m){m=document.createElement('div');m.className='v3msg';sc.appendChild(m)}m.textContent=t;clearTimeout(m._t);if(ms)m._t=setTimeout(()=>m.remove(),ms)}
+function recStart(){if(!window.MediaRecorder||!HTMLCanvasElement.prototype.captureStream){lvMsg('Este navegador não grava vídeo. Use o Chrome ou o Edge.',4000);return}
+ const sc=$('sc'),W=sc.clientWidth,H=sc.clientHeight,k=Math.min(2,1280/W,1280/H)||1;
+ const rc=document.createElement('canvas');rc.width=Math.round(W*k/2)*2;rc.height=Math.round(H*k/2)*2;const x=rc.getContext('2d');
+ const mime=['video/mp4;codecs=avc1.42E01E','video/mp4','video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'].find(m=>{try{return MediaRecorder.isTypeSupported(m)}catch(e){return false}});
+ let mr;try{mr=new MediaRecorder(rc.captureStream(30),mime?{mimeType:mime,videoBitsPerSecond:6e6}:{})}catch(e){lvMsg('Não foi possível gravar aqui.',4000);return}
+ const ch=[],bg=getComputedStyle(sc).backgroundColor,t0=performance.now();mr.ondataavailable=e=>e.data.size&&ch.push(e.data);
+ mr.onstop=()=>{const type=mr.mimeType||mime||'video/webm';lvSaveVideo(new Blob(ch,{type}),type.includes('mp4')?'mp4':'webm')};
+ const R={mr,raf:0};LVX.rec=R;const b=$('vrec');b.classList.add('rec');
+ const fr=()=>{R.raf=requestAnimationFrame(fr);x.fillStyle=bg;x.fillRect(0,0,rc.width,rc.height);
+  const src=LVX.mode==='3d'?[LVX.gl,LVX.hud]:[$('cv')];for(const c of src)if(c&&c.width)x.drawImage(c,0,0,rc.width,rc.height);
+  x.font=`800 ${Math.round(14*k)}px Nunito,sans-serif`;x.fillStyle='rgba(0,0,0,.45)';const tt=document.title;x.fillRect(0,rc.height-26*k,x.measureText(tt).width+20*k,26*k);x.fillStyle='#fff';x.fillText(tt,10*k,rc.height-8*k);
+  const s=(performance.now()-t0)/1000;b.textContent='■ Parar '+Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');if(s>120)recStop()};
+ fr();mr.start(500)}
+function recStop(){const R=LVX.rec;if(!R)return;LVX.rec=null;cancelAnimationFrame(R.raf);try{R.mr.stop()}catch(e){}const b=$('vrec');b.classList.remove('rec');b.textContent='● Gravar vídeo'}
+let _vidWait=null;
+function lvSaveVideo(blob,ext){const d=new Date(),p=n=>String(n).padStart(2,'0');
+ const name=(document.title||'simulador').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^\w]+/g,'-').toLowerCase()+'-'+d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+'-'+p(d.getHours())+p(d.getMinutes())+'.'+ext;
+ const local=()=>{try{const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),8000);lvMsg('Vídeo pronto: '+name,5000)}catch(e){lvMsg('Não foi possível salvar o vídeo aqui.',5000)}};
+ if(parent===window)return local();
+ lvMsg('Salvando o vídeo…');try{parent.postMessage({lv:'video',blob,name},'*')}catch(e){return local()}
+ clearTimeout(_vidWait);_vidWait=setTimeout(local,5000)}
+addEventListener('message',e=>{const d=e.data;if(!d||d.lvCmd!=='saved')return;clearTimeout(_vidWait);lvMsg(d.ok?'Vídeo salvo: '+d.name:'Não foi possível salvar o vídeo aqui.',5000)});
+
+/* ---- utilidades 3D ---- */
+function lvNoise(size,scale,oct,sx,sy){// textura de ruído (cinza) para relevo e rugosidade
+ const c=document.createElement('canvas');c.width=c.height=size;const x=c.getContext('2d'),im=x.createImageData(size,size);
+ const G=256,g=new Float32Array(G*G);for(let i=0;i<g.length;i++)g[i]=Math.random();
+ const v=(px,py)=>{const x0=Math.floor(px),y0=Math.floor(py),fx=px-x0,fy=py-y0,s=t=>t*t*(3-2*t),a=(i,j)=>g[((j&255)*G)+(i&255)];
+  return a(x0,y0)*(1-s(fx))*(1-s(fy))+a(x0+1,y0)*s(fx)*(1-s(fy))+a(x0,y0+1)*(1-s(fx))*s(fy)+a(x0+1,y0+1)*s(fx)*s(fy)};
+ for(let j=0;j<size;j++)for(let i=0;i<size;i++){let n=0,amp=.5,f=scale/size;for(let o=0;o<oct;o++){n+=amp*v(i*f*(sx||1)*(1<<o),j*f*(sy||1)*(1<<o));amp*=.5}
+  const q=(j*size+i)*4;im.data[q]=im.data[q+1]=im.data[q+2]=Math.max(0,Math.min(255,n*255));im.data[q+3]=255}
+ x.putImageData(im,0,0);return c}
+async function lv3d(o){const sc=$('sc');if(!sc)return null;
+ const ld=document.createElement('div');ld.className='v3load';ld.textContent='Carregando 3D…';sc.appendChild(ld);
+ let T;try{T=await import(LV3D_SRC)}catch(e){ld.textContent='Sem internet: mostrando em 2D';setTimeout(()=>ld.remove(),4000);return null}
+ const gl=document.createElement('canvas');gl.className='v3c';gl.setAttribute('role','img');gl.setAttribute('aria-label',($('cv').getAttribute('aria-label')||'Simulação')+', em 3D. Arraste para girar e use dois dedos para ampliar.');
+ let R;try{R=new T.WebGLRenderer({canvas:gl,antialias:true,preserveDrawingBuffer:true,powerPreference:'high-performance'})}catch(e){ld.textContent='3D indisponível neste aparelho';setTimeout(()=>ld.remove(),4000);return null}
+ ld.remove();const tipEl=sc.querySelector('.tip');sc.insertBefore(gl,tipEl);const hud=document.createElement('canvas');hud.className='v3hud';sc.insertBefore(hud,tipEl);
+ R.setPixelRatio(Math.min(2,devicePixelRatio||1));R.outputColorSpace=T.SRGBColorSpace;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=o.exposure||1;
+ const S=new T.Scene();S.background=new T.Color(o.bg||'#14232b');if(o.fog)S.fog=new T.FogExp2(o.bg,o.fog);
+ if(!o.noEnv){const e=new T.Scene(),bx=new T.BoxGeometry(1,1,1);const room=new T.Mesh(new T.BoxGeometry(12,12,12),new T.MeshBasicMaterial({color:o.envColor||'#5a6670',side:T.BackSide}));e.add(room);
+  const L=(p,s,i,c)=>{const m=new T.Mesh(bx,new T.MeshBasicMaterial({color:new T.Color(c||'#fff').multiplyScalar(i)}));m.position.set(...p);m.scale.set(...s);e.add(m)};
+  L([0,5.8,0],[7,.1,7],4);L([-5.8,1,1],[.1,4,6],2.4,'#ffe6cc');L([5.8,0,-1],[.1,3,4],1.6,'#cfe6ff');L([0,-1,5.8],[5,3,.1],1,'#ffffff');
+  const pm=new T.PMREMGenerator(R);S.environment=pm.fromScene(e,.03).texture;pm.dispose()}
+ S.add(new T.HemisphereLight(o.sky||'#eaf4ff',o.ground||'#40302c',o.hemi??.7));
+ const key=new T.DirectionalLight('#fff6ea',o.key??2.4);key.position.set(3,5,4);S.add(key);
+ const rim=new T.DirectionalLight('#a9d4ff',o.rim??1.3);rim.position.set(-4,2,-5);S.add(rim);
+ const cam=new T.PerspectiveCamera(o.fov||38,1,.05,300);
+ const V={th:o.th??.35,ph:o.ph??1.3,d:o.d??6,tg:new T.Vector3(...(o.tg||[0,0,0]))},H0={th:V.th,ph:V.ph,d:V.d,tg:V.tg.clone()};
+ const tex=(c,rep)=>{const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;if(rep)t.repeat.set(rep,rep);return t};
+ const C={T,S,cam,R,V,hud,tex,noise:(...a)=>tex(lvNoise(...a)),now:0,picks:[]};
+ const api=o.build(C)||{};
+ let W=1,Hh=1,DF=1,moved=false;const hx=hud.getContext('2d');
+ function size(){W=sc.clientWidth;Hh=sc.clientHeight;if(!W||!Hh)return;R.setSize(W,Hh,false);cam.aspect=W/Hh;cam.updateProjectionMatrix();DF=Math.max(1,1.3/(W/Hh))**.8;if(!moved)V.d=H0.d*DF;const dp=Math.min(2,devicePixelRatio||1);hud.width=W*dp;hud.height=Hh*dp;hx.setTransform(dp,0,0,dp,0,0)}
+ const ro3=new ResizeObserver(size);ro3.observe(sc);
+ const pv=new T.Vector3();
+ function proj(p){pv.copy(p).project(cam);return[(pv.x+1)/2*W,(1-pv.y)/2*Hh,pv.z<1]}
+ function label(x,y,t,ax,ay){hx.font='800 14px Nunito,sans-serif';const w=hx.measureText(t).width+16;let lx=ax??x,ly=ay??y-28;lx=Math.max(w/2+4,Math.min(W-w/2-4,lx));ly=Math.max(14,Math.min(Hh-14,ly));
+  hx.strokeStyle='rgba(255,255,255,.85)';hx.lineWidth=1.5;hx.beginPath();hx.moveTo(x,y);hx.lineTo(lx,ly);hx.stroke();hx.fillStyle='#fff';hx.beginPath();hx.arc(x,y,3,0,7);hx.fill();
+  hx.fillStyle='rgba(15,22,26,.82)';hx.beginPath();hx.roundRect(lx-w/2,ly-12,w,24,12);hx.fill();hx.fillStyle='#fff';hx.textAlign='center';hx.fillText(t,lx,ly+5)}
+ let last=performance.now(),idle=0;
+ function frame(n){requestAnimationFrame(frame);const dt=Math.min(.1,(n-last)/1000);last=n;if(LVX.mode!=='3d'||!W)return;C.now+=dt;idle+=dt;
+  if(o.spin&&idle>4&&!drag)V.th+=dt*o.spin;
+  if(api.update)api.update(dt,C.now);
+  V.ph=Math.max(.15,Math.min(Math.PI-.15,V.ph));V.d=Math.max(o.minD||1.5,Math.min(o.maxD||40,V.d));
+  cam.position.set(V.tg.x+V.d*Math.sin(V.ph)*Math.sin(V.th),V.tg.y+V.d*Math.cos(V.ph),V.tg.z+V.d*Math.sin(V.ph)*Math.cos(V.th));cam.lookAt(V.tg);
+  R.render(S,cam);hx.clearRect(0,0,W,Hh);
+  if(api.labels){const col={L:[],R:[]};for(const l of api.labels()){const[x,y,ok]=proj(l.p);if(!ok)continue;if(l.side){const sd=l.side==='auto'?(x<proj(V.tg)[0]?'L':'R'):l.side;col[sd].push([x,y,l.t])}else label(x,y,l.t,l.dx!=null?x+l.dx:null,l.dy!=null?y+l.dy:null)}
+   for(const sd of['L','R']){const a=col[sd].sort((p,q)=>p[1]-q[1]);let yy=-1e9;const gap=27;a.forEach(q=>{q[3]=Math.max(q[1],yy+gap);yy=q[3]});const over=yy-(Hh-16);if(over>0){a.forEach(q=>q[3]-=over);for(let i=1;i<a.length;i++)a[i][3]=Math.max(a[i][3],a[i-1][3]+gap)}
+    hx.font='800 14px Nunito,sans-serif';for(const q of a){const w=hx.measureText(q[2]).width+16;label(q[0],q[1],q[2],sd==='L'?Math.max(w/2+6,Math.min(q[0]-40,W*.2)):Math.min(W-w/2-6,Math.max(q[0]+40,W*.8)),q[3])}}}
+  if(api.hud)api.hud(hx,W,Hh)}
+ // controles: arrastar gira, pinça/roda amplia, toque mostra informação
+ const pts=new Map();let drag=false,down=null,pd=0;
+ gl.addEventListener('pointerdown',e=>{moved=true;gl.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);idle=0;if(pts.size===1)down=[e.clientX,e.clientY,performance.now()];drag=true;if(pts.size===2){const[a,b]=[...pts.values()];pd=Math.hypot(a[0]-b[0],a[1]-b[1])}});
+ gl.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;const p=pts.get(e.pointerId);const dx=e.clientX-p[0],dy=e.clientY-p[1];pts.set(e.pointerId,[e.clientX,e.clientY]);idle=0;
+  if(pts.size===1){V.th-=dx*.008;V.ph-=dy*.008}else if(pts.size===2){const[a,b]=[...pts.values()];const d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pd)V.d*=pd/d;pd=d;down=null}});
+ const up=e=>{pts.delete(e.pointerId);if(!pts.size)drag=false;if(down&&e.type==='pointerup'&&Math.hypot(e.clientX-down[0],e.clientY-down[1])<7&&performance.now()-down[2]<600)pick(e);down=null;pd=0};
+ gl.addEventListener('pointerup',up);gl.addEventListener('pointercancel',up);
+ gl.addEventListener('wheel',e=>{e.preventDefault();moved=true;idle=0;V.d*=Math.exp(e.deltaY*.0012)},{passive:false});
+ const rc=new T.Raycaster(),m2=new T.Vector2();
+ function pick(e){const r=gl.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;m2.set(x/r.width*2-1,-(y/r.height)*2+1);rc.setFromCamera(m2,cam);
+  const hit=rc.intersectObjects(C.picks,true).find(h=>{let q=h.object;while(q&&!q.userData.tip)q=q.parent;return q&&q.visible&&(h.tipOf=q)});
+  if(!hit)return tip(sc,0,0,'');const t=hit.tipOf.userData.tip;tip(sc,x,y,typeof t==='function'?t(hit):t)}
+ const zm=document.createElement('div');zm.className='v3zoom';zm.innerHTML='<button aria-label="Aproximar">+</button><button aria-label="Afastar">−</button>';sc.appendChild(zm);
+ zm.children[0].onclick=()=>{V.d*=.82;idle=0;moved=true};zm.children[1].onclick=()=>{V.d/=.82;idle=0;moved=true};
+ const hint=document.createElement('div');hint.className='v3hint';hint.textContent='Arraste para girar · pinça ou + − para ampliar · toque nas partes';sc.appendChild(hint);setTimeout(()=>hint.style.opacity=0,7000);setTimeout(()=>hint.remove(),8500);
+ LVX.gl=gl;LVX.hud=hud;
+ function setMode(m){LVX.mode=m;const on=m==='3d';gl.style.display=hud.style.display=zm.style.display=on?'':'none';$('cv').style.visibility=on?'hidden':'';sc.classList.toggle('is3d',on);$('v3t').textContent=on?'Ver em 2D':'Ver em 3D';$('v3h').hidden=!on;tip(sc,0,0,'')}
+ $('v3t').hidden=false;$('v3t').onclick=()=>setMode(LVX.mode==='3d'?'2d':'3d');
+ $('v3h').onclick=()=>{Object.assign(V,{th:H0.th,ph:H0.ph,d:H0.d*DF});V.tg.copy(H0.tg)};
+ setMode('3d');size();requestAnimationFrame(frame);return C}
+
+{
+const ATV=[['repouso',0],['caminhada',.35],['corrida',.7],['sprint',.95]];
+let atv=0,cond=0,hr=72,run=true,t=0,hist=[],G,last=performance.now(),beat=0,parts=[],ecg=[];
+function fmax(){return 220-+$('I').value}
+function rest(){return cond?56:74}
+function sv(){const a=ATV[atv][1];return (cond?90:68)+a*(cond?30:18)}
+function target(){const a=ATV[atv][1];return rest()+(fmax()-rest())*a*(cond?.95:1)}
+const loopPts=(w,h)=>{const cx=w/2,cy=h*.52;return{cx,cy,lung:[cx,h*.13],body:[cx,h*.9]}};
+function mkParts(){parts=[];for(let i=0;i<70;i++)parts.push({p:Math.random(),side:i%2})}
+function step(dt){t+=dt;const tg=target();hr+=(tg-hr)*Math.min(1,dt/(cond?6:9));beat+=dt*hr/60;
+  const flow=hr*sv()/1000/5;for(const p of parts){p.p=(p.p+dt*flow*.09)%1}
+  ecg.push(ecgV(beat%1));if(ecg.length>240)ecg.shift();
+  if(!hist.length||t-hist[hist.length-1][0]>=.25){hist.push([t,hr]);if(hist.length>3000)hist.shift();chart()}
+  lvState({hr,atv,cond,idade:+$('I').value,dc:hr*sv()/1000,sv:sv()});$('bpm').textContent=Math.round(hr);$('vs').textContent=Math.round(sv())+' mL';$('dc').textContent=(hr*sv()/1000).toFixed(1).replace('.',',')+' L/min';$('fmax').textContent=fmax()}
+function ecgV(f){return f<.08?Math.sin(f/.08*Math.PI)*.15:f<.16?0:f<.18?-.15:f<.21?1:f<.24?-.3:f<.4?0:f<.55?Math.sin((f-.4)/.15*Math.PI)*.28:0}
+function chart(){lineChart($('ch'),[{name:'bpm',color:'#c0263a',data:hist}],{ymax:220,xlab:'tempo (s)',ylab:'batimentos por minuto',window:90,right:90,xmin:30})}
+function path(w,h,side,p){const L=loopPts(w,h),{cx,cy}=L;// side 0: circulação pulmonar, 1: sistêmica
+  const r=side?[cx+w*.34,cy+h*.2]:[cx-w*.3,cy-h*.18];const q=p<.5?p*2:(p-.5)*2;
+  const A=side?[cx+28,cy+10]:[cx-22,cy-18],B=side?L.body:L.lung,Cc=side?[cx-28,cy+18]:[cx+22,cy-22];
+  const P0=p<.5?A:B,P2=p<.5?B:Cc,C1=p<.5?[side?cx+w*.38:cx-w*.32,side?cy:cy-h*.05]:[side?cx-w*.38:cx+w*.32,side?cy+h*.1:cy-h*.1];
+  return[(1-q)**2*P0[0]+2*(1-q)*q*C1[0]+q*q*P2[0],(1-q)**2*P0[1]+2*(1-q)*q*C1[1]+q*q*P2[1]]}
+let hits=[];
+function draw(){if(!G)return;const{c,w,h}=G;c.clearRect(0,0,w,h);const L=loopPts(w,h),{cx,cy}=L;const k=Math.min(w,h)/400;hits=[];
+  // vasos
+  for(const side of[0,1])for(const half of[0,1]){c.strokeStyle=(side===0?half===0:half===1)?'rgba(70,110,200,.28)':'rgba(200,40,60,.28)';c.lineWidth=16*k;c.lineCap='round';c.beginPath();for(let i=0;i<=30;i++){const pp=half*.5+i/60;const [x,y]=path(w,h,side,Math.min(.999,pp));i?c.lineTo(x,y):c.moveTo(x,y)}c.stroke()}
+  // pulmões
+  for(const sd of[-1,1]){const g=c.createRadialGradient(L.lung[0]+sd*40*k,L.lung[1],5,L.lung[0]+sd*40*k,L.lung[1],60*k);g.addColorStop(0,'#f7b8c0');g.addColorStop(1,'#d97a8a');c.fillStyle=g;c.beginPath();c.ellipse(L.lung[0]+sd*42*k,L.lung[1]+6*k,32*k,48*k*(1+.04*Math.sin(t*1.5)),sd*.2,0,7);c.fill()}
+  hits.push({x:L.lung[0],y:L.lung[1],t:'<b>Pulmões</b><br>O sangue troca gás carbônico por oxigênio e volta ao coração pelo lado esquerdo.'});
+  // corpo/músculos
+  c.fillStyle='#e8a87c';c.beginPath();c.roundRect(L.body[0]-90*k,L.body[1]-20*k,180*k,36*k,18*k);c.fill();c.fillStyle='#9c4a2a';c.font=`800 ${14*k+4}px Nunito`;c.textAlign='center';c.fillText('músculos e órgãos',L.body[0],L.body[1]+4*k);
+  hits.push({x:L.body[0],y:L.body[1],t:'<b>Corpo</b><br>As células usam o oxigênio para liberar energia. No exercício, os músculos pedem muito mais.'});
+  c.fillStyle='#9c2a3a';c.fillText('pulmões',L.lung[0],L.lung[1]+72*k);
+  // partículas
+  for(const p of parts){const [x,y]=path(w,h,p.side,p.p);const oxy=p.side===1?p.p<.5:p.p>=.5;c.fillStyle=oxy?'#d62839':'#3d5a9e';c.beginPath();c.ellipse(x,y,5*k,3.4*k,0,0,7);c.fill()}
+  // coração
+  const f=beat%1,sq=f<.12?Math.sin(f/.12*Math.PI)*.06:f>.2&&f<.42?Math.sin((f-.2)/.22*Math.PI)*.12:0;
+  c.save();c.translate(cx,cy);c.scale(k*(1-sq),k*(1-sq*.6));
+  c.fillStyle='#4b6fb5';c.beginPath();c.moveTo(0,-40);c.bezierCurveTo(-30,-70,-80,-45,-70,0);c.bezierCurveTo(-62,35,-20,60,0,80);c.closePath();c.fill();
+  c.fillStyle='#c0263a';c.beginPath();c.moveTo(0,-40);c.bezierCurveTo(30,-70,80,-45,70,0);c.bezierCurveTo(62,35,20,60,0,80);c.closePath();c.fill();
+  c.strokeStyle='rgba(255,255,255,.6)';c.lineWidth=2;c.beginPath();c.moveTo(-40,-5);c.lineTo(40,-5);c.moveTo(0,-38);c.lineTo(0,78);c.stroke();
+  c.fillStyle='rgba(255,255,255,.85)';c.font='800 11px Nunito';c.textAlign='center';c.fillText('AD',-36,-20);c.fillText('VD',-30,28);c.fillText('AE',36,-20);c.fillText('VE',30,28);
+  c.restore();
+  hits.push({x:cx-30*k,y:cy-20*k,t:'<b>Átrio direito (AD)</b><br>Recebe o sangue pobre em oxigênio que volta do corpo.'},{x:cx-30*k,y:cy+28*k,t:'<b>Ventrículo direito (VD)</b><br>Bombeia o sangue para os pulmões.'},{x:cx+30*k,y:cy-20*k,t:'<b>Átrio esquerdo (AE)</b><br>Recebe o sangue oxigenado dos pulmões.'},{x:cx+30*k,y:cy+28*k,t:'<b>Ventrículo esquerdo (VE)</b><br>A parede mais grossa: bombeia sangue para o corpo todo.'});
+  // eletrocardiograma
+  const ex=w*.04,ey=h*.08,ew=w*.26,eh=h*.12;c.fillStyle='rgba(20,30,28,.85)';c.beginPath();c.roundRect(ex,ey-eh*.6,ew,eh*1.4,10);c.fill();c.strokeStyle='#5cf28b';c.lineWidth=2;c.beginPath();ecg.forEach((v,i)=>{const x=ex+8+i/240*(ew-16),y=ey+eh*.3-v*eh*.55;i?c.lineTo(x,y):c.moveTo(x,y)});c.stroke();
+  c.fillStyle='#5cf28b';c.font=`800 ${12*k+4}px Nunito`;c.textAlign='left';c.fillText('♥ '+Math.round(hr)+' bpm',ex+10,ey-eh*.6+18*k+2)}
+function loop(n){const dt=Math.min(.1,(n-last)/1000);last=n;if(run)step(dt);draw();requestAnimationFrame(loop)}
+function size(){G=fit($('cv'),.62,280);chart()}
+new ResizeObserver(size).observe($('sc'));
+const seg=(id,fn)=>$(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;fn(+b.dataset.v);for(const x of $(id).children)x.classList.toggle('on',x===b)};
+seg('atv',v=>atv=v);seg('cond',v=>cond=v);
+$('I').oninput=()=>{$('vI').textContent=$('I').value+' anos'};
+$('play').onclick=()=>{run=!run;$('play').textContent=run?'Pausar':'Continuar'};$('rst').onclick=()=>{hist=[];t=0;chart()};
+$('cv').onclick=e=>{const r=$('cv').getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let b=null,bd=60;for(const q of hits){const d=Math.hypot(q.x-x,q.y-y);if(d<bd){bd=d;b=q}}tip($('sc'),x,y,b?b.t:'')};
+lvData(()=>({cols:['tempo (s)','batimentos por minuto'],rows:hist.map(p=>[nf(p[0]),Math.round(p[1])])}));mkParts();requestAnimationFrame(loop);
+//3D-START
+lv3d({bg:'#1b1012',fog:.03,envColor:'#6a5048',d:9.6,ph:1.42,th:.15,tg:[0,-.25,0],minD:3,maxD:20,build(C){const{T,S}=C;const lerp=(a,b,k)=>a+(b-a)*k;const V3=(x,y,z)=>new T.Vector3(x,y,z);
+ S.add(new T.Mesh(new T.SphereGeometry(50,24,12),new T.MeshBasicMaterial({color:'#221416',side:T.BackSide,fog:false})));
+ const fiber=C.noise(256,10,4,1,8),sponge=C.noise(256,40,4),fine=C.noise(256,80,2);
+ // coração: esfera deformada em forma anatômica (átrios, ventrículos, sulcos)
+ const heart=new T.Group();heart.rotation.set(.2,-.35,.45);S.add(heart);
+ const B=[[[-.8,.5,.3],.2,.35],[[-.25,-.2,.95],.08,.4],[[.62,.62,.38],.14,.16],[[.25,.55,-.8],.12,.3],[[-.55,.6,-.45],.12,.3],[[.2,-.6,.5],.05,.4]];
+ const groove=[];for(let i=0;i<=24;i++){const t=i/24;const d=V3(.08+.2*t,.62-1.55*t,.78-.35*t).normalize();groove.push(d)}
+ function rad(d){let r=1;for(const[b,a,s]of B){const c=d.x*b[0]+d.y*b[1]+d.z*b[2],l=Math.hypot(...b);r+=a*Math.exp(-(1-c/l)/(s*s)*.5)}
+  let gm=0;for(const g of groove){const c=d.dot(g);if(c>gm)gm=c}r-=.05*Math.exp(-(1-gm)/.004);r-=.045*Math.exp(-((d.y-.38)**2)/.006);return r}
+ function surf(d){d=d.clone().normalize();const r=rad(d);let x=d.x*r,y=d.y*r*1.2,z=d.z*r*.82;if(y<0){const k=1+y*.62+.12*y*y;x*=k;z*=k;y*=1.3}return V3(x,y,z)}
+ const hg=new T.SphereGeometry(1,128,96),hp=hg.attributes.position;for(let i=0;i<hp.count;i++){const v=surf(V3(hp.getX(i),hp.getY(i),hp.getZ(i)));hp.setXYZ(i,v.x,v.y,v.z)}hg.computeVertexNormals();
+ const myo=new T.MeshPhysicalMaterial({color:'#8c1d22',roughness:.38,clearcoat:.7,clearcoatRoughness:.22,sheen:.6,sheenColor:new T.Color('#ff8a8a'),bumpMap:fiber,bumpScale:2.2});
+ const hm=new T.Mesh(hg,myo);heart.add(hm);
+ // gordura e artérias coronárias nos sulcos
+ const fat=new T.MeshPhysicalMaterial({color:'#cfa64e',roughness:.6,clearcoat:.5,bumpMap:sponge,bumpScale:2}),art=new T.MeshPhysicalMaterial({color:'#c0151f',roughness:.3,clearcoat:.8}),vein=new T.MeshPhysicalMaterial({color:'#47306e',roughness:.35,clearcoat:.8});
+ const onS=(ds,k)=>new T.CatmullRomCurve3(ds.map(d=>surf(d).multiplyScalar(k)));
+ heart.add(new T.Mesh(new T.TubeGeometry(onS(groove,1.0),60,.045,10),fat),new T.Mesh(new T.TubeGeometry(onS(groove,1.04),60,.028,8),art));
+ const ring=[];for(let i=0;i<=20;i++){const a=-.3+i/20*2.6;ring.push(V3(Math.cos(a+Math.PI/2)*-1,.38,Math.sin(a+Math.PI/2)).normalize())}
+ heart.add(new T.Mesh(new T.TubeGeometry(onS(ring,.99),60,.04,10),fat),new T.Mesh(new T.TubeGeometry(onS(ring,1.04),60,.026,8),art));
+ for(let j=0;j<5;j++){const st=groove[4+j*4],br=[];for(let i=0;i<6;i++)br.push(st.clone().add(V3((j%2?-1:1)*i*.07,-i*.06,0)).normalize());heart.add(new T.Mesh(new T.TubeGeometry(onS(br,1.025),20,.014,6),j%2?vein:art))}
+ // circulação: vasos transparentes com hemácias passando
+ const H=(x,y,z)=>V3(x,y,z);
+ const P={aorta:[H(.15,.75,0),H(.05,1.55,.05),H(.45,2.05,-.25),H(.95,1.7,-.7),H(1.0,.5,-1.0),H(.8,-1.6,-.9),H(.45,-2.7,-.2)],
+  cava:[H(-.45,-2.7,-.2),H(-.9,-1.7,-.3),H(-.95,-.5,0),H(-.85,.25,.25)],
+  arL:[H(-.2,.25,.75),H(.05,1.05,.75),H(.35,1.5,.4),H(1.2,1.6,0),H(2.0,1.3,-.2)],arR:[H(-.2,.25,.75),H(.05,1.05,.75),H(.2,1.5,.35),H(-.9,1.65,-.15),H(-2.0,1.3,-.2)],
+  veL:[H(1.9,.8,-.3),H(1.1,.7,-.7),H(.5,.6,-.7)],veR:[H(-1.9,.8,-.3),H(-1.1,.75,-.8),H(.3,.6,-.75)]};
+ const cur={};for(const k in P)cur[k]=new T.CatmullRomCurve3(P[k]);
+ const vm=(c)=>new T.MeshPhysicalMaterial({color:c,roughness:.2,clearcoat:1,transparent:true,opacity:.42,depthWrite:false,side:T.DoubleSide});
+ const vR=vm('#d0303c'),vB=vm('#3d5cc0');
+ const tube=(k,r,m,tip)=>{const me=new T.Mesh(new T.TubeGeometry(cur[k],90,r,16),m);me.renderOrder=3;me.userData.tip=tip;S.add(me);return me};
+ const vt=[tube('aorta',.14,vR,'<b>Artéria aorta</b><br>A maior artéria: leva o sangue rico em oxigênio do ventrículo esquerdo para o corpo todo.'),tube('cava',.13,vB,'<b>Veia cava</b><br>Traz o sangue pobre em oxigênio do corpo de volta ao átrio direito.'),
+  tube('arL',.1,vB,'<b>Artéria pulmonar</b><br>Leva o sangue pobre em oxigênio do ventrículo direito aos pulmões.'),tube('arR',.1,vB,'<b>Artéria pulmonar</b><br>Leva o sangue pobre em oxigênio do ventrículo direito aos pulmões.'),
+  tube('veL',.08,vR,'<b>Veias pulmonares</b><br>Trazem o sangue oxigenado dos pulmões ao átrio esquerdo.'),tube('veR',.08,vR,'<b>Veias pulmonares</b><br>Trazem o sangue oxigenado dos pulmões ao átrio esquerdo.')];
+ const svc=new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3([H(-.85,2.4,-.05),H(-.88,1.4,.05),H(-.85,.5,.25)]),30,.12,16),vB);svc.renderOrder=3;svc.userData.tip='<b>Veia cava superior</b><br>Traz o sangue da cabeça e dos braços ao átrio direito.';S.add(svc);
+ // pulmões e traqueia
+ const lungs=[-1,1].map(sd=>{const g=new T.SphereGeometry(1,64,48),p=g.attributes.position;for(let i=0;i<p.count;i++){let x=p.getX(i),y=p.getY(i),z=p.getZ(i);const top=y>0?1-y*.45:1;x*=.8*top;z*=.75*top;y*=1.35;if(x*sd<0)x*=.45;if(y<-.9)y=-.9-(y+.9)*.3;const notch=Math.exp(-((y-.1+x*sd*.4)**2)/.004)*.06;x*=1-notch;z*=1-notch;p.setXYZ(i,x,y,z)}g.computeVertexNormals();
+  const m=new T.Mesh(g,new T.MeshPhysicalMaterial({color:'#e08a96',roughness:.7,sheen:1,sheenColor:new T.Color('#ffd0d6'),bumpMap:sponge,bumpScale:3,transparent:true,opacity:.86}));m.position.set(sd*2.05,1.05,-.35);m.userData.tip='<b>Pulmões</b><br>O sangue troca gás carbônico por oxigênio nos alvéolos e volta ao coração pelo lado esquerdo.';S.add(m);return m});
+ const trm=new T.MeshPhysicalMaterial({color:'#ead8c6',roughness:.5,clearcoat:.3,bumpMap:C.noise(64,2,2,1,24),bumpScale:4});
+ S.add(new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3([H(0,3.1,-.45),H(0,2.2,-.45),H(.02,1.85,-.45)]),20,.11,14),trm));
+ for(const sd of[-1,1])S.add(new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3([H(0,1.85,-.45),H(sd*.6,1.55,-.45),H(sd*1.4,1.25,-.4)]),20,.075,12),trm));
+ // corpo: músculos que recebem o sangue
+ const mg=new T.BoxGeometry(2.6,.5,1.1,24,6,12);{const p=mg.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i);const f=1-Math.pow(Math.abs(x)/1.3,6)*.4;p.setXYZ(i,x,y*f,z*f)}mg.computeVertexNormals()}
+ const musc=new T.Mesh(mg,new T.MeshPhysicalMaterial({color:'#a23a30',roughness:.45,clearcoat:.5,sheen:.5,sheenColor:new T.Color('#ff9a80'),bumpMap:C.noise(256,6,4,10,1),bumpScale:3}));musc.position.set(0,-2.95,-.2);S.add(musc);
+ musc.userData.tip='<b>Corpo (músculos e órgãos)</b><br>As células usam o oxigênio para liberar energia. No exercício, os músculos pedem muito mais.';
+ // hemácias
+ const N=parts.length,rb=new T.InstancedMesh(new T.CylinderGeometry(.065,.065,.028,16),new T.MeshPhysicalMaterial({roughness:.35,clearcoat:.6}),N);S.add(rb);const red=new T.Color('#e0202c'),blue=new T.Color('#3a58b8');
+ const dm=new T.Object3D(),tmp=V3(0,0,0);
+ function at(pp,i){const side=pp.side,p=pp.p;if(side===1){if(p<.5)return cur.aorta.getPointAt(p*2);const q=(p-.5)*2;if(q<.12)return V3(lerp(.45,-.45,q/.12),-2.95+Math.sin(q*60)*.08,-.2+Math.cos(q*40)*.2);return cur.cava.getPointAt((q-.12)/.88)}
+  const L=i%4<2?'L':'R';if(p<.5)return cur['ar'+L].getPointAt(p*2);return cur['ve'+L].getPointAt((p-.5)*2)}
+ C.picks.push(hm,...vt,svc,...lungs,musc);
+ hm.userData.tip=(h)=>{const q=heart.worldToLocal(h.point.clone());const up=q.y>.3,lft=q.x<0;return up?(lft?'<b>Átrio direito (AD)</b><br>Recebe o sangue pobre em oxigênio que volta do corpo.':'<b>Átrio esquerdo (AE)</b><br>Recebe o sangue oxigenado dos pulmões.'):(lft?'<b>Ventrículo direito (VD)</b><br>Bombeia o sangue para os pulmões.':'<b>Ventrículo esquerdo (VE)</b><br>A parede mais grossa: bombeia sangue para o corpo todo.')};
+ const lp=(x,y,z)=>heart.localToWorld(V3(x,y,z));
+ return{update(dt,now){const f=beat%1,sa=f<.12?Math.sin(f/.12*Math.PI)*.05:0,sv=f>.2&&f<.42?Math.sin((f-.2)/.22*Math.PI)*.09:0;heart.scale.set(1-sv*.8-sa*.3,1-sv*.5,1-sv*.8-sa*.3);
+   for(const l of lungs){const b=1+.025*Math.sin(t*1.5);l.scale.set(b,b,b)}
+   for(let i=0;i<N;i++){const pp=parts[i];const v=at(pp,i);dm.position.copy(v);dm.rotation.set(i*1.3+now*2,i*.7,0);dm.updateMatrix();rb.setMatrixAt(i,dm.matrix);const oxy=pp.side===1?pp.p<.5:pp.p>=.5;rb.setColorAt(i,oxy?red:blue)}
+   rb.instanceMatrix.needsUpdate=true;if(rb.instanceColor)rb.instanceColor.needsUpdate=true},
+  labels(){return[{p:lp(-.85,.55,.4),t:'AD',dx:-50,dy:-10},{p:lp(-.3,-.35,.75),t:'VD',dx:-30,dy:70},{p:lp(.65,.65,.2),t:'AE',dx:50,dy:-20},{p:lp(.55,-.6,.4),t:'VE',dx:55,dy:30},
+   {p:V3(2.3,1.6,-.2),t:'pulmão',dx:30,dy:-40},{p:V3(.45,2.05,-.25),t:'aorta',dx:-80,dy:-10},{p:V3(0,-2.95,.35),t:'músculos e órgãos',dy:40},{p:V3(-.9,-1.6,-.3),t:'veia cava',dx:-70,dy:-20}]},
+  hud(c,w,h){const ex=12,ey=12,ew=Math.min(230,w*.34),eh=74;c.fillStyle='rgba(10,16,14,.82)';c.beginPath();c.roundRect(ex,ey,ew,eh,12);c.fill();c.strokeStyle='#5cf28b';c.lineWidth=2;c.beginPath();ecg.forEach((v,i)=>{const x=ex+8+i/240*(ew-16),y=ey+eh*.62-v*eh*.42;i?c.lineTo(x,y):c.moveTo(x,y)});c.stroke();
+   c.fillStyle='#5cf28b';c.font='800 15px Nunito,sans-serif';c.textAlign='left';c.fillText('♥ '+Math.round(hr)+' bpm',ex+10,ey+20)}}}});
+//3D-END
+}
+</script>
+</html>
