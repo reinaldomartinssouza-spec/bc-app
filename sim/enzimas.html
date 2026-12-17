@@ -214,6 +214,19 @@ async function lv3d(o){const sc=$('sc');if(!sc)return null;
  $('v3t').hidden=false;$('v3t').onclick=()=>setMode(LVX.mode==='3d'?'2d':'3d');
  $('v3h').onclick=()=>{Object.assign(V,{th:H0.th,ph:H0.ph,d:H0.d*DF});V.tg.copy(H0.tg)};
  setMode('3d');size();requestAnimationFrame(frame);return C}
+/* ---- modelos anatômicos reais (BodyParts3D) em pacotes .bin ---- */
+const LVM={};
+function lvModel(name){if(LVM[name])return LVM[name];
+ return LVM[name]=new Promise((res,rej)=>{
+  if(parent!==window){const h=e=>{const d=e.data;if(d&&d.lvCmd==='model'&&d.name===name){removeEventListener('message',h);clearTimeout(to);d.buf?res(d.buf):rej('sem modelo')}};addEventListener('message',h);const to=setTimeout(()=>{removeEventListener('message',h);rej('demorou')},45000);try{parent.postMessage({lv:'model',name},'*')}catch(e){rej(e)}}
+  else fetch((window.LV_MODELS||'../models/')+name+'.bin').then(r=>r.ok?r.arrayBuffer():Promise.reject(r.status)).then(res,rej)}).catch(e=>{delete LVM[name];throw e})}
+function lvDecode(T,buf){const dv=new DataView(buf);if(String.fromCharCode(dv.getUint8(0),dv.getUint8(1),dv.getUint8(2),dv.getUint8(3))!=='LVM1')throw 'formato';
+ const jl=dv.getUint32(4,true),js=JSON.parse(new TextDecoder().decode(new Uint8Array(buf,8,jl))),base=8+jl,out={};
+ for(const p of js.parts){const q=new Uint16Array(buf,base+p.vo,p.v*3),f=new Float32Array(p.v*3);for(let i=0;i<f.length;i++){const a=i%3;f[i]=p.min[a]+q[i]/65535*(p.max[a]-p.min[a])}
+  const idx=p.i32?new Uint32Array(buf,base+p.io,p.i):new Uint16Array(buf,base+p.io,p.i);const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(f,3));g.setIndex(new T.BufferAttribute(p.i32?new Uint32Array(idx):new Uint16Array(idx),1));g.computeVertexNormals();g.computeBoundingBox();g.computeBoundingSphere();out[p.id]={geo:g,meta:p}}
+ return out}
+async function lvLoadModel(C,name){const sc=$('sc'),ld=document.createElement('div');ld.className='v3load';ld.textContent='Carregando modelo anatômico…';sc.appendChild(ld);
+ try{const b=await lvModel(name);ld.remove();if(!document.getElementById('lvcred')){const p=document.createElement('p');p.id='lvcred';p.className='note';p.style.cssText='max-width:1400px;margin:0 auto 24px;padding:0 16px;font-size:13px';p.innerHTML='Modelos anatômicos: BodyParts3D © The Database Center for Life Science (CC BY-SA 2.1 JP e CC BY 4.0); útero e anexos: HuBMAP Human Reference Atlas (CC BY 4.0). Adaptados por OrganUI e reduzidos para a web.';document.body.appendChild(p)}return lvDecode(C.T,b)}catch(e){ld.textContent='Modelo real indisponível: usando o modelo simplificado';setTimeout(()=>ld.remove(),4000);return null}}
 
 {
 const ENZ=[{n:'Amilase salivar',sub:'amido (pão, arroz)',prod:'açúcares (maltose)',ph:6.8,org:'boca',col:'#f4a261',d:'Produzida nas glândulas salivares. Quebra o amido em açúcares menores.'},

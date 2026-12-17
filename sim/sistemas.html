@@ -217,11 +217,24 @@ async function lv3d(o){const sc=$('sc');if(!sc)return null;
  $('v3t').hidden=false;$('v3t').onclick=()=>setMode(LVX.mode==='3d'?'2d':'3d');
  $('v3h').onclick=()=>{Object.assign(V,{th:H0.th,ph:H0.ph,d:H0.d*DF});V.tg.copy(H0.tg)};
  setMode('3d');size();requestAnimationFrame(frame);return C}
+/* ---- modelos anatômicos reais (BodyParts3D) em pacotes .bin ---- */
+const LVM={};
+function lvModel(name){if(LVM[name])return LVM[name];
+ return LVM[name]=new Promise((res,rej)=>{
+  if(parent!==window){const h=e=>{const d=e.data;if(d&&d.lvCmd==='model'&&d.name===name){removeEventListener('message',h);clearTimeout(to);d.buf?res(d.buf):rej('sem modelo')}};addEventListener('message',h);const to=setTimeout(()=>{removeEventListener('message',h);rej('demorou')},45000);try{parent.postMessage({lv:'model',name},'*')}catch(e){rej(e)}}
+  else fetch((window.LV_MODELS||'../models/')+name+'.bin').then(r=>r.ok?r.arrayBuffer():Promise.reject(r.status)).then(res,rej)}).catch(e=>{delete LVM[name];throw e})}
+function lvDecode(T,buf){const dv=new DataView(buf);if(String.fromCharCode(dv.getUint8(0),dv.getUint8(1),dv.getUint8(2),dv.getUint8(3))!=='LVM1')throw 'formato';
+ const jl=dv.getUint32(4,true),js=JSON.parse(new TextDecoder().decode(new Uint8Array(buf,8,jl))),base=8+jl,out={};
+ for(const p of js.parts){const q=new Uint16Array(buf,base+p.vo,p.v*3),f=new Float32Array(p.v*3);for(let i=0;i<f.length;i++){const a=i%3;f[i]=p.min[a]+q[i]/65535*(p.max[a]-p.min[a])}
+  const idx=p.i32?new Uint32Array(buf,base+p.io,p.i):new Uint16Array(buf,base+p.io,p.i);const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(f,3));g.setIndex(new T.BufferAttribute(p.i32?new Uint32Array(idx):new Uint16Array(idx),1));g.computeVertexNormals();g.computeBoundingBox();g.computeBoundingSphere();out[p.id]={geo:g,meta:p}}
+ return out}
+async function lvLoadModel(C,name){const sc=$('sc'),ld=document.createElement('div');ld.className='v3load';ld.textContent='Carregando modelo anatômico…';sc.appendChild(ld);
+ try{const b=await lvModel(name);ld.remove();if(!document.getElementById('lvcred')){const p=document.createElement('p');p.id='lvcred';p.className='note';p.style.cssText='max-width:1400px;margin:0 auto 24px;padding:0 16px;font-size:13px';p.innerHTML='Modelos anatômicos: BodyParts3D © The Database Center for Life Science (CC BY-SA 2.1 JP e CC BY 4.0); útero e anexos: HuBMAP Human Reference Atlas (CC BY 4.0). Adaptados por OrganUI e reduzidos para a web.';document.body.appendChild(p)}return lvDecode(C.T,b)}catch(e){ld.textContent='Modelo real indisponível: usando o modelo simplificado';setTimeout(()=>ld.remove(),4000);return null}}
 
 /* ===== Corpo humano em 3D (ossos, pulmões, órgãos), feito com formas geradas por código ===== */
 function LVB(C){const{T}=C;const V3=(x,y,z)=>new T.Vector3(x,y,z),up=V3(0,1,0);
  const boneBump=C.noise(256,30,4),boneTex=C.noise(256,8,3);
- const boneMat=()=>new T.MeshPhysicalMaterial({color:'#e9dcc0',roughness:.55,clearcoat:.25,clearcoatRoughness:.5,sheen:.4,sheenColor:new T.Color('#fff4dd'),bumpMap:boneBump,bumpScale:.8,roughnessMap:boneTex});
+ const boneMat=()=>new T.MeshPhysicalMaterial({color:'#dccfb2',roughness:.6,clearcoat:.2,clearcoatRoughness:.5,sheen:.4,sheenColor:new T.Color('#fff4dd'),bumpMap:boneBump,bumpScale:.8,roughnessMap:boneTex});
  const cartMat=()=>new T.MeshPhysicalMaterial({color:'#c9dde3',roughness:.3,clearcoat:.8,transparent:true,opacity:.9});
  // osso longo entre dois pontos: diáfise fina, epífises largas e arredondadas
  function longBone(a,b,r0,r1,r2,m){const L=a.distanceTo(b),pts=[],e1=r1,e2=r2??r1;
@@ -374,7 +387,50 @@ function LVB(C){const{T}=C;const V3=(x,y,z)=>new T.Vector3(x,y,z),up=V3(0,1,0);
   const limb=(a,b,r1,r2)=>{const L=a.distanceTo(b);const g=new T.CylinderGeometry(r2,r1,L,24,1,true);const me=new T.Mesh(g,m);me.position.copy(a).lerp(b,.5);me.quaternion.setFromUnitVectors(up,b.clone().sub(a).normalize());G.add(me);const e=new T.Mesh(new T.SphereGeometry(r2,16,12),m);e.position.copy(b);G.add(e)};
   for(const s of[-1,1]){limb(V3(s*.19,1.41,-.01),V3(s*.225,1.11,-.02),.045,.035);limb(V3(s*.225,1.11,-.02),V3(s*.25,.86,.02),.035,.025);limb(V3(s*.25,.86,.02),V3(s*.262,.7,.025),.026,.012);limb(V3(s*.09,.9,0),V3(s*.085,.5,0),.075,.045);limb(V3(s*.085,.5,0),V3(s*.085,.08,-.01),.045,.03);limb(V3(s*.085,.05,-.03),V3(s*.09,.03,.14),.035,.025)}
   return G}
- return{boneMat,cartMat,longBone,ball,tube,sweep,blob,orgMat,skeleton,lungs,airways,organs,skin,V3}}
+ // ---- esqueleto real (BodyParts3D) ----
+ const BONES={frontal:['Osso frontal','cabeca','Forma a testa. É um dos 8 ossos do crânio, que protege o encéfalo.'],parietal:['Osso parietal','cabeca','Forma o alto e os lados do crânio.'],occipital:['Osso occipital','cabeca','Forma a nuca e a base do crânio. Tem o buraco por onde passa a medula espinal.'],
+  temporal:['Osso temporal','cabeca','Fica na lateral do crânio e abriga a orelha interna.'],sphenoid:['Esfenoide','cabeca','Osso em forma de borboleta no meio da base do crânio.'],face:['Outros ossos da face','cabeca','Nasais, lacrimais, vômer, etmoide, palatinos e conchas nasais: formam o nariz e as órbitas.'],
+  zygomatic:['Zigomático','cabeca','O osso da maçã do rosto.'],maxilla:['Maxila','cabeca','Forma a parte de cima da boca e segura os dentes superiores.'],mandible:['Mandíbula','cabeca','Único osso móvel do crânio: permite mastigar e falar.'],hyoid:['Hioide','cabeca','Osso do pescoço que não se articula com nenhum outro. Sustenta a língua.'],
+  cervicais:['Vértebras cervicais (7)','tronco','Ficam no pescoço. A 1ª (atlas) sustenta o crânio e a 2ª (áxis) permite girar a cabeça.'],toracicas:['Vértebras torácicas (12)','tronco','Cada uma se articula com um par de costelas.'],lombares:['Vértebras lombares (5)','tronco','As maiores vértebras: sustentam o peso do tronco.'],
+  sacrum:['Sacro','tronco','5 vértebras soldadas que unem a coluna à pelve. (O cóccix, logo abaixo, não aparece neste modelo.)'],discos:['Discos intervertebrais','tronco','Almofadas de cartilagem entre as vértebras que amortecem os impactos.'],esterno:['Esterno','tronco','Osso chato no meio do peito onde se prendem as costelas verdadeiras.'],cartilagens:['Cartilagens costais','tronco','Ligam as costelas ao esterno e deixam o tórax se expandir na respiração.'],
+  clavicle:['Clavícula','superior','Liga o esterno à escápula. Faz parte da cintura escapular.'],scapula:['Escápula','superior','Osso triangular das costas (omoplata). Faz parte da cintura escapular.'],humerus:['Úmero','superior','O osso do braço, entre o ombro e o cotovelo.'],radius:['Rádio','superior','Osso do antebraço do lado do polegar. Gira para virar a palma da mão.'],
+  ulna:['Ulna','superior','Osso do antebraço do lado do dedo mínimo. Forma a ponta do cotovelo.'],carpos:['Carpos','superior','8 ossinhos do punho.'],metacarpos:['Metacarpos','superior','5 ossos da palma da mão.'],falangesM:['Falanges da mão','superior','14 ossos dos dedos: 3 em cada dedo e 2 no polegar.'],
+  hip:['Osso do quadril','inferior','Formado por 3 ossos soldados: ílio, ísquio e púbis. Os dois ossos do quadril e o sacro formam a pelve (cintura pélvica).'],femur:['Fêmur','inferior','O maior e mais forte osso do corpo: vai do quadril ao joelho.'],patella:['Patela','inferior','Pequeno osso na frente do joelho (antiga rótula).'],
+  tibia:['Tíbia','inferior','O osso da canela, que sustenta o peso do corpo.'],fibula:['Fíbula','inferior','Osso fino ao lado da tíbia (antiga perônio).'],tarsos:['Tarsos','inferior','7 ossos do tornozelo e do calcanhar, como o tálus e o calcâneo.'],metatarsos:['Metatarsos','inferior','5 ossos da sola do pé.'],falangesP:['Falanges do pé','inferior','14 ossos dos dedos do pé.']};
+ const FEM=/^(Escápula|Clavícula|Falanges|Tíbia|Fíbula|Patela|Maxila)/;
+ async function realSkeleton(){const M=await lvLoadModel(C,'esqueleto');if(!M)return null;const G=new T.Group(),parts=[],ribs=[];const cart=new T.MeshPhysicalMaterial({color:'#b9d3dc',roughness:.35,clearcoat:.8,transmission:0,transparent:true,opacity:.92});cart.userData.cart=true;
+  for(const[id,{geo}]of Object.entries(M)){let base=id,side='';const m1=/^(.*?)(D|E)$/.exec(id);if(m1&&!/^(cervicais|toracicas|lombares|discos|cartilagens|esterno)$/.test(id)){base=m1[1];side=m1[2]}
+   let nome,reg,info,div,rib=0;const rm=/^costela(\d+)$/.exec(base);
+   if(rm){rib=+rm[1];const k=rib<=7?'verdadeiras (pares 1 a 7)':rib<=10?'falsas (pares 8 a 10)':'flutuantes (pares 11 e 12)';nome='Costela '+rib;reg='tronco';info='Costela '+k+'. São 12 pares que protegem o coração e os pulmões.'}
+   else{const b=BONES[base];if(!b){console.warn('osso',id);continue}[nome,reg,info]=b}
+   div=reg==='superior'||reg==='inferior'?'apendicular':'axial';
+   if(side){const fem=FEM.test(nome)||/^(Costela|Falanges)/.test(nome);nome+=side==='D'?(fem?' direita':' direito'):(fem?' esquerda':' esquerdo')}
+   const isC=/^(discos|cartilagens)$/.test(id);const me=new T.Mesh(geo,isC?cart:boneMat());const c=geo.boundingBox.getCenter(new T.Vector3());
+   me.userData.bone={nome,div,reg,info,lab:c,costela:!!rib};me.userData.side=side==='E'?1:-1;me.userData.ribIdx=rib-1;me.userData.tip=()=>`<b>${nome}</b><br>Esqueleto ${div}. ${info}`;
+   G.add(me);parts.push(me);if(rib)ribs.push(me)}
+  return{G,parts,ribs,real:true}}
+ // ---- órgãos reais (BodyParts3D; útero e anexos: HuBMAP) ----
+ const ORG={cerebro:['Cérebro','nervoso','#e3b5ac','Comanda o pensamento, a memória, os sentidos e os movimentos voluntários. Dividido em lobos: frontal, parietal, temporal e occipital.'],cerebelo:['Cerebelo','nervoso','#d39d95','Coordena os movimentos e o equilíbrio.'],tronco:['Tronco encefálico','nervoso','#dcb0a2','Liga o encéfalo à medula e controla a respiração e os batimentos do coração.'],
+  medula:['Medula espinal','nervoso','#efdcb4','Cordão de nervos dentro da coluna: leva mensagens entre o encéfalo e o corpo e comanda os reflexos.'],nervos:['Nervos','nervoso','#f0d27a','Levam mensagens do encéfalo e da medula para os músculos e trazem informações dos sentidos.'],
+  pulmaoD:['Pulmão direito','respiratorio','#d9868e','Tem 3 lobos. Nos alvéolos, o oxigênio passa do ar para o sangue e o gás carbônico faz o caminho contrário.'],pulmaoE:['Pulmão esquerdo','respiratorio','#d9868e','Tem 2 lobos e é um pouco menor, para dar espaço ao coração.'],bronquios:['Brônquios','respiratorio','#e8d2bf','Ramificam-se como galhos de árvore dentro dos pulmões e levam o ar até os alvéolos.'],
+  traqueia:['Traqueia','respiratorio','#ead6c2','Tubo com anéis de cartilagem que leva o ar da laringe aos brônquios.'],laringe:['Laringe','respiratorio','#e2cbb4','Onde ficam as pregas vocais. A epiglote fecha a passagem do ar quando engolimos.'],
+  coracao:['Coração','circulatorio','#8c1e24','Músculo que bombeia o sangue pelo corpo todo, cerca de 100 mil vezes por dia.'],coronarias:['Artérias coronárias','circulatorio','#c1272d','Alimentam o próprio músculo do coração.'],arterias:['Artérias','circulatorio','#c1272d','Levam o sangue do coração para os órgãos. A maior é a aorta.'],veias:['Veias','circulatorio','#3e5aa8','Trazem o sangue dos órgãos de volta ao coração. As maiores são as veias cavas.'],
+  arteriaPulmonar:['Artérias pulmonares','circulatorio','#4c64b0','Levam o sangue pobre em oxigênio do coração aos pulmões.'],veiasPulmonares:['Veias pulmonares','circulatorio','#c8323a','Trazem o sangue oxigenado dos pulmões ao coração.'],baco:['Baço','circulatorio','#6e2a3a','Filtra o sangue, destrói hemácias velhas e ajuda nas defesas do corpo (sistema linfático).'],
+  esofago:['Esôfago','digestorio','#d68a80','Tubo que leva o alimento da faringe ao estômago com movimentos peristálticos.'],estomago:['Estômago','digestorio','#e0928a','Bolsa muscular que mistura o alimento com o suco gástrico, ácido e com a enzima pepsina.'],
+  delgado:['Intestino delgado','digestorio','#e6a294','Duodeno, jejuno e íleo: uns 6 metros onde termina a digestão e os nutrientes são absorvidos para o sangue.'],grosso:['Intestino grosso','digestorio','#cf9783','Ceco, apêndice, cólons e reto: absorve água e forma as fezes.'],
+  figado:['Fígado','digestorio','#6b2620','O maior órgão interno: produz a bile, guarda glicose e limpa substâncias tóxicas do sangue.'],vesicula:['Vesícula biliar','digestorio','#4f8a3c','Guarda a bile, que ajuda a digerir as gorduras.'],pancreas:['Pâncreas',['digestorio','endocrino'],'#e6c27a','Produz o suco pancreático (digestão) e os hormônios insulina e glucagon, que controlam o açúcar no sangue.'],
+  rins:['Rins','urinario','#8a2e2e','Filtram o sangue e formam a urina, tirando restos e excesso de água e sais.'],ureteres:['Ureteres','urinario','#e8d2a6','Dois tubos que levam a urina dos rins até a bexiga.'],bexiga:['Bexiga urinária','urinario','#e2ae8e','Bolsa que guarda a urina até a hora de urinar.'],uretra:['Uretra','urinario','#e8c8a0','Canal que leva a urina da bexiga para fora do corpo.'],
+  tireoide:['Tireoide','endocrino','#a8404a','Produz hormônios que controlam a velocidade do metabolismo.'],paratireoides:['Paratireoides','endocrino','#d8a050','Quatro grãozinhos atrás da tireoide que controlam o cálcio do sangue.'],suprarrenais:['Glândulas suprarrenais','endocrino','#e0a040','Ficam sobre os rins e produzem a adrenalina, o hormônio das situações de susto e perigo.'],timo:['Timo','endocrino','#e5bfae','Ativo na infância: ajuda a formar as defesas do corpo.'],
+  utero:['Útero','reprodutor','#cf7884','Onde o bebê se desenvolve durante a gravidez.','f'],tubas:['Tubas uterinas','reprodutor','#de97a0','Levam o ovócito do ovário ao útero. É nelas que ocorre a fecundação.','f'],ovarios:['Ovários',['reprodutor','endocrino'],'#ecc39a','Produzem os ovócitos e os hormônios estrogênio e progesterona.','f'],vagina:['Vagina','reprodutor','#d98d95','Canal que liga o útero ao exterior do corpo.','f'],
+  prostata:['Próstata','reprodutor','#c98a6a','Glândula que produz parte do líquido do sêmen.','m'],vesiculasSeminais:['Glândulas seminais','reprodutor','#d9b48a','Produzem a maior parte do líquido do sêmen.','m'],testiculos:['Testículos e epidídimos',['reprodutor','endocrino'],'#e8c6b0','Produzem os espermatozoides e o hormônio testosterona.','m'],deferentes:['Ductos deferentes','reprodutor','#e5d0b0','Levam os espermatozoides dos testículos até a uretra.','m'],penis:['Pênis','reprodutor','#d39a86','Órgão por onde saem a urina e o sêmen.','m']};
+ const orgBump=C.noise(256,30,3);
+ function orgMaterial(c,id){return new T.MeshPhysicalMaterial({color:c,roughness:/cerebro|cerebelo|pulmao/.test(id)?.6:.38,clearcoat:/cerebro|pulmao/.test(id)?.35:.75,clearcoatRoughness:.3,sheen:.5,sheenColor:new T.Color('#ffe0d8'),sheenRoughness:.6,bumpMap:orgBump,bumpScale:/pulmao|cerebro/.test(id)?1.2:.5})}
+ async function realOrgans(){const M=await lvLoadModel(C,'orgaos');if(!M)return null;const G=new T.Group(),list=[],fem=[],mas=[];
+  for(const[id,{geo}]of Object.entries(M)){const o=ORG[id];if(!o)continue;const me=new T.Mesh(geo,orgMaterial(o[2],id));const sis=[].concat(o[1]);
+   me.userData.org={nome:o[0],sis,info:o[3],lab:geo.boundingBox.getCenter(new T.Vector3())};me.userData.tip=()=>`<b>${o[0]}</b><br>${o[3]}`;G.add(me);list.push(me);if(o[4]==='f')fem.push(me);if(o[4]==='m')mas.push(me)}
+  return{G,list,fem,mas,real:true}}
+ async function realHeart(){const M=await lvLoadModel(C,'coracao');return M}
+ return{realOrgans,realHeart,orgMaterial,realSkeleton,boneMat,cartMat,longBone,ball,tube,sweep,blob,orgMat,skeleton,lungs,airways,organs,skin,V3}}
 
 {
 const SIS=[['todos','Todos','#888',''],['digestorio','Digestório','#e48b3a','Transforma o alimento em nutrientes e absorve esses nutrientes para o sangue.'],['respiratorio','Respiratório','#4aa3df','Leva o ar até os pulmões, onde o oxigênio entra no sangue e o gás carbônico sai.'],
@@ -400,17 +456,16 @@ function newQ(){if(sis==='esqueletico'){$('qq').textContent='Escolha outro siste
 $('qz').onclick=()=>{if(!O)return;if(quiz){tot++;$('pts').textContent=ok+' de '+tot}newQ()};
 lvData(()=>({cols:['órgão','sistemas','função'],rows:O?O.list.map(m=>{const o=m.userData.org;return[o.nome,o.sis.map(s=>SIS.find(x=>x[0]===s)[1]).join(', '),o.info]}):[]}));
 list();st();
-lv3d({bg:'#14161c',fog:.06,envColor:'#5e646e',d:2.4,ph:1.45,th:.3,tg:[0,1.08,0],minD:.25,maxD:6,fov:36,spin:.1,build(C){const{T,S}=C;const B=LVB(C);
+lv3d({bg:'#14161c',fog:.06,envColor:'#5e646e',d:1.9,ph:1.45,th:.3,tg:[0,1.12,0],minD:.25,maxD:6,fov:36,spin:.1,build(C){const{T,S}=C;const B=LVB(C);
  S.add(new T.Mesh(new T.SphereGeometry(30,24,12),new T.MeshBasicMaterial({color:'#1b1e25',side:T.BackSide,fog:false})));
- SKL=B.skeleton();S.add(SKL.G);SKIN=B.skin();S.add(SKIN);O=B.organs();S.add(O.G);
+ Promise.all([B.realSkeleton(),B.realOrgans()]).then(([sk,og])=>{SKL=sk||B.skeleton();S.add(SKL.G);O=og||B.organs();S.add(O.G);if(!og){SKIN=B.skin();S.add(SKIN)}else $('pele').hidden=true;
  C.picks.push(...O.list);
  for(const m of O.list){const t0=m.userData.tip;m.userData.tip=()=>{const o=m.userData.org;selM=m;$('sel').textContent=o.nome;let x='';
    if(quiz){const okk=o.nome===quiz;tot++;if(okk)ok++;$('pts').textContent=ok+' de '+tot;x=`<br><b style="color:${okk?'#1b8a3a':'#c62828'}">${okk?'Acertou!':'Não é este. Procure: '+quiz}</b>`;if(okk)setTimeout(newQ,900)}
    paint();return t0()+`<br><small>Sistema ${o.sis.map(s=>SIS.find(z=>z[0]===s)[1].toLowerCase()).join(' e ')}</small>`+x}}
- for(const p of SKL.parts)p.userData.tip=null;
+ for(const p of SKL.parts)p.userData.tip=null;paint()});
  const C0=new T.Box3(),cv=new T.Vector3();
- paint();
- return{labels(){if(!lab)return[];const L=[];for(const m of O.list){if(!m.visible)continue;if(sis==='todos'&&!/Encéfalo|Pulmões|Coração|Fígado|Estômago|Intestino|Rim d|Bexiga|Útero|Testículos|Tireoide/.test(m.userData.org.nome))continue;let p=m.userData.org.lab;if(!p){C0.setFromObject(m);p=C0.getCenter(cv).clone()}L.push({p,t:m.userData.org.nome,side:'auto'})}return L}}}});
+ return{labels(){if(!lab||!O)return[];const L=[];for(const m of O.list){if(!m.visible)continue;if(sis==='todos'&&!/^(Encéfalo|Cérebro|Pulmões|Pulmão direito|Coração|Fígado|Estômago|Intestino|Rim d|Rins|Bexiga|Útero|Testículos|Tireoide)/.test(m.userData.org.nome))continue;let p=m.userData.org.lab;if(!p){C0.setFromObject(m);p=C0.getCenter(cv).clone()}L.push({p,t:m.userData.org.nome,side:'auto'})}return L}}}});
 }
 </script>
 </html>
