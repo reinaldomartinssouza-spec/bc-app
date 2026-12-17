@@ -119,7 +119,7 @@ const LVX={mode:'2d',gl:null,hud:null,rec:null,home:null};
 .v3load{position:absolute;left:10px;top:10px;z-index:4;background:rgba(255,255,255,.93);font:700 13px Nunito,sans-serif;padding:6px 10px;border-radius:10px}`;
  document.head.appendChild(st);
  const bar=document.createElement('div');bar.className='v3bar';
- bar.innerHTML='<button id="v3t" hidden>Ver em 2D</button><button id="v3h" hidden>Centralizar</button><button id="vrec" title="Grava a animação como vídeo">● Gravar vídeo</button>';
+ bar.innerHTML='<button id="v3t" hidden>Ver em 2D</button><button id="v3h" hidden>Ver tudo</button><button id="vrec" title="Grava a animação como vídeo">● Gravar vídeo</button>';
  sc.appendChild(bar);
  document.getElementById('vrec').onclick=()=>LVX.rec?recStop():recStart();
 })();
@@ -174,46 +174,73 @@ async function lv3d(o){const sc=$('sc');if(!sc)return null;
  const cam=new T.PerspectiveCamera(o.fov||38,1,.05,300);
  const V={th:o.th??.35,ph:o.ph??1.3,d:o.d??6,tg:new T.Vector3(...(o.tg||[0,0,0]))},H0={th:V.th,ph:V.ph,d:V.d,tg:V.tg.clone()};
  const tex=(c,rep)=>{const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;if(rep)t.repeat.set(rep,rep);return t};
- const C={T,S,cam,R,V,hud,tex,noise:(...a)=>tex(lvNoise(...a)),now:0,picks:[]};
+ const cur={th:V.th,ph:V.ph,d:V.d,tg:V.tg.clone()};// V = para onde a câmera vai; cur = onde ela está (movimento suave)
+ let W=1,Hh=1,DF=1,moved=false,fitSpec=null,focused=false;const hx=hud.getContext('2d');
+ const NARROW=()=>W<560;
+ function fitD(b,lab,hy){const sz=new T.Vector3(),vf=Math.tan(cam.fov*Math.PI/360),hf=vf*(W/Hh);b.getSize(sz);const w=Math.max(sz.x,sz.z);
+  return Math.max((sz.y/2)/vf*(hy||1.1),(w/2)/(hf*(lab?(NARROW()?.46:.6):.85)))+Math.max(sz.x,sz.z)/2}
+ function boxOf(x){if(x&&x.isBox3)return x;const b=new T.Box3();if(Array.isArray(x)){x.forEach(y=>b.union(boxOf(y)));return b}x.updateWorldMatrix(true,true);x.traverse(m=>{if(m.isMesh&&m.visible&&m.geometry){m.geometry.computeBoundingBox&&!m.geometry.boundingBox&&m.geometry.computeBoundingBox();const g=m.geometry.boundingBox.clone().applyMatrix4(m.matrixWorld);let p=m,v=true;while(p){if(!p.visible){v=false;break}p=p.parent}if(v)b.union(g)}});return b}
+ // enquadra um objeto (ou caixa) inteiro na tela; vira a posição de "Centralizar"
+ function fit(x,opt={}){if(opt.home===false){if(!W||!Hh)return;const b=boxOf(x);if(b.isEmpty())return;V.tg.copy(b.getCenter(new T.Vector3()));V.d=fitD(b,opt.labels!==false,opt.hy)*(opt.k||1)/DF;if(opt.ph!=null)V.ph=opt.ph;if(opt.th!=null)V.th=opt.th;return}
+  fitSpec=[x,opt];if(!W||!Hh)return;const b=boxOf(x);if(b.isEmpty())return;const c=b.getCenter(new T.Vector3());
+  const d=fitD(b,opt.labels!==false,opt.hy)*(opt.k||1)/DF;Object.assign(H0,{th:opt.th??H0.th,ph:opt.ph??H0.ph,d});H0.tg.copy(c);if(!moved||opt.now){Object.assign(V,{th:H0.th,ph:H0.ph,d});V.tg.copy(c)}if(opt.now){Object.assign(cur,{th:V.th,ph:V.ph,d:V.d});cur.tg.copy(V.tg)}}
+ // aproxima a câmera de uma parte tocada
+ function focus(x,k){const b=boxOf(x);if(b.isEmpty())return;focused=true;const c=b.getCenter(new T.Vector3());moved=true;V.tg.copy(c);V.d=Math.max(o.minD||1.5,Math.min(V.d,fitD(b,true)*(k||1.5)/DF))}
+ function setHome(h){Object.assign(H0,h);if(h.tg)H0.tg=new T.Vector3(...(h.tg.isVector3?h.tg.toArray():h.tg));if(!moved){Object.assign(V,{th:H0.th,ph:H0.ph,d:H0.d});V.tg.copy(H0.tg)}}
+ const C={T,S,cam,R,V,hud,tex,noise:(...a)=>tex(lvNoise(...a)),now:0,picks:[],fit,focus,setHome,home:()=>{focused=false;const t=sc.querySelector('.tip');if(t)t.style.maxWidth='';Object.assign(V,{th:H0.th,ph:H0.ph,d:H0.d});V.tg.copy(H0.tg)}};
  const api=o.build(C)||{};
- let W=1,Hh=1,DF=1,moved=false;const hx=hud.getContext('2d');
- function size(){W=sc.clientWidth;Hh=sc.clientHeight;if(!W||!Hh)return;R.setSize(W,Hh,false);cam.aspect=W/Hh;cam.updateProjectionMatrix();DF=Math.max(1,1.3/(W/Hh))**.8;if(!moved)V.d=H0.d*DF;const dp=Math.min(2,devicePixelRatio||1);hud.width=W*dp;hud.height=Hh*dp;hx.setTransform(dp,0,0,dp,0,0)}
+ function size(){W=sc.clientWidth;Hh=sc.clientHeight;if(!W||!Hh)return;R.setSize(W,Hh,false);cam.aspect=W/Hh;cam.updateProjectionMatrix();DF=Math.max(1,1.3/(W/Hh))**.8;if(fitSpec&&!moved)fit(...fitSpec);const dp=Math.min(2,devicePixelRatio||1);hud.width=W*dp;hud.height=Hh*dp;hx.setTransform(dp,0,0,dp,0,0)}
  const ro3=new ResizeObserver(size);ro3.observe(sc);
  const pv=new T.Vector3();
- function proj(p){pv.copy(p).project(cam);return[(pv.x+1)/2*W,(1-pv.y)/2*Hh,pv.z<1]}
- function label(x,y,t,ax,ay){hx.font='800 14px Nunito,sans-serif';const w=hx.measureText(t).width+16;let lx=ax??x,ly=ay??y-28;lx=Math.max(w/2+4,Math.min(W-w/2-4,lx));ly=Math.max(14,Math.min(Hh-14,ly));
+ function proj(p){pv.copy(p).project(cam);return[(pv.x+1)/2*W,(1-pv.y)/2*Hh,pv.z<1&&pv.z>-1]}
+ const LF=()=>NARROW()?'800 12px Nunito,sans-serif':'800 14px Nunito,sans-serif';
+ function label(x,y,t,ax,ay){hx.font=LF();const w=hx.measureText(t).width+(NARROW()?12:16),hh=NARROW()?10:12;let lx=ax??x,ly=ay??y-28;lx=Math.max(w/2+4,Math.min(W-w/2-4,lx));ly=Math.max(14,Math.min(Hh-14,ly));
   hx.strokeStyle='rgba(255,255,255,.85)';hx.lineWidth=1.5;hx.beginPath();hx.moveTo(x,y);hx.lineTo(lx,ly);hx.stroke();hx.fillStyle='#fff';hx.beginPath();hx.arc(x,y,3,0,7);hx.fill();
-  hx.fillStyle='rgba(15,22,26,.82)';hx.beginPath();hx.roundRect(lx-w/2,ly-12,w,24,12);hx.fill();hx.fillStyle='#fff';hx.textAlign='center';hx.fillText(t,lx,ly+5)}
+  hx.fillStyle='rgba(15,22,26,.82)';hx.beginPath();hx.roundRect(lx-w/2,ly-hh,w,hh*2,hh);hx.fill();hx.fillStyle='#fff';hx.textAlign='center';hx.fillText(t,lx,ly+(NARROW()?4:5))}
  let last=performance.now(),idle=0;
  function frame(n){requestAnimationFrame(frame);const dt=Math.min(.1,(n-last)/1000);last=n;if(LVX.mode!=='3d'||!W)return;C.now+=dt;idle+=dt;
-  if(o.spin&&idle>4&&!drag)V.th+=dt*o.spin;
+  if(o.spin&&idle>6&&!drag)V.th+=dt*o.spin;
+  if(!drag&&(Math.abs(vel[0])+Math.abs(vel[1])>1e-4)){V.th+=vel[0]*dt;V.ph+=vel[1]*dt;const f=Math.exp(-dt*3.5);vel[0]*=f;vel[1]*=f}
   if(api.update)api.update(dt,C.now);
   V.ph=Math.max(.15,Math.min(Math.PI-.15,V.ph));V.d=Math.max(o.minD||1.5,Math.min(o.maxD||40,V.d));
-  cam.position.set(V.tg.x+V.d*Math.sin(V.ph)*Math.sin(V.th),V.tg.y+V.d*Math.cos(V.ph),V.tg.z+V.d*Math.sin(V.ph)*Math.cos(V.th));cam.lookAt(V.tg);
+  const k=1-Math.exp(-dt*(drag?18:7));cur.th+=(V.th-cur.th)*k;cur.ph+=(V.ph-cur.ph)*k;cur.d+=(V.d-cur.d)*k;cur.tg.lerp(V.tg,k);
+  const cd=cur.d*DF;cam.position.set(cur.tg.x+cd*Math.sin(cur.ph)*Math.sin(cur.th),cur.tg.y+cd*Math.cos(cur.ph),cur.tg.z+cd*Math.sin(cur.ph)*Math.cos(cur.th));cam.lookAt(cur.tg);
   R.render(S,cam);hx.clearRect(0,0,W,Hh);
-  if(api.labels){const col={L:[],R:[]};for(const l of api.labels()){const[x,y,ok]=proj(l.p);if(!ok)continue;if(l.side){const sd=l.side==='auto'?(x<proj(V.tg)[0]?'L':'R'):l.side;col[sd].push([x,y,l.t])}else label(x,y,l.t,l.dx!=null?x+l.dx:null,l.dy!=null?y+l.dy:null)}
-   for(const sd of['L','R']){const a=col[sd].sort((p,q)=>p[1]-q[1]);let yy=-1e9;const gap=27;a.forEach(q=>{q[3]=Math.max(q[1],yy+gap);yy=q[3]});const over=yy-(Hh-16);if(over>0){a.forEach(q=>q[3]-=over);for(let i=1;i<a.length;i++)a[i][3]=Math.max(a[i][3],a[i-1][3]+gap)}
-    hx.font='800 14px Nunito,sans-serif';for(const q of a){const w=hx.measureText(q[2]).width+16;label(q[0],q[1],q[2],sd==='L'?Math.max(w/2+6,Math.min(q[0]-40,W*.2)):Math.min(W-w/2-6,Math.max(q[0]+40,W*.8)),q[3])}}}
+  if(api.labels&&!focused){const col={L:[],R:[]};for(const l of api.labels()){const[x,y,ok]=proj(l.p);if(!ok)continue;if(l.side){const sd=l.side==='auto'?(x<proj(cur.tg)[0]?'L':'R'):l.side;col[sd].push([x,y,l.t])}else label(x,y,l.t,l.dx!=null?x+l.dx:null,l.dy!=null?y+l.dy:null)}
+   for(const sd of['L','R']){const a=col[sd].sort((p,q)=>p[1]-q[1]);let yy=(o.labTop||14)-(NARROW()?22:27);const gap=NARROW()?22:27;a.forEach(q=>{q[3]=Math.max(q[1],yy+gap);yy=q[3]});const over=yy-(Hh-16);if(over>0){a.forEach(q=>q[3]-=over);for(let i=0;i<a.length;i++)a[i][3]=Math.max(a[i][3],i?a[i-1][3]+gap:(o.labTop||14))}
+    hx.font=LF();for(const q of a){const w=hx.measureText(q[2]).width+(NARROW()?12:16),n=NARROW();label(q[0],q[1],q[2],sd==='L'?(n?w/2+4:Math.max(w/2+6,Math.min(q[0]-40,W*.2))):(n?W-w/2-4:Math.min(W-w/2-6,Math.max(q[0]+40,W*.8))),q[3])}}}
   if(api.hud)api.hud(hx,W,Hh)}
  // controles: arrastar gira, pinça/roda amplia, toque mostra informação
- const pts=new Map();let drag=false,down=null,pd=0;
- gl.addEventListener('pointerdown',e=>{moved=true;gl.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);idle=0;if(pts.size===1)down=[e.clientX,e.clientY,performance.now()];drag=true;if(pts.size===2){const[a,b]=[...pts.values()];pd=Math.hypot(a[0]-b[0],a[1]-b[1])}});
+ const pts=new Map(),vel=[0,0];let drag=false,down=null,pd=0,pm=null,lastTap=0,lt=0;
+ const right=new T.Vector3(),upv=new T.Vector3();
+ gl.addEventListener('pointerdown',e=>{gl.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);idle=0;vel[0]=vel[1]=0;if(pts.size===1)down=[e.clientX,e.clientY,performance.now()];drag=true;if(pts.size===2){const[a,b]=[...pts.values()];pd=Math.hypot(a[0]-b[0],a[1]-b[1]);pm=[(a[0]+b[0])/2,(a[1]+b[1])/2]}});
  gl.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;const p=pts.get(e.pointerId);const dx=e.clientX-p[0],dy=e.clientY-p[1];pts.set(e.pointerId,[e.clientX,e.clientY]);idle=0;
-  if(pts.size===1){V.th-=dx*.008;V.ph-=dy*.008}else if(pts.size===2){const[a,b]=[...pts.values()];const d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pd)V.d*=pd/d;pd=d;down=null}});
- const up=e=>{pts.delete(e.pointerId);if(!pts.size)drag=false;if(down&&e.type==='pointerup'&&Math.hypot(e.clientX-down[0],e.clientY-down[1])<7&&performance.now()-down[2]<600)pick(e);down=null;pd=0};
+  if(down&&Math.hypot(e.clientX-down[0],e.clientY-down[1])<6)return;moved=true;
+  const n=performance.now(),dtm=Math.max(8,n-lt)/1000;lt=n;
+  if(pts.size===1){const s=.0065;V.th-=dx*s;V.ph-=dy*s;vel[0]=vel[0]*.5+(-dx*s/dtm)*.5;vel[1]=vel[1]*.5+(-dy*s/dtm)*.5}
+  else if(pts.size===2){const[a,b]=[...pts.values()];const d=Math.hypot(a[0]-b[0],a[1]-b[1]),m=[(a[0]+b[0])/2,(a[1]+b[1])/2];if(pd)V.d*=pd/d;pd=d;
+   if(pm){const u=cur.d*DF*Math.tan(cam.fov*Math.PI/360)*2/Hh;right.setFromMatrixColumn(cam.matrixWorld,0);upv.setFromMatrixColumn(cam.matrixWorld,1);V.tg.addScaledVector(right,-(m[0]-pm[0])*u).addScaledVector(upv,(m[1]-pm[1])*u)}pm=m;down=null;vel[0]=vel[1]=0}});
+ const up=e=>{pts.delete(e.pointerId);if(pts.size<2){pm=null;pd=0}if(!pts.size){drag=false;if(performance.now()-lt>80)vel[0]=vel[1]=0;vel[0]=Math.max(-3,Math.min(3,vel[0]));vel[1]=Math.max(-3,Math.min(3,vel[1]))}
+  if(down&&e.type==='pointerup'&&Math.hypot(e.clientX-down[0],e.clientY-down[1])<7&&performance.now()-down[2]<600){vel[0]=vel[1]=0;const t=performance.now();if(t-lastTap<330){lastTap=0;dbl(e)}else{lastTap=t;pick(e)}}down=null};
  gl.addEventListener('pointerup',up);gl.addEventListener('pointercancel',up);
- gl.addEventListener('wheel',e=>{e.preventDefault();moved=true;idle=0;V.d*=Math.exp(e.deltaY*.0012)},{passive:false});
+ gl.addEventListener('wheel',e=>{e.preventDefault();moved=true;idle=0;V.d*=Math.exp(Math.max(-60,Math.min(60,e.deltaY))*.0025)},{passive:false});
  const rc=new T.Raycaster(),m2=new T.Vector2();
- function pick(e){const r=gl.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;m2.set(x/r.width*2-1,-(y/r.height)*2+1);rc.setFromCamera(m2,cam);
-  const hit=rc.intersectObjects(C.picks,true).find(h=>{let q=h.object;while(q&&!q.userData.tip)q=q.parent;return q&&q.visible&&(h.tipOf=q)});
-  if(!hit)return tip(sc,0,0,'');const t=hit.tipOf.userData.tip;tip(sc,x,y,typeof t==='function'?t(hit):t)}
+ function hitAt(e){const r=gl.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;m2.set(x/r.width*2-1,-(y/r.height)*2+1);rc.setFromCamera(m2,cam);
+  const hit=rc.intersectObjects(C.picks,true).find(h=>{let q=h.object;while(q&&!q.userData.tip)q=q.parent;return q&&q.visible&&(h.tipOf=q)});return[hit,x,y]}
+ function pick(e){const[hit,x,y]=hitAt(e);
+  const te=sc.querySelector('.tip');if(te)te.style.maxWidth='';if(!hit){focused=false;return tip(sc,0,0,'')}const t=hit.tipOf.userData.tip;tip(sc,x,y,typeof t==='function'?t(hit):t);
+  if(o.focus!==false&&!hit.tipOf.userData.nofocus){focus(hit.tipOf.userData.focus||hit.tipOf,o.focusK);dock()}}
+ // com a câmera indo até a parte, a explicação fica embaixo para não cobrir o que foi tocado
+ function dock(){const t=sc.querySelector('.tip');if(!t||t.hidden)return;const r=gl.getBoundingClientRect(),s0=sc.getBoundingClientRect();t.style.maxWidth=Math.min(420,r.width-74)+'px';t.style.left=(r.left-s0.left+8)+'px';t.style.top=(r.top-s0.top+r.height-t.offsetHeight-8)+'px'}
+ // toque duplo: no vazio volta a ver tudo; numa parte aproxima mais
+ function dbl(e){const[hit]=hitAt(e);if(hit&&o.focus!==false&&!hit.tipOf.userData.nofocus)focus(hit.tipOf.userData.focus||hit.tipOf,(o.focusK||1.5)*.6);else{C.home();tip(sc,0,0,'')}}
  const zm=document.createElement('div');zm.className='v3zoom';zm.innerHTML='<button aria-label="Aproximar">+</button><button aria-label="Afastar">−</button>';sc.appendChild(zm);
- zm.children[0].onclick=()=>{V.d*=.82;idle=0;moved=true};zm.children[1].onclick=()=>{V.d/=.82;idle=0;moved=true};
- const hint=document.createElement('div');hint.className='v3hint';hint.textContent='Arraste para girar · pinça ou + − para ampliar · toque nas partes';sc.appendChild(hint);setTimeout(()=>hint.style.opacity=0,7000);setTimeout(()=>hint.remove(),8500);
+ zm.children[0].onclick=()=>{V.d*=.75;idle=0;moved=true};zm.children[1].onclick=()=>{V.d/=.75;idle=0;moved=true};
+ const hint=document.createElement('div');hint.className='v3hint';hint.textContent=matchMedia('(pointer:coarse)').matches?'Arraste para girar · dois dedos ampliam e movem · toque numa parte para aproximar':'Arraste para girar · roda ou + − amplia · clique numa parte para aproximar · duplo clique volta';sc.appendChild(hint);setTimeout(()=>hint.style.opacity=0,7000);setTimeout(()=>hint.remove(),8500);
  LVX.gl=gl;LVX.hud=hud;
  function setMode(m){LVX.mode=m;const on=m==='3d';gl.style.display=hud.style.display=zm.style.display=on?'':'none';$('cv').style.visibility=on?'hidden':'';sc.classList.toggle('is3d',on);$('v3t').textContent=on?'Ver em 2D':'Ver em 3D';$('v3h').hidden=!on;tip(sc,0,0,'')}
  $('v3t').hidden=false;$('v3t').onclick=()=>setMode(LVX.mode==='3d'?'2d':'3d');
- $('v3h').onclick=()=>{Object.assign(V,{th:H0.th,ph:H0.ph,d:H0.d*DF});V.tg.copy(H0.tg)};
+ $('v3h').onclick=()=>{C.home();tip(sc,0,0,'')};
  setMode('3d');size();requestAnimationFrame(frame);return C}
 /* ---- modelos anatômicos reais (BodyParts3D) em pacotes .bin ---- */
 const LVM={};
