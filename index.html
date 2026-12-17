@@ -9,15 +9,15 @@
 <meta name="apple-mobile-web-app-title" content="BC Bio & Cie">
 <meta name="theme-color" content="#1769d2">
 <link rel="manifest" href="manifest.json">
-<link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" type="image/png" href="favicon-64.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
 :root{--bg:#f3f6fb;--panel:#fff;--side:#eaf0f8;--text:#142b4d;--muted:#687991;--accent:#1769d2;--line:#dce5f0;--danger:#d33}
 *{box-sizing:border-box}html,body{height:100%;height:100dvh;margin:0}body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--text);overflow:hidden}
 button,input,select,textarea{font:inherit}button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 #app{height:100%;display:flex;flex-direction:column}
 header{min-height:66px;padding:10px 14px;display:flex;align-items:center;gap:8px;background:linear-gradient(115deg,#12345f,#1769b8);color:white;box-shadow:0 3px 12px #0c284b22}
-header h1{font-size:16px;margin:0;flex:1;min-width:0}header small{display:block;color:#d8eaff;font-size:12px;font-weight:400}
+.head-logo{width:38px;height:38px;border-radius:10px;flex:none;box-shadow:0 2px 6px #0003}header h1{font-size:16px;margin:0;flex:1;min-width:0}header small{display:block;color:#d8eaff;font-size:12px;font-weight:400}
 .ib{border:0;background:transparent;color:inherit;font-size:21px;padding:7px;border-radius:10px}
 #screen{flex:1;min-height:0;overflow-y:auto;padding:16px 14px 90px}#screen.embed{padding:0!important;overflow:hidden}#screen.embed iframe{display:block;width:100%;height:100%;border:0}
 .hero{padding:23px 19px;border-radius:22px;color:white;background:linear-gradient(135deg,#10294f,#1769b8 65%,#128779);margin-bottom:17px;background-size:cover;background-position:center;position:relative;overflow:hidden;isolation:isolate}.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(105deg,#10294feF,#1769b8b8 70%,#12877999);z-index:-1}
@@ -139,7 +139,7 @@ html.dark .cap,html.dark h2,html.dark h3,html.dark strong{color:var(--text)}html
 </head>
 <body>
 <div id="app">
-<header><button class="ib" id="back" aria-label="Voltar">←</button><h1 id="headTitle">BC Biologia e Ciências 2027<small id="headSub">Organização dos materiais</small></h1><button class="ib" id="headAction" title="Opções">⋯</button></header>
+<header><button class="ib" id="back" aria-label="Voltar">←</button><img class="head-logo" src="logo-mark.png" alt="BC" width="38" height="38"><h1 id="headTitle">BC Biologia e Ciências 2027<small id="headSub">Organização dos materiais</small></h1><button class="ib" id="headAction" title="Opções">⋯</button></header>
 <main id="screen"></main>
 <button id="fab" aria-label="Criar">＋</button>
 <nav id="nav">
@@ -193,7 +193,7 @@ let db=null,storageReady=false,topics=[],files=[],cur=null,tab="home",editing=nu
 const dcache=new Map(),CDN="https://cdnjs.cloudflare.com/ajax/libs/";
 let deepDia=null;try{const q=new URLSearchParams(location.search),ab=q.get("abrir");if(["agenda","horario","vistos","tools"].includes(ab)){tab=ab;if(ab==="vistos"&&q.get("turma"))window.__vt=q.get("turma");const d=q.get("dia");if(ab==="agenda"&&/^\d{4}-\d{2}-\d{2}$/.test(d||""))deepDia=d}if(ab)history.replaceState(null,"",location.pathname)}catch(e){}
 const $safe=id=>document.getElementById(id)||{};
-const BUILD="v31-2026-12-17",STORES=["topics","files","agenda","notes"];
+const BUILD="v32-2026-12-17",STORES=["topics","files","agenda","notes"];
 const T0=Date.now(),initSteps=[];let memMode=false,initDone=false;
 function step(m){initSteps.push(((Date.now()-T0)/1000).toFixed(1)+"s "+m);console.log("[init]",m);if(!initDone)paintInit()}
 function paintInit(force){let box=document.getElementById("initBox");if(!box){box=document.createElement("div");box.id="initBox";box.style.cssText="position:fixed;left:12px;right:12px;top:130px;z-index:9999;background:#fff;color:#17345d;border:1px solid #c9d7ea;border-radius:16px;padding:14px;box-shadow:0 10px 30px #0004;font-size:13px;max-height:62vh;overflow:auto";document.body.appendChild(box)}
