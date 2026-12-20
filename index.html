@@ -213,7 +213,7 @@ let db=null,storageReady=false,topics=[],files=[],cur=null,tab="home",editing=nu
 const dcache=new Map(),CDN="https://cdnjs.cloudflare.com/ajax/libs/";
 let deepDia=null;try{const q=new URLSearchParams(location.search),ab=q.get("abrir");if(["agenda","horario","vistos","tools","config","folders"].includes(ab)){tab=ab;if(ab==="vistos"&&q.get("turma"))window.__vt=q.get("turma");const d=q.get("dia");if(ab==="agenda"&&/^\d{4}-\d{2}-\d{2}$/.test(d||""))deepDia=d}if(ab)history.replaceState(null,"",location.pathname)}catch(e){}
 const $safe=id=>document.getElementById(id)||{};
-const BUILD="v33-2026-12-19",STORES=["topics","files","agenda","notes"];
+const BUILD="v34-2026-12-20",STORES=["topics","files","agenda","notes"];
 const T0=Date.now(),initSteps=[];let memMode=false,initDone=false;
 function step(m){initSteps.push(((Date.now()-T0)/1000).toFixed(1)+"s "+m);console.log("[init]",m);if(!initDone)paintInit()}
 function paintInit(force){let box=document.getElementById("initBox");if(!box){box=document.createElement("div");box.id="initBox";box.style.cssText="position:fixed;left:12px;right:12px;top:130px;z-index:9999;background:#fff;color:#17345d;border:1px solid #c9d7ea;border-radius:16px;padding:14px;box-shadow:0 10px 30px #0004;font-size:13px;max-height:62vh;overflow:auto";document.body.appendChild(box)}
@@ -264,7 +264,7 @@ s.querySelector(".hero-date").textContent=hoje.charAt(0).toUpperCase()+hoje.slic
 applyBrand();backupReminder($("bkRem"));
 renderHoje($("secHoje"));const ha=$("homeAtalhos");getAtalhos().forEach(k=>{const it=TOOLS[k];if(!it)return;const b=document.createElement("button");b.dataset.action=k;b.innerHTML='<span></span><strong></strong>';b.children[0].textContent=it[0];b.children[1].textContent=it[1];ha.appendChild(b)});
 bindActions(s)}
-const TOOLS={aulas:["✨","Gerador de aulas","Provas, atividades e roteiros (abre no Claude)"],slides:["🖥️","Gerador de slides","Apresentações para o Canva (abre no Claude)"],simuladores:["🧪","Laboratório Vivo","Simuladores 2D e 3D"],importGen:["📥","Salvar do gerador","Guardar aula gerada numa turma"],
+const TOOLS={aulas:["✨","Gerador de aulas","Provas, atividades e roteiros (abre no Claude)"],slides:["🖥️","Gerador de slides","Apresentações para o Canva (abre no Claude)"],simuladores:["🧪","Laboratório Vivo","Simuladores 2D e 3D"],importGen:["📥","Salvar do gerador","Guardar aula gerada numa turma"],pixel:["🎨","Ciência em pixels","Imagens misteriosas para colorir (abre no Gerador)"],
 vistos:["✅","Vistos no caderno","Vistos, notas e relatórios"],notes:["🖊️","Anotações","Ideias, rascunhos e desenhos"],meetings:["👥","Reuniões","Anotações por data"],
 horario:["🕒","Horário de aulas","Grade semanal por turma"],crivo:["📊","Crivo de aulas","Aulas por mês, trimestre e ano"],agenda:["🗓️","Agenda","Compromissos e calendário"],
 folders:["🏫","Turmas","Arquivos de cada turma"],photos:["🖼️","Fotos","Todas as fotos"],docs:["📄","Documentos","Todos os documentos"],favorites:["⭐","Favoritos","Materiais marcados"],
@@ -276,10 +276,10 @@ function openAtalhos(){const sel=getAtalhos(),L=$("atList");L.innerHTML="";const
  $("atSave").onclick=()=>{if(!ord.length){alert("Marque pelo menos um atalho.");return}try{localStorage.setItem("bc_atalhos",JSON.stringify(ord))}catch(e){}$("atalhosModal").classList.remove("show");render()};$("atalhosModal").classList.add("show")}
 $("atCancel").onclick=()=>$("atalhosModal").classList.remove("show");
 const GEN_URL="https://claude.ai/artifact/M1NHNVpmrrpLxDFkA3MLb2",SLIDES_URL="https://claude.ai/artifact/VaybWrymfmAn3Kby6WiqjB";let vistosTarget=window.__vt||null;
-function toolAction(a){if(a==="atalhos"){openAtalhos();return}if(a==="restore"){$("backupImport").click();return}if(a==="sync"){window.__vsync=true;tab="vistos";render();return}if(a==="widget"){location.href="widget.html";return}if(a==="ics"){openIcs();return}if(a==="atualizar"){forcarAtualizacao();return}if(a==="manager")openManager();else if(a==="importGen")openImportGen();else if(a==="organize"){orgMode=true;tab="folders";render()}else if(a==="aulas")window.open(GEN_URL,"_blank","noopener");else if(a==="slides")window.open(SLIDES_URL,"_blank","noopener");else if(a==="backup")exportBackup();else if(a==="theme"){cycleTheme();render()}else{tab=a;render()}}
+function toolAction(a){if(a==="atalhos"){openAtalhos();return}if(a==="restore"){$("backupImport").click();return}if(a==="sync"){window.__vsync=true;tab="vistos";render();return}if(a==="widget"){location.href="widget.html";return}if(a==="ics"){openIcs();return}if(a==="atualizar"){forcarAtualizacao();return}if(a==="manager")openManager();else if(a==="importGen")openImportGen();else if(a==="organize"){orgMode=true;tab="folders";render()}else if(a==="aulas"||a==="pixel")window.open(GEN_URL,"_blank","noopener");else if(a==="slides")window.open(SLIDES_URL,"_blank","noopener");else if(a==="backup")exportBackup();else if(a==="theme"){cycleTheme();render()}else{tab=a;render()}}
 function bindActions(root){root.querySelectorAll("[data-action]").forEach(b=>b.onclick=e=>{e.stopPropagation();toolAction(b.dataset.action)})}
 function toolsScreen(s){const g=(t,sub,keys)=>`<section class="hsec"><div class="hsec-head"><h3>${t}</h3></div><p class="hsec-sub" style="margin-top:-6px">${sub}</p><div class="quick tools">${keys.map(k=>{const[i,n,d]=TOOLS[k];return`<button data-action="${k}"><span>${i}</span><strong>${n}</strong><small>${d}</small></button>`}).join("")}</div></section>`;
-s.innerHTML=g("📚 Preparar aula","Criar e guardar o material das aulas",["aulas","slides","simuladores","importGen"])
+s.innerHTML=g("📚 Preparar aula","Criar e guardar o material das aulas",["aulas","pixel","slides","simuladores","importGen"])
 +g("✍️ Registrar","O que acontece em sala e nas reuniões",["vistos","notes","meetings"])
 +g("🗓️ Planejar","Horário, datas e aulas previstas",["horario","crivo","agenda"])
 +`<div class="tools-foot"><button class="btn alt" data-action="config">⚙️ Configurações</button></div>`;bindActions(s)}
